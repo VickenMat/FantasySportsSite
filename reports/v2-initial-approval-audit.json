@@ -1,0 +1,15 @@
+{
+  "checkpoint": "0ab8121",
+  "targetMatchesStoredManifest": true,
+  "taskMatchesStoredDefinition": true,
+  "status": "pending",
+  "expiresAt": null,
+  "previousTarget": "d505d991c7b02eeb1a533661e2b74e8ee60b80f8bb821791bc0261e3cd5d197d",
+  "previousTask": "3d3f96c7b3bcb5ef456645d34c94e5b82e5d833164034163c70b1bf78f9b365f",
+  "initialSourceAudit": {
+    "commit": "0ab8121",
+    "changedFiles": []
+  },
+  "schedulerBytesMatch": true,
+  "conclusion": "No mismatch reproduced at clean checkpoint. Historical browser response and timestamp were not retained; its exact stale-badge cause cannot be established. V2 changes are separately and correctly stale until fresh preparation."
+}

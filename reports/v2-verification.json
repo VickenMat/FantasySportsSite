@@ -1,0 +1,41 @@
+{
+  "version": "control-center-v2-verification-1",
+  "baseCommit": "0ab8121",
+  "controller": {
+    "run": 135,
+    "passed": 133,
+    "skipped": 2
+  },
+  "controlCenterTests": 61,
+  "projectUnitTests": 394,
+  "typeScript": "both configurations passed",
+  "eslint": "passed",
+  "frontendBuild": "passed",
+  "productionWebpackBuild": "passed",
+  "browserReport": "reports/control-center-v2-browser.json",
+  "actualNoModelProfileChecks": "reports/v2-profile-verification.json",
+  "preservation": "reports/v2-preservation.json",
+  "frozenArtifacts": 66,
+  "additionalSpendingUsd": 0,
+  "modelCalls": 0,
+  "liveServiceStops": 0,
+  "hostShutdowns": 0,
+  "newMigrations": 0,
+  "newBackfills": 0,
+  "schedulerInstalled": false,
+  "schedulerArmed": false,
+  "freshProposal": {
+    "approval_id": "DEV-ACTIVATION-001",
+    "task_id": "AUTO-DEVELOPMENT-001",
+    "target_fingerprint": "1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c",
+    "task_fingerprint": "43aa55fe9460adbba93043b3b73a4d0942718061d945ecc435c0f0d5798c0531",
+    "approval_status": "pending"
+  },
+  "limits": [
+    "No comparable inference savings measurement",
+    "No retained live context occupancy or exact account token entitlement",
+    "Original stale badge not reproduced; historical response missing",
+    "Lifecycle recovery tests are fixtures; no actual host reboot/exhaustion",
+    "No professional DB integration tests: gameplay/schema unchanged"
+  ]
+}

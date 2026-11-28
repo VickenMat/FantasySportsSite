@@ -1,0 +1,135 @@
+{
+  "readOnly": true,
+  "since": "2026-11-28T06:33:11.612Z",
+  "allOriginalPrefixesPreserved": true,
+  "prefixes": {
+    "GameCompletionEvidence": {
+      "original": {
+        "count": "3263",
+        "fingerprint": "1b6f832ce14c81a5d526d712b8acc0b4"
+      },
+      "currentOriginalPrefix": {
+        "count": "3263",
+        "fingerprint": "1b6f832ce14c81a5d526d712b8acc0b4"
+      },
+      "preserved": true
+    },
+    "ImportBatch": {
+      "original": {
+        "count": "303",
+        "fingerprint": "83cd740ad8553cdb084be19187df7279"
+      },
+      "currentOriginalPrefix": {
+        "count": "303",
+        "fingerprint": "83cd740ad8553cdb084be19187df7279"
+      },
+      "preserved": true
+    },
+    "PlayerGameStat": {
+      "original": {
+        "count": "188156",
+        "fingerprint": "d8f3055f12834c37b9e6eae385aaf220"
+      },
+      "currentOriginalPrefix": {
+        "count": "188156",
+        "fingerprint": "d8f3055f12834c37b9e6eae385aaf220"
+      },
+      "preserved": true
+    },
+    "ScoreLedgerEntry": {
+      "original": {
+        "count": "412",
+        "fingerprint": "93a3a9dd0b71eca2039c60fbb01a19d7"
+      },
+      "currentOriginalPrefix": {
+        "count": "412",
+        "fingerprint": "93a3a9dd0b71eca2039c60fbb01a19d7"
+      },
+      "preserved": true
+    },
+    "ScoreLedger": {
+      "original": {
+        "count": "400",
+        "fingerprint": "bbe488fc8b7d7fff39773872d2605a98"
+      },
+      "currentOriginalPrefix": {
+        "count": "400",
+        "fingerprint": "bbe488fc8b7d7fff39773872d2605a98"
+      },
+      "preserved": true
+    }
+  },
+  "imports": [
+    {
+      "sport": "NFL",
+      "provider": "nflverse-open-data",
+      "importerVersion": "professional-stat-1",
+      "count": 24
+    },
+    {
+      "sport": "NHL",
+      "provider": "sportsdataverse-open-data",
+      "importerVersion": "professional-stat-1",
+      "count": 360
+    }
+  ],
+  "scores": [
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 0abe8c267f4be9b0aace582b32c05ba1decc806009d54d310553dfd16637e586",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 202cf92364ebf17fe9f47273bb9c7ade712294c038f5d1c3e567f94c529289a7",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 26772dddfc8cfa7dbe3fb41a6cc5169141891b189c1b2dc082afb1bd6fdbf922",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 3c6af6113d4e48bc75161a88a433107f5e1692250f224a0d7abc8fde31d873bd",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 4b1e465c1bbee981b03706b46e2a1607d3ea588362ddf2f51d09dca445ae974b",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 4f96e3965e20215bd9af6bdf84b7db6071e593d3d757bc578dfb2cb8b3a5ff31",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target 7c4b0fd26981073f6702d3fa2a1874f5d98f5e31fad7751d433b34311ccba5c8",
+      "count": 24
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target d1b380a6b6d2afa944e4cd0d1f435d7b7079af808a5f3ddb5c5c53933a470c63",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target db01454f9391cfba991e1735f3adb6d5cd345dc689a110c2019649abafd9f4e4",
+      "count": 40
+    },
+    {
+      "engineVersion": "ubp-box-score-1",
+      "reason": "Reviewed real batch source through preserved V9; source publication and actual completion remain unknown; recorded game position may support historical TE scoring context only, never lineup eligibility; source review: Explicit exact reviewed competitive-stage target ea232b12530eda495be9e776b1ece6310acb083d97e6804039d4cd543c92a842",
+      "count": 40
+    }
+  ],
+  "evidence": [
+    {
+      "provider": "conservative-event-policy",
+      "count": 10
+    }
+  ],
+  "interpretation": "Pre-existing live worker append activity; V2 made no operational writes. Exact source and decision records remain independently inspectable."
+}

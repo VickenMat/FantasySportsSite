@@ -41,8 +41,8 @@
         "Isolated Git worktrees and authorized main/upstream",
         "macOS user launchd job"
       ],
-      "target_fingerprint": "d505d991c7b02eeb1a533661e2b74e8ee60b80f8bb821791bc0261e3cd5d197d",
-      "task_fingerprint": "3d3f96c7b3bcb5ef456645d34c94e5b82e5d833164034163c70b1bf78f9b365f",
+      "target_fingerprint": "1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c",
+      "task_fingerprint": "43aa55fe9460adbba93043b3b73a4d0942718061d945ecc435c0f0d5798c0531",
       "scope": [
         "enable_unattended",
         "enable_writable_execution"

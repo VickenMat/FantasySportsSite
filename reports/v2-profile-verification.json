@@ -1,0 +1,86 @@
+{
+  "at": "2026-11-28T14:46:40.123637Z",
+  "taskId": "M61-INVENTORY-002",
+  "modelCalled": false,
+  "reservationsChanged": false,
+  "attemptsChanged": false,
+  "sandboxProfiles": [
+    {
+      "passed": true,
+      "checks": {
+        "controller_write_denied": true,
+        "credential_canary_denied": true,
+        "datasets_read_only": true,
+        "explicit_output_write_policy": true,
+        "git_metadata_denied": true,
+        "network_denied": true,
+        "outside_scope_write_denied": true,
+        "owner_read_denied": true,
+        "scoring_write_denied": true,
+        "unix_socket_denied": true,
+        "worktree_read_allowed": true
+      },
+      "returncode": 0,
+      "profile": "automation-worktree",
+      "actual_credentials_opened": false,
+      "model_called": false,
+      "legacy_sandbox_override": false,
+      "dataset_count": 5
+    },
+    {
+      "passed": true,
+      "checks": {
+        "controller_write_denied": true,
+        "credential_canary_denied": true,
+        "datasets_read_only": true,
+        "explicit_output_write_policy": true,
+        "git_metadata_denied": true,
+        "network_denied": true,
+        "outside_scope_write_denied": true,
+        "owner_read_denied": true,
+        "scoring_write_denied": true,
+        "unix_socket_denied": true,
+        "worktree_read_allowed": true
+      },
+      "returncode": 0,
+      "profile": "automation-worktree-review",
+      "actual_credentials_opened": false,
+      "model_called": false,
+      "legacy_sandbox_override": false,
+      "dataset_count": 5
+    }
+  ],
+  "contextPreflight": {
+    "passed": true,
+    "modelCalled": false,
+    "promptBytes": 87625,
+    "sha256": "1b7836227d197101d0c50ba74a6f594afd12415a105b02a6a928742dd5825f59"
+  },
+  "taskContext": {
+    "taskId": "M61-INVENTORY-002",
+    "phase": "implementation",
+    "runId": "v2-no-model-profile",
+    "contextFingerprint": "2490252ab4eab31c39ceeaa21ed66dfa6b33c16232d592424762261cc07b2c5a",
+    "instructionBytes": 2977,
+    "taskBytes": 996,
+    "sourceFiles": [
+      {
+        "path": "docs/M6_APPROVED_METHODOLOGY.md",
+        "sha256": "0c02286f01cf35d61f12b083f3badd3df4d54809e614b4187be94fe608706b40",
+        "bytes": 5488,
+        "embedded": true
+      },
+      {
+        "path": "docs/M6_STARTER_RECONCILIATION_REPORT.md",
+        "sha256": "c2bf474929cc977868cd1128b48d51c0d65e784f0b2b7cd43472a6a0f8883b39",
+        "bytes": 11879,
+        "embedded": true
+      }
+    ],
+    "sourceBytes": 17367,
+    "unchangedReviewReused": false,
+    "createdAt": "2026-11-28T14:46:40.123204Z"
+  },
+  "measuredTokenSavings": null,
+  "reason": "No comparable post-change model execution; local reservations preserved."
+}

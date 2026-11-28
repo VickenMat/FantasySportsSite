@@ -598,7 +598,7 @@
           "enable_unattended",
           "enable_writable_execution"
         ],
-        "target_fingerprint": "d505d991c7b02eeb1a533661e2b74e8ee60b80f8bb821791bc0261e3cd5d197d",
+        "target_fingerprint": "1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c",
         "approval_id": "DEV-ACTIVATION-001"
       },
       "execution_kind": "implementation_handoff",

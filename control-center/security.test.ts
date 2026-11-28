@@ -27,3 +27,10 @@ it('keeps distinct model phases and independent historical sessions separate fro
  expect(result[2]).toMatchObject({managed:false,active:false,state:'historical',provenance:'independent_historical_codex_session',childPid:null});
  const unavailable=agentProjection({...state,process_observation_available:false,active_run_observed_alive:false},[{runId:'review',taskId:'t',state:'running'}],()=>({worktree:null,lastActivity:null}));expect(unavailable[0]).toMatchObject({active:null,state:'unavailable',childPid:null});
 });
+
+it('restricts V2 controls to fixed operations and bounded fields',()=>{
+ expect(validateControl({action:'workspace',operation:'drain',timeoutSeconds:300,confirmed:true})).toBe('workspace');
+ expect(validateControl({action:'workspace',operation:'resume',acknowledgeStop:true,confirmed:true})).toBe('workspace');
+ expect(validateControl({action:'service',serviceId:'postgres',operation:'refresh',confirmed:true})).toBe('service');
+ for(const payload of [{action:'workspace',operation:'shell'},{action:'workspace',operation:'drain',timeoutSeconds:901},{action:'service',serviceId:'postgres',operation:'exec'},{action:'service',serviceId:'postgres',operation:'stop',command:'anything'},{action:'workspace',operation:'resume',acknowledgeStop:'true'},{action:'prepareReview',approvalId:'DEV-ACTIVATION-001',target:'arbitrary'}])expect(()=>validateControl(payload)).toThrow();
+});

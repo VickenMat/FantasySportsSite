@@ -1,0 +1,234 @@
+{
+  "version": "v2-starting-baseline-1",
+  "capturedAt": "2026-11-28T14:43:17.464Z",
+  "previousCheckpoint": "0ab8121",
+  "originalAppendOnlyPrefixesPreserved": true,
+  "prefix": {
+    "ProfessionalDataDecision": {
+      "count": "37324",
+      "fingerprint": "7b93e41fe915361c4f483ef94735271b"
+    },
+    "ProfessionalDataObservation": {
+      "count": "37324",
+      "fingerprint": "64dad3abe8f41af4c3143dfeb27eba0d"
+    },
+    "PlayerAvailabilityEvidence": {
+      "count": "1635",
+      "fingerprint": "ff5aac75eb6241f0cceb7334f4e07184"
+    },
+    "RookieEligibilityEvidence": {
+      "count": "9225",
+      "fingerprint": "efc1ab20c32b9454d433e5bf77e652a8"
+    }
+  },
+  "authorizedRecurringActivitySinceCheckpoint": [
+    {
+      "provider": "conservative-box-policy",
+      "sport": "NFL",
+      "category": "BOX_CLOCK",
+      "outcome": "ACCEPTED",
+      "reason": "First validated complete final box establishes a shared correction window under the approved evidence policy.",
+      "count": 1
+    },
+    {
+      "provider": "conservative-box-policy",
+      "sport": "NHL",
+      "category": "BOX_CLOCK",
+      "outcome": "ACCEPTED",
+      "reason": "First validated complete final box establishes a shared correction window under the approved evidence policy.",
+      "count": 9
+    },
+    {
+      "provider": "internal-recurring-competition",
+      "sport": "NFL",
+      "category": "RECURRING_COMPETITIVE_GAME",
+      "outcome": "ACCEPTED",
+      "reason": "Separately authorized prospective full final box; no provider switch, ownership or finalized-result writes.",
+      "count": 1
+    },
+    {
+      "provider": "internal-recurring-competition",
+      "sport": "NHL",
+      "category": "RECURRING_COMPETITIVE_GAME",
+      "outcome": "ACCEPTED",
+      "reason": "Separately authorized prospective full final box; no provider switch, ownership or finalized-result writes.",
+      "count": 9
+    },
+    {
+      "provider": "internal-reviewed-source",
+      "sport": "NFL",
+      "category": "COMPETITIVE_STAGE_BATCH",
+      "outcome": "ACCEPTED",
+      "reason": "Exact reviewed source bodies, canonical stream heads and ledger heads; no source time fabricated.",
+      "count": 1
+    },
+    {
+      "provider": "internal-reviewed-source",
+      "sport": "NHL",
+      "category": "COMPETITIVE_STAGE_BATCH",
+      "outcome": "ACCEPTED",
+      "reason": "Exact reviewed source bodies, canonical stream heads and ledger heads; no source time fabricated.",
+      "count": 9
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "COMPLETE_FINAL_BOX",
+      "outcome": "ACCEPTED",
+      "reason": "Validated final box clock persisted separately from exact official publication and completion.",
+      "count": 1
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "GAME_STATE",
+      "outcome": "ACCEPTED",
+      "reason": "Approved conservative event evidence; exact timestamps remain separate, original fantasy attribution and immutable lineup history are preserved.",
+      "count": 1
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Explicit NFL rookie-year classification applied prospectively.",
+      "count": 6150
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Explicit source availability snapshot applied prospectively without health-by-absence inference or ownership removal.",
+      "count": 44
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Prospective explicit professional position retained separately from historical observations and exact source instants.",
+      "count": 6150
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Prospective observed professional team association; fantasy ownership unchanged.",
+      "count": 5242
+    },
+    {
+      "provider": "nflverse-open-data",
+      "sport": "NFL",
+      "category": "STAT",
+      "outcome": "ACCEPTED",
+      "reason": "Incremental statistics appended using existing V9 fields; unknown values remain null and source selection is separate.",
+      "count": 24
+    },
+    {
+      "provider": "sportsdataverse-open-data",
+      "sport": "NHL",
+      "category": "COMPLETE_FINAL_BOX",
+      "outcome": "ACCEPTED",
+      "reason": "Validated final box clock persisted separately from exact official publication and completion.",
+      "count": 9
+    },
+    {
+      "provider": "sportsdataverse-open-data",
+      "sport": "NHL",
+      "category": "GAME_STATE",
+      "outcome": "ACCEPTED",
+      "reason": "Approved conservative event evidence; exact timestamps remain separate, original fantasy attribution and immutable lineup history are preserved.",
+      "count": 9
+    },
+    {
+      "provider": "sportsdataverse-open-data",
+      "sport": "NHL",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Prospective explicit professional position retained separately from historical observations and exact source instants.",
+      "count": 709
+    },
+    {
+      "provider": "sportsdataverse-open-data",
+      "sport": "NHL",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Prospective observed professional team association; fantasy ownership unchanged.",
+      "count": 709
+    },
+    {
+      "provider": "sportsdataverse-open-data",
+      "sport": "NHL",
+      "category": "STAT",
+      "outcome": "ACCEPTED",
+      "reason": "Incremental statistics appended using existing V9 fields; unknown values remain null and source selection is separate.",
+      "count": 360
+    }
+  ],
+  "sessionRefreshRequiresFreshBaseline": true,
+  "protectedGameplayTablesUnchanged": false,
+  "priorCheckpointDifferences": [
+    {
+      "table": "GameCompletionEvidence",
+      "before": {
+        "count": "3263",
+        "fingerprint": "1b6f832ce14c81a5d526d712b8acc0b4"
+      },
+      "after": {
+        "count": "3273",
+        "fingerprint": "0e92d75a8dbc036284600d1d116838d1"
+      }
+    },
+    {
+      "table": "ImportBatch",
+      "before": {
+        "count": "303",
+        "fingerprint": "83cd740ad8553cdb084be19187df7279"
+      },
+      "after": {
+        "count": "687",
+        "fingerprint": "87bdd99d5a86614ae6c93f8ac2078b1e"
+      }
+    },
+    {
+      "table": "PlayerGameStat",
+      "before": {
+        "count": "188156",
+        "fingerprint": "d8f3055f12834c37b9e6eae385aaf220"
+      },
+      "after": {
+        "count": "188540",
+        "fingerprint": "261d15eee609a266f7d7e8a08ab644f4"
+      }
+    },
+    {
+      "table": "ScoreLedger",
+      "before": {
+        "count": "400",
+        "fingerprint": "bbe488fc8b7d7fff39773872d2605a98"
+      },
+      "after": {
+        "count": "784",
+        "fingerprint": "fdb92b51afaf366168fc061c2a575443"
+      }
+    },
+    {
+      "table": "ScoreLedgerEntry",
+      "before": {
+        "count": "412",
+        "fingerprint": "93a3a9dd0b71eca2039c60fbb01a19d7"
+      },
+      "after": {
+        "count": "796",
+        "fingerprint": "484d6c61e4bf636c2c568645c074f210"
+      }
+    }
+  ],
+  "priorDifferencesRequireInvestigation": false,
+  "freshBaselinePath": "data/operations/v2_before_preservation.json",
+  "productionWrites": 0,
+  "priorActivityAudit": "reports/v2-prior-activity-audit.json",
+  "allOriginalGameplayPrefixesPreserved": true
+}

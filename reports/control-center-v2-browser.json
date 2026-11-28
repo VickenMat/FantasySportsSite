@@ -1,0 +1,301 @@
+{
+  "version": "control-center-v2-browser-1",
+  "operationalSnapshot": {
+    "observedAt": "2026-11-28T14:52:08.730Z",
+    "subscription": {
+      "primary": {
+        "usedPercent": 41,
+        "remainingPercent": 59,
+        "windowMinutes": 10080,
+        "windowLabel": "7 days",
+        "resetAt": "2026-12-02T20:25:07.000Z",
+        "freshness": "fresh",
+        "lastRefreshAt": "2026-11-28T14:51:25.315Z",
+        "source": "codex_app_server_account_read_and_rateLimits_read"
+      },
+      "secondary": null,
+      "exactRemainingTokens": null
+    },
+    "localBudget": {
+      "limit": 16,
+      "used": 16,
+      "available": 0,
+      "earliestNextEligibleLaunch": "2026-11-29T03:07:43.691869Z",
+      "reservations": [
+        {
+          "at": "2026-11-28T03:07:43.691869Z",
+          "expiresAt": "2026-11-29T03:07:43.691869Z"
+        },
+        {
+          "at": "2026-11-28T03:09:01.279719Z",
+          "expiresAt": "2026-11-29T03:09:01.279719Z"
+        },
+        {
+          "at": "2026-11-28T03:20:11.369623Z",
+          "expiresAt": "2026-11-29T03:20:11.369623Z"
+        },
+        {
+          "at": "2026-11-28T04:57:14.751676Z",
+          "expiresAt": "2026-11-29T04:57:14.751676Z"
+        },
+        {
+          "at": "2026-11-28T05:21:11.637169Z",
+          "expiresAt": "2026-11-29T05:21:11.637169Z"
+        },
+        {
+          "at": "2026-11-28T05:21:14.471057Z",
+          "expiresAt": "2026-11-29T05:21:14.471057Z"
+        },
+        {
+          "at": "2026-11-28T05:25:14.562060Z",
+          "expiresAt": "2026-11-29T05:25:14.562060Z"
+        },
+        {
+          "at": "2026-11-28T05:25:45.492208Z",
+          "expiresAt": "2026-11-29T05:25:45.492208Z"
+        },
+        {
+          "at": "2026-11-28T05:26:05.045942Z",
+          "expiresAt": "2026-11-29T05:26:05.045942Z"
+        },
+        {
+          "at": "2026-11-28T05:26:30.545690Z",
+          "expiresAt": "2026-11-29T05:26:30.545690Z"
+        },
+        {
+          "at": "2026-11-28T05:27:02.012330Z",
+          "expiresAt": "2026-11-29T05:27:02.012330Z"
+        },
+        {
+          "at": "2026-11-28T05:27:52.523573Z",
+          "expiresAt": "2026-11-29T05:27:52.523573Z"
+        },
+        {
+          "at": "2026-11-28T05:33:37.164497Z",
+          "expiresAt": "2026-11-29T05:33:37.164497Z"
+        },
+        {
+          "at": "2026-11-28T05:34:13.763450Z",
+          "expiresAt": "2026-11-29T05:34:13.763450Z"
+        },
+        {
+          "at": "2026-11-28T05:34:34.944625Z",
+          "expiresAt": "2026-11-29T05:34:34.944625Z"
+        },
+        {
+          "at": "2026-11-28T05:35:05.208709Z",
+          "expiresAt": "2026-11-29T05:35:05.208709Z"
+        }
+      ],
+      "pause": {
+        "local": null,
+        "provider": null,
+        "owner": null
+      }
+    },
+    "queueCounts": {
+      "completed": 4,
+      "ready": 4,
+      "blocked": 5,
+      "approval_required": 1
+    },
+    "runtimeFreshness": {
+      "generatedAt": "2026-11-28T14:52:08.730Z",
+      "workspaceCollectedAt": "2026-11-28T14:52:07.641274Z",
+      "telemetryCollectedAt": "2026-11-28T14:52:07.486Z",
+      "worktreesObservedAt": "2026-11-28T14:52:07.969259Z"
+    },
+    "worktrees": {
+      "count": 6,
+      "dirty": 4,
+      "removalProvenSafe": 0
+    },
+    "contextPackages": {
+      "records": 1,
+      "present": true,
+      "measuredTokenSavings": null
+    },
+    "recordedTokens": 1129921,
+    "recordedSessions": 13,
+    "workspace": {
+      "shutdownReady": false,
+      "blockers": [
+        "Independent Codex-related processes are observed; active work is unknown. Close them manually.",
+        "Database client observation is unavailable or independent connections remain; transaction activity is unknown.",
+        "Owned application workers are still running; explicitly stop owned services after drain.",
+        "Owner pause has not been persisted."
+      ]
+    },
+    "services": [
+      {
+        "id": "dashboard",
+        "status": "running",
+        "ownership": "verified_receipt",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "fantasy-stack",
+        "status": "running",
+        "ownership": "verified_repository_supervisor",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "fantasy-web",
+        "status": "degraded",
+        "ownership": "supervisor_dependency",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "draft-timer",
+        "status": "healthy",
+        "ownership": "supervisor_dependency",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "gameplay",
+        "status": "healthy",
+        "ownership": "unknown",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "professional-data",
+        "status": "healthy",
+        "ownership": "supervisor_dependency",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "docker",
+        "status": "available",
+        "ownership": "observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "postgres",
+        "status": "ready",
+        "ownership": "verified_project_container",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "mailpit",
+        "status": "running",
+        "ownership": "verified_project_container",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "mailpit-smtp",
+        "status": "reachable",
+        "ownership": "verified_project_container",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "mailpit-web",
+        "status": "reachable",
+        "ownership": "verified_project_container",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "prisma-studio",
+        "status": "process_observed",
+        "ownership": "external_observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "codex-app-server",
+        "status": "process_observed",
+        "ownership": "external_observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "vscode",
+        "status": "process_observed",
+        "ownership": "external_observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "caffeinate",
+        "status": "process_observed",
+        "ownership": "external_observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "codex-orchestrator",
+        "status": "not_observed",
+        "ownership": "unknown",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "managed-codex",
+        "status": "not_observed",
+        "ownership": "unknown",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "independent-codex",
+        "status": "process_observed",
+        "ownership": "external_observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      },
+      {
+        "id": "scheduler",
+        "status": "not_observed",
+        "ownership": "observation_only",
+        "observedAt": "2026-11-28T14:52:07.641274Z"
+      }
+    ]
+  },
+  "actualLocalData": true,
+  "fixture": false,
+  "sections": 9,
+  "viewports": [
+    {
+      "viewport": [
+        1536,
+        1050
+      ],
+      "sections": 9,
+      "noHorizontalPageOverflow": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "sections": 9,
+      "noHorizontalPageOverflow": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "sections": 9,
+      "noHorizontalPageOverflow": true
+    }
+  ],
+  "typography": {
+    "title": 30,
+    "heading": 22,
+    "navigation": 16,
+    "button": 16
+  },
+  "displayPreferences": [
+    "compact",
+    "comfortable",
+    "large"
+  ],
+  "displayPreferencePersistence": true,
+  "renderedCssZoomPercent": 200,
+  "reportedSubscriptionPercentVerified": true,
+  "recordedTokens": 1129921,
+  "unknownMetricsNotZero": true,
+  "lifecycleConfirmationOnly": true,
+  "lifecycleActionsExecuted": 0,
+  "modelCalls": 0,
+  "serviceChanges": 0,
+  "providerExhaustionTested": false,
+  "hostShutdownExecuted": false,
+  "offlineRecovery": "browser_client_offline_fixture",
+  "logout": true,
+  "browserErrors": 0,
+  "screenshotsDirectory": "docs/automation/screenshots/v2"
+}

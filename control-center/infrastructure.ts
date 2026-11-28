@@ -18,7 +18,7 @@ export class Infrastructure {
   if(this.cached&&Date.now()-this.at<15000)return {...this.cached,stale:Date.now()-this.at>30000};
   const sampledAt=new Date().toISOString();const stats=statfsSync(repo);const total=stats.blocks*stats.bsize,free=stats.bavail*stats.bsize;
   const [internet,postgres,application,codex,authentication,scheduler]=await Promise.all([
-   reach('chatgpt.com',443),reach('127.0.0.1',5432),fetch('http://127.0.0.1:3000/api/health',{method:'HEAD',signal:AbortSignal.timeout(1200)}).then(r=>({state:r.status<400?'reachable':'degraded',statusCode:r.status})).catch(()=>({state:'offline',statusCode:null})),
+   reach('chatgpt.com',443),reach('127.0.0.1',5432),fetch('http://127.0.0.1:3000/health',{method:'HEAD',signal:AbortSignal.timeout(1200)}).then(r=>({state:r.status<400?'reachable':'degraded',statusCode:r.status})).catch(()=>({state:'offline',statusCode:null})),
    command('/opt/homebrew/bin/codex',['--version']).catch(()=>null),exec('/opt/homebrew/bin/codex',['login','status'],{env:safeEnvironment(),timeout:3000,maxBuffer:16384}).then(r=>/chatgpt/i.test(r.stdout+r.stderr)?'ChatGPT subscription':'unavailable').catch(()=>null),
    Promise.all(['com.fantasyevolution.development','com.fantasyevolution.readonly'].map(label=>command('/bin/launchctl',['print',`gui/${os.userInfo().uid}/${label}`]).then(()=>({label,state:'loaded',legacy:label.endsWith('.readonly')})).catch(()=>({label,state:'not_observed',legacy:label.endsWith('.readonly')})))).then(jobs=>({state:jobs.some(job=>job.state==='loaded'&&!job.legacy)?'loaded':jobs.some(job=>job.state==='loaded')?'legacy_job_loaded':'not_observed',jobs,note:'Launchd presence only; no installation or activation performed by this application.'}))
   ]);

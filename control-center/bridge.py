@@ -47,10 +47,33 @@ def control(repo,payload):
    except (SafetyError,OSError,ValueError,ImportError,AttributeError):plans[identifier]={'stale':True}
   return {'plans':plans}
 
+ if action=='v2':
+  from control_center_v2 import snapshot
+  return snapshot(engine)
+ if action=='workspaceStatus':
+  from workspace import Workspace
+  return Workspace(repo).status()
+ if action=='workspace':
+  from workspace import Workspace
+  return Workspace(repo).status() if payload.get('operation')=='refresh' else Workspace(repo).action(payload.get('operation'),payload)
+ if action=='service':
+  from workspace import Workspace
+  return Workspace(repo).action('service',payload)
+ if action=='worktreeCleanup':
+  if payload.get('confirmed') is not True:raise SafetyError('Confirm proposal inspection; no worktree is deleted.')
+  from control_center_v2 import cleanup_proposal
+  return cleanup_proposal(engine,payload.get('taskId'))
+ if action=='prepareReview':
+  if payload.get('confirmed') is not True or payload.get('approvalId')!='DEV-ACTIVATION-001':raise SafetyError('Confirm the exact development review proposal.')
+  from development import DevEngine
+  from development_activation import prepare
+  return prepare(DevEngine(repo),bind_pending=True)
  if action=='identity':return {'identity':process_identity(int(payload['pid'])),'observationAvailable':process_identity(os.getpid()) is not None}
  if action=='pause':return engine.pause()
  if action=='stop':return engine.pause(True)
- if action=='resume':return engine.resume(payload.get('acknowledgeStop') is True)
+ if action=='resume':
+  if read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Resume using Workspace Controls; persistent owner pause is still authoritative.')
+  return engine.resume(payload.get('acknowledgeStop') is True)
  if action=='cancel':
   with engine.lock('control',True):
    active=read_json(engine.run_path,{})

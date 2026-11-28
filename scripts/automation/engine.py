@@ -452,6 +452,8 @@ print(json.dumps(result,sort_keys=True))
         if not 1<=max_tasks<=3 or not 5<=timeout<=600: raise SafetyError('Cycle/resource bound exceeded.')
         with self.lock():
             queue=self.queue();state=self.state();control=self.control()
+            lifecycle=read_json(self.runtime/'workspace/lifecycle.json',{})
+            if lifecycle.get('ownerPause') or lifecycle.get('drain'):return {'executed':0,'mode':control['mode'],'blocked':True,'reason':'OWNER_WORKSPACE_PAUSE'}
             if control['mode'] in {'paused','emergency_stop','approval_required'} or queue.get('mode') in {'paused','emergency_stop','approval_required'}: return {'executed':0,'mode':control['mode'],'blocked':True}
             if control['mode']=='autonomous':
                 try: plan=self.verify_activation()
@@ -482,7 +484,7 @@ print(json.dumps(result,sort_keys=True))
                     target.update(status='blocked',blocker_classification='ROLLING_EXECUTION_BUDGET_EXHAUSTED');self.save(state);break
                 context=self.repository_context();run_id=uuid.uuid4().hex
                 target.update(status='running',attempt_count=target['attempt_count']+1,last_execution_time=stamp(),run_id=run_id,associated_commit=context['commit'],blocker_classification=None)
-                state['executions']=recent+[stamp()];self.save(state);self.event('task_claimed',task_id=task['id'],run_id=run_id,attempt=target['attempt_count'])
+                state['executions']=state['executions']+[stamp()];self.save(state);self.event('task_claimed',task_id=task['id'],run_id=run_id,attempt=target['attempt_count'])
                 attempted+=1
                 attempt_started=time.monotonic()
                 try:

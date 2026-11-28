@@ -2,9 +2,9 @@
 
 This is the sole pending activation request, **DEV-ACTIVATION-001**, for task **AUTO-DEVELOPMENT-001**. It supersedes the withdrawn read-only request. No approval, arming or installation has been performed. The later user instruction explicitly withholds persistent scheduling until this new exact writable scope is reviewed and approved.
 
-Target fingerprint: `d505d991c7b02eeb1a533661e2b74e8ee60b80f8bb821791bc0261e3cd5d197d`
+Target fingerprint: `1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c`
 
-Task fingerprint: `3d3f96c7b3bcb5ef456645d34c94e5b82e5d833164034163c70b1bf78f9b365f`
+Task fingerprint: `43aa55fe9460adbba93043b3b73a4d0942718061d945ecc435c0f0d5798c0531`
 
 Required scopes: **enable_unattended** and **enable_writable_execution**, together. An authenticated owner decision must bind both exact fingerprints and a future timezone-qualified expiration. Queue text, an agent-generated verdict or the old read-only approval cannot supply that authority. Recording approval alone cannot arm or install a job.
 
@@ -15,7 +15,7 @@ Required scopes: **enable_unattended** and **enable_writable_execution**, togeth
 - Fixed absolute Python/controller command: `orchestrator.py develop --max-tasks 2` in the permanent repository. Local eligibility checks make no model call while idle.
 - At most **two** task continuations per cycle, **three** specialist ceiling, currently **one active model stage** at a time.
 - At most **three lifecycle attempts** per task and **one supported revision** per attempt.
-- At most **16 shared rolling model-launch reservations per 24 hours**, retaining all prior timestamps. Current reservations are16; there is no counter reset to make activation immediately execute.
+- At most **16 shared rolling model-launch reservations per 24 hours**, retaining all prior timestamps. At the V2 snapshot all16 reservations remain in-window; first eligibility is2026-11-29T03:07:43.691869Z. No counter reset makes activation immediately execute.
 - Maximum budgets: review **300s**, research **900s**, implementation **1,800s**, local processing/checks **7,200s**. Exact task grants can be lower.
 - Only exact owner-granted writable worktree outputs and fingerprint-bound read-only data. Testing, separate native review and pinned hashes precede sole-authority fast-forward integration and normal main/origin push. No force-push, destructive rollback or user-change overwrite.
 - Fixed Python, Node and unit-only Vitest check dispatch; no arbitrary shell endpoint, operational database credentials or unrestricted database runner.
@@ -30,3 +30,16 @@ This does **not** authorize gameplay/scoring changes, V10, contract automation, 
 The accepted full lifecycle pushed312d5d3. The next task was selected automatically but its independent quality gate correctly prevented integration. Specialist execution is serial, external historical evidence remains unavailable, and the command sandbox is not separate-OS-user isolation. Host reboot/provider exhaustion tests are fixtures; actual dashboard restart, sandbox enforcement, implementation, tests, review, integration and push are observed.
 
 After a separately recorded exact owner approval and verified checkpoint, the gated commands `activate-development` and `install-development` may arm/load only this reviewed job. They have not been run. `uninstall-development` removes only the exact owned installation. Revoked, expired or changed approvals/source/grants prevent further execution.
+
+
+## V2 exact review supplement — inactive
+
+This freshly prepared target supersedes the earlier pending d505d991… target. The old manifest/approval are privately archived under `.automation/approval-history/`; no past evidence or reservation was reset. The complete source manifest includes V2 owner-control UI (`V2.tsx`), server/bridge, context preparation and lifecycle modules. Ordinary application source stays outside this security-source set. All task grants remain unchanged.
+
+Current enforced policy and inactive proposed expansion: [policy review](V2_AUTHORIZATION_POLICY_REVIEW.md). Separate free-source acquisition proposal: [evidence review](V2_EVIDENCE_ACQUISITION_REVIEW.md). **Neither standing-scope expansion is included in this activation.** No new provider product, specialist network, automatic subtasks, service recovery authority, migration or backfill is granted.
+
+Recovery/shutdown: persisted owner pause/travel prevents admission after restart. Graceful drain admits only an already claimed writable task before its bounded deadline, then preserves/interrupts its owned execution. New claims are barred; stale armed authority never downgrades to assisted. Independent tools/deployment locks/unknown DB activity prevent shutdown readiness. Worktree cleanup is proposal-only; no unverified change is committed/discarded. Starting services does not resume AI.
+
+**Proposed expiration for owner consideration: 2026-12-06T07:59:59Z (December5,2026,11:59:59PM Pacific).** This is a proposed end time, not a recorded approval. The actual pending record deliberately has `expires_at: null` and `decision: null`; the owner must explicitly choose a future expiration when approving the exact fingerprints. Null does not authorize execution. No activation or launchd installation has run.
+
+V2 actual/synthetic verification and known limits: [completion report](V2_COMPLETION_REPORT.md), [browser/screenshots](../../reports/control-center-v2-browser.json), [no-model profile checks](../../reports/v2-profile-verification.json), [database preservation](../../reports/v2-preservation.json). The historical stale badge was not reproducible in the clean base; V2 critical-source changes are known and this fresh target reflects them.

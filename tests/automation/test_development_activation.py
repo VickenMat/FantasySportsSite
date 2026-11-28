@@ -260,5 +260,19 @@ class DevelopmentActivationTests(unittest.TestCase):
         self.run.assert_not_called()
 
 
+    def test_fresh_review_preserves_owner_pause_and_previous_exact_evidence(self):
+        self.engine.pause()
+        before = self.engine.control()
+        first = self.prepare()
+        (self.repo / 'AGENTS.md').write_text('Changed exact authorization fixture')
+        second = self.prepare()
+        self.assertNotEqual(first['target_fingerprint'], second['target_fingerprint'])
+        self.assertEqual(self.engine.control(), before)
+        saved = json.loads((self.engine.runtime / 'approval-history' / (first['target_fingerprint'] + '.json')).read_text())
+        self.assertEqual(saved['approval']['target_fingerprint'], first['target_fingerprint'])
+        self.assertEqual(self.engine.approvals()['approvals'][1]['status'], 'pending')
+        self.assertFalse(second['armed']); self.assertFalse(second['installed'])
+
+
 if __name__ == '__main__':
     unittest.main()

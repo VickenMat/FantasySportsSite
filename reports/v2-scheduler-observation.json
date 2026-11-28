@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-28T14:52:37.248249Z",
+  "approvalId": "DEV-ACTIVATION-001",
+  "pending": true,
+  "decision": null,
+  "expiresAt": null,
+  "fresh": true,
+  "changeDetails": {
+    "stale": false,
+    "sourceFiles": [],
+    "configuration": [],
+    "taskOrGrantChanges": [],
+    "previousTarget": "1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c",
+    "currentTarget": "1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c",
+    "previousTaskFingerprint": "43aa55fe9460adbba93043b3b73a4d0942718061d945ecc435c0f0d5798c0531",
+    "currentTaskFingerprint": "43aa55fe9460adbba93043b3b73a4d0942718061d945ecc435c0f0d5798c0531",
+    "permissionsIncreased": false,
+    "permissionChange": "No configured grant or scope change detected.",
+    "limitsChanged": false,
+    "schedulerChanged": false,
+    "expired": false,
+    "superseded": false,
+    "reason": "Current source and exact target match; owner decision/expiration still required.",
+    "ordinaryApplicationCodeBound": false,
+    "bindingExplanation": "Ordinary src/app and other granted application commits are not in the activation source manifest. Controller, owner decision UI, grants, dependencies and scheduler remain security-critical."
+  },
+  "loaded": false,
+  "installationFileExists": false,
+  "armedReceiptExists": false
+}

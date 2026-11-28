@@ -132,6 +132,12 @@ class DevEngine(Engine):
         return value
     def guard(self,task=None):
         control=self.control();mode=control.get('mode')
+        lifecycle=read_json(self.runtime/'workspace/lifecycle.json',{})
+        if lifecycle.get('ownerPause') or lifecycle.get('drain'):
+            row=self.state().get('tasks',{}).get(task['id'],{}) if task else {}
+            draining=bool(task and row.get('status')=='running' and row.get('development_workflow') and lifecycle.get('drain') and lifecycle.get('deadline') and parse_time(lifecycle['deadline'])>now() and control.get('mode')=='paused' and lifecycle.get('previousMode') in {'assisted','development_autonomous'})
+            if not draining:raise Interrupted('Owner workspace pause/travel/drain prevents new work or reached its checkpoint deadline.')
+            mode=lifecycle['previousMode']
         queue_mode=self.queue().get('mode','assisted')
         if mode in {'paused','emergency_stop','approval_required','manual'} or queue_mode in {'paused','emergency_stop','approval_required','manual'}:raise Interrupted('Persistent owner control prevents further phases.')
         if queue_mode not in {'assisted','development_autonomous'}:raise SafetyError('Queue mode is not authorized for development.')
@@ -146,7 +152,7 @@ class DevEngine(Engine):
     def reserve_model(self,state):
         recent=[s for s in state['executions'] if parse_time(s)>now()-dt.timedelta(days=1)]
         if len(recent)>=DAILY_MODELS:raise ModelBudgetExhausted('Rolling model-launch ceiling reached; no reset or inference polling.')
-        state['executions']=recent+[stamp()];self.save(state)
+        state['executions']=state['executions']+[stamp()];self.save(state)
     def worktree_create(self,task,row):
         # A real linked Git worktree; models are denied its .git file/common dir.
         branch=f"automation/dev-{task['id']}-{task_fingerprint(task)[:10]}-{row['attempt_count']}"
@@ -226,14 +232,16 @@ class DevEngine(Engine):
         datasets=[self.owner_root/d['path'] for d in task['development']['datasets']]
         if (self.owner_root/'node_modules').is_dir():datasets.append(self.owner_root/'node_modules')
         permissions=sandbox_probe(binary,self.owner_root,tree,[*task['development']['writable_paths'],'.agent-output'],datasets,directory,env,review=phase=='review')
-        context=subprocess.run([str(binary),'-C',str(tree),*permissions['flags'],'-c','project_doc_max_bytes=0','-c','features.apps=false','-c','features.plugins=false','debug','prompt-input','No-inference instruction preparation probe.'],env={**env,'CODEX_HOME':str(directory/'probe-codex-home')},capture_output=True,timeout=20)
+        context=subprocess.run([str(binary),'-C',str(tree),*permissions['flags'],'-c','project_doc_max_bytes=0','-c','skills.include_instructions=false','-c','features.apps=false','-c','features.plugins=false','debug','prompt-input','No-inference instruction preparation probe.'],env={**env,'CODEX_HOME':str(directory/'probe-codex-home')},capture_output=True,timeout=20)
         atomic_json(directory/'context-probe.json',{'passed':context.returncode==0,'modelCalled':False,'projectDocMaxBytes':0,'explicitProjectInstructions':True,'promptBytes':len(context.stdout)})
         if context.returncode:raise SafetyError('No-inference context preparation failed; keep command permissions unchanged.')
         schema=directory/'output-schema.json';atomic_json(schema,result_schema(task,phase));last=directory/'last-message.json'
         flags=permissions['flags']
-        command=[str(binary),'-a','never','exec','--ignore-user-config','--json','--color','never',*flags,'-c','project_doc_max_bytes=0','-c','features.apps=false','-c','features.plugins=false','-c','web_search="disabled"','-c','features.multi_agent=false','-c','features.multi_agent_v2=false','-C',str(tree),'--output-schema',str(schema),'-o',str(last),'-']
+        command=[str(binary),'-a','never','exec','--ignore-user-config','--json','--color','never',*flags,'-c','project_doc_max_bytes=0','-c','skills.include_instructions=false','-c','features.apps=false','-c','features.plugins=false','-c','web_search="disabled"','-c','features.multi_agent=false','-c','features.multi_agent_v2=false','-C',str(tree),'--output-schema',str(schema),'-o',str(last),'-']
         role='independent_reviewer' if phase=='review' else task['assigned_role']
-        prompt={'project_instructions':self.project_instructions(tree,task),'task_id':task['id'],'role':role,'phase':phase,'task':task['description'],'acceptance_criteria':task['acceptance_criteria'],'permitted_outputs':task['development']['writable_paths'],'read_only_datasets':[str(x) for x in datasets if x.name!='node_modules'],'review_findings':findings or [],'instructions':('Review the trusted .agent-review.diff/files and .agent-review.json local check receipt independently. Check previous review findings against the current revision; distinguish resolved findings from new supported issues and report contradictory requirements rather than alternately demanding incompatible changes. Do not modify files. Accept only supported ordinary code correctness; flag product decisions as requires_owner_decision. Never authorize a milestone or restricted action.' if phase=='review' else 'Implement only the exact authorized files. Read relevant installed guides if Next code. Do not run git, network, databases, package installation, credentials, migrations, backfills or scheduling. Tests run separately by the controller; implement meaningful tests required by the task. Do not broaden scope. Preserve unknown evidence. Return exact structured result.')}
+        from context_package import prepare as prepare_context
+        package,context_record=prepare_context(self,task,tree,phase,run_id,self.project_instructions(tree,task),findings)
+        prompt={'task_context_package':package,'context_fingerprint':context_record['contextFingerprint'],'read_only_datasets':[str(x) for x in datasets if x.name!='node_modules'],'instructions':('Review the trusted .agent-review.diff/files and .agent-review.json local check receipt independently. Check previous review findings against the current revision; distinguish resolved findings from new supported issues and report contradictory requirements rather than alternately demanding incompatible changes. Do not modify files. Accept only supported ordinary code correctness; flag product decisions as requires_owner_decision. Never authorize a milestone or restricted action.' if phase=='review' else 'Implement only the exact authorized files. Read relevant installed guides if Next code. Do not run git, network, databases, package installation, credentials, migrations, backfills or scheduling. Tests run separately by the controller; implement meaningful tests required by the task. Do not broaden scope. Preserve unknown evidence. Return exact structured result.')}
         out=directory/'events.jsonl';err=directory/'stderr.log';started=time.monotonic()
         failure=None
         try:
@@ -250,7 +258,7 @@ class DevEngine(Engine):
     def run_process(self,command,tree,env,body,stdout,stderr,timeout,task,run_id,phase):
         self.guard(task)
         with self.lock('control',True):
-            if self.control()['mode'] in {'paused','emergency_stop','approval_required'}:raise Interrupted('Owner paused execution.')
+            self.guard(task)
             process=subprocess.Popen([sys.executable,'-c','import os;os.umask(0o077);'+CHILD_WRAPPER,*command],stdin=subprocess.PIPE,stdout=stdout,stderr=stderr,cwd=tree,env=env,start_new_session=True)
             identity=process_identity(process.pid)
             if not identity:
@@ -361,11 +369,13 @@ class DevEngine(Engine):
         if task['development']['push']:self.push_verified(row,state)
         return commit
     def push_verified(self,row,state):
-        self.guard()
+        task_id=next((k for k,v in state.get('tasks',{}).items() if v is row),None)
+        task=next((t for t in self.queue()['tasks'] if t['id']==task_id),None)
+        self.guard(task)
         branch=self.git('branch','--show-current').decode().strip();remote=self.git('remote','get-url','origin').decode().strip()
         if branch!='main' or remote not in {'https://github.com/VickenMat/FantasySportsSite.git','git@github.com:VickenMat/FantasySportsSite.git'}:raise SafetyError('Push only to configured authorized main/upstream; no alternate remotes.')
         for attempt in range(3):
-            self.guard()
+            self.guard(task)
             try:self.git('-c','credential.helper=osxkeychain','push','origin','main');break
             except SafetyError:
                 if attempt==2:raise

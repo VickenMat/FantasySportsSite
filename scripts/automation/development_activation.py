@@ -192,7 +192,7 @@ def prepare(engine, bind_pending=False):
     if bind_pending:
         _owner_only()
     with engine.lock():
-        if engine.control()['mode'] not in {'assisted', 'manual'}:
+        if engine.control()['mode'] not in {'assisted', 'manual','paused','emergency_stop','approval_required'}:
             raise SafetyError('Prepare development scheduling only while the controller is inactive and assisted/manual.')
         approvals = engine.approvals()
         matches = [entry for entry in approvals['approvals'] if entry.get('id') == APPROVAL_ID]
@@ -210,6 +210,9 @@ def prepare(engine, bind_pending=False):
                     'queue_authorizations': _queue_authorizations(engine),
                     'rendered_scheduler': {'path': str(path.relative_to(engine.owner_root)),
                                            'sha256': hashlib.sha256(payload).hexdigest()}}
+        previous=read_json(_rooted(engine, MANIFEST),{})
+        if previous and previous!=manifest:
+            atomic_json(engine.runtime/'approval-history'/(fingerprint(previous)+'.json'),{'preservedAt':stamp(),'manifest':previous,'approval':matches[0]})
         atomic_json(_rooted(engine, MANIFEST), manifest)
         plan = development_activation_plan(engine)
         if bind_pending:
