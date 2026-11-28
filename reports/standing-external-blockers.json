@@ -1,0 +1,55 @@
+{
+  "at": "2026-11-28T23:21:00.034157Z",
+  "modelCalled": false,
+  "taskDefinitionsChanged": false,
+  "attemptsReset": false,
+  "scientificAcceptanceChanged": false,
+  "changes": [
+    {
+      "taskId": "M62-NHL-STATS-005",
+      "previous": {
+        "status": "ready",
+        "blocker_classification": null
+      },
+      "currentStatus": "blocked",
+      "targetFingerprint": "f35a1bd3780c574ecd351af14c315014fa525abc72ff5cdb75f0e120bad1b6af",
+      "attemptCount": 0,
+      "reason": "53 corrected starter components need explicit credit. Existing52 official summaries show contextual sole-goalie evidence but not explicit credit; no approved inference/award rule."
+    },
+    {
+      "taskId": "M61-COMPLETION-003",
+      "previous": {
+        "status": "ready",
+        "blocker_classification": null
+      },
+      "currentStatus": "blocked",
+      "targetFingerprint": "5b9076dc21bfd686bd7d0dec8392ced4e7658df3ad44d80a0c4b68145e3d6662",
+      "attemptCount": 0,
+      "reason": "Missing actual completion days NFL270/NHL1260/MLB3/NBA1; scheduled dates/clock-free final rows and fetch times cannot substitute."
+    },
+    {
+      "taskId": "M61-INVENTORY-002",
+      "previous": {
+        "status": "ready",
+        "blocker_classification": null
+      },
+      "currentStatus": "blocked",
+      "targetFingerprint": "2f8f5140ceac09b5fc9f3f058e408f15a3a4ad0ac867eb00d0cf9fbd449b9d50",
+      "attemptCount": 1,
+      "reason": "2430 MLB+1312 NHL exact game keys pinned. Shared-upstream alternative is retained but not accepted as independent D6 closure; no new approximation authorized."
+    },
+    {
+      "taskId": "M62-PARTICIPATION-004",
+      "previous": {
+        "status": "ready",
+        "blocker_classification": null
+      },
+      "currentStatus": "blocked",
+      "targetFingerprint": "1ee72dcd29f6415b693e0e1f3966db68e5162f00a4011b36216b6922eabdd09e",
+      "attemptCount": 0,
+      "reason": "12479 total unresolved assignments include53 already-played missing-SO cases, separately targeted;12426 remaining assignments need participation/membership evidence. Missing rows/nonstarting pitchers never prove DNP; applicable rosters and category completeness required."
+    }
+  ],
+  "queueStatusMetadataUpdated": true,
+  "authorizationDefinitionFingerprintsUnchanged": true
+}

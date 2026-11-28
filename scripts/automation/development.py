@@ -117,6 +117,9 @@ class DevEngine(Engine):
         return {'available':True,'maxTasks':2,'maxSpecialists':3,'execution':'serial specialist stages, isolated worktrees','budgets':BUDGETS,'dailyModelLaunchLimit':DAILY_MODELS,'automaticReview':True,'automaticIntegration':True}
     def activation_plan(self,approval_id='DEV-ACTIVATION-001'):
         from development_activation import development_activation_plan
+        if approval_id=='DEV-EXPANSION-001':
+            from standing_activation import plan
+            return plan(self)
         if approval_id!='DEV-ACTIVATION-001':raise SafetyError('Development proposal ID differs.')
         return development_activation_plan(self)
     def policy(self,task,validate_data=True):
@@ -124,8 +127,11 @@ class DevEngine(Engine):
         if denied:raise SafetyError(reason)
         if task['execution_kind']!='writable_implementation' or not {'implement','run_tests'}.issubset(task['authorization_scope']['actions']):raise SafetyError('Explicit writable implementation/test scope required.')
         value=validate_development(task.get('development'))
+        if task.get('subtask'):
+            from subtasks import authorize_child
+            authorize_child(self,task)
         grant=read_json(self.owner_root/'docs/automation/DEVELOPMENT_TASKS.json')
-        if grant.get('version')!=1 or grant.get('tasks',{}).get(task['id'])!={'task_fingerprint':task_fingerprint(task),'development':value}:raise SafetyError('Task lacks unchanged exact owner-maintained development grant.')
+        if not task.get('subtask') and (grant.get('version')!=1 or grant.get('tasks',{}).get(task['id'])!={'task_fingerprint':task_fingerprint(task),'development':value}):raise SafetyError('Task lacks unchanged exact owner-maintained development grant.')
         for item in value['datasets'] if validate_data else []:
             source=self.owner_root/item['path']
             if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(self.owner_root/'data') or hashlib.file_digest(source.open('rb'),'sha256').hexdigest()!=item['sha256']:raise SafetyError('Dataset grant missing or changed.')
@@ -142,7 +148,10 @@ class DevEngine(Engine):
         if mode in {'paused','emergency_stop','approval_required','manual'} or queue_mode in {'paused','emergency_stop','approval_required','manual'}:raise Interrupted('Persistent owner control prevents further phases.')
         if queue_mode not in {'assisted','development_autonomous'}:raise SafetyError('Queue mode is not authorized for development.')
         if mode=='development_autonomous':
-            from development_activation import verify_armed
+            if (self.runtime/'standing-activation.json').exists():
+                from standing_activation import verify_armed
+            else:
+                from development_activation import verify_armed
             verify_armed(self)
         elif mode!='assisted' or queue_mode not in {'assisted','development_autonomous'}:raise SafetyError('Only explicit assisted or armed development execution is permitted.')
         if task:
@@ -345,6 +354,8 @@ class DevEngine(Engine):
         self.guard(task);self.policy(task)
         if shutil.disk_usage(self.runtime).free<512*1024*1024:raise SafetyError('Insufficient local checkpoint disk space.')
         run_id=uuid.uuid4().hex;row.update(status='running',phase=phase,run_id=run_id,phase_started_at=stamp());self.save(state);self.event('development_phase_started',task_id=task['id'],run_id=run_id,phase=phase)
+        from subtasks import reserve_resources
+        reserve_resources(self,task,state,phase,run_id)
         self.reserve_model(state);started=time.monotonic()
         try:return validate_result((executor or self.model)(task,tree,phase,run_id,min(task['development']['model_seconds'],BUDGETS['review']) if phase=='review' else task['development']['model_seconds'],findings),task,'implementation' if phase=='implementation' else 'review')
         finally:
@@ -388,6 +399,8 @@ class DevEngine(Engine):
             resume=control.get('resume_mode') or ('development_autonomous' if control.get('mode')=='development_autonomous' else 'assisted')
             atomic_json(self.control_path,{'version':1,'mode':'paused','reason':'MODEL_LAUNCH_BUDGET' if local else 'CODEX_USAGE_LIMIT','resume_mode':resume,'updated_at':stamp()})
     def maybe_resume_managed_pause(self,state):
+        lifecycle=read_json(self.runtime/'workspace/lifecycle.json',{})
+        if lifecycle.get('ownerPause') or lifecycle.get('drain'):return False
         control=self.control()
         if control.get('mode')!='paused':return True
         if control.get('reason') not in {'MODEL_LAUNCH_BUDGET','CODEX_USAGE_LIMIT'} or control.get('resume_mode') not in {'assisted','development_autonomous'}:return False
@@ -400,7 +413,10 @@ class DevEngine(Engine):
         try:
             self.quota_check()
             if control['resume_mode']=='development_autonomous':
-                from development_activation import verify_armed
+                if (self.runtime/'standing-activation.json').exists():
+                    from standing_activation import verify_armed
+                else:
+                    from development_activation import verify_armed
                 verify_armed(self)
         except (SafetyError,OSError,subprocess.SubprocessError):return False
         with self.lock('control',True):
@@ -485,7 +501,11 @@ class DevEngine(Engine):
                 for row in candidates:
                     if row['execution_kind']!='writable_implementation':continue
                     task=next(t for t in queue['tasks'] if t['id']==row['id'])
-                    try:self.policy(task)
+                    try:
+                        self.policy(task)
+                        from subtasks import assert_admission,required_complete
+                        assert_admission(self,task,state)
+                        if not task.get('subtask') and not required_complete(self,task['id'],state):continue
                     except SafetyError as error:
                         target=state['tasks'].setdefault(task['id'],{});target.update(status='approval_required' if authorize(task,self.approvals())[0]=='approval_required' else 'blocked',definition_fingerprint=task_fingerprint(task),blocker_classification='DEVELOPMENT_SCOPE_REQUIRES_REVIEW');self.save(state);continue
                     selected=task;break
@@ -519,6 +539,8 @@ class DevEngine(Engine):
                         names=self.changes(task,tree)
                         pinned=fingerprint({n:hashlib.sha256((tree/n).read_bytes()).hexdigest() for n in names})
                         row.update(phase='testing');self.save(state)
+                        from subtasks import reserve_resources
+                        reserve_resources(self,task,state,'testing',uuid.uuid4().hex)
                         checks=(checker or self.checks)(task,tree,row,state)
                         if not checks or any(c.get('exitCode')!=0 for c in checks):raise SafetyError('Local acceptance checks failed.')
                         if self.changes(task,tree)!=names or fingerprint({n:hashlib.sha256((tree/n).read_bytes()).hexdigest() for n in names})!=pinned:raise SafetyError('Implementation changed during local checks.')

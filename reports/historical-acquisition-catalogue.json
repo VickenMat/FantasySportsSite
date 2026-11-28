@@ -1,0 +1,322 @@
+[
+  {
+    "product": {
+      "id": "nfl-rosters-2026",
+      "provider": "nflverse",
+      "sport": "NFL",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "d6bf193cf205692c2c15d99e056732d096e61f2cd51039b47b698eea3d0074d4",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nfl-statistics-2026",
+      "provider": "nflverse",
+      "sport": "NFL",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "02087a3ec90e2f195c3dd24e78878e4792f541b6cbba0aa0b2fe30f11aeb8dcf",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-skaters-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "bb95a0d1f9038c07b870a76612bc8b8462e1219037b0cb318f16211005a99af1",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-goalies-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "fb94f580e6842b637a535b961fdf9b299104f28a3a10a09f570283fab8d950e7",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-scoring-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_scoring/scoring_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "338ddd9e177b2db281c7c8f42ce59618c9d7e0526402411234e376fd6c4e8634",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nba-rosters-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_rosters/rosters_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "fe1182b664c276f4e55bd0ea0abb8eb35e12cde19e9f6d8427f720d30ec7702b",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "mlb-plays-2026",
+      "provider": "sportsdataverse",
+      "sport": "MLB",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pbp/mlb_pbp_2026.csv.gz",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "3080ef3c1ed40df0bcbe8a9ade667475ad6cf7e75af8155e0791f5f221237663",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-events-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_lite/play_by_play_lite_2027.parquet",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "d90fa9d06c16e47dcfe65a2d52c4310d1c18d7808d3c289d5369869a68b255b0",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-game-info-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_info/game_info_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "385f999dd7172662a1c5fd4b2ed7da8aec70a2b797aff599e0274cf30a6b73f8",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nba-listed-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_rosters/rosters_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "27917e89438bd52c83769c711c3cd224a63a70c9022e590e9eefb621e572cec4",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-scoring-structured-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_scoring/scoring_2027.parquet",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "fd5b530191d5311e86dfaf77444411d254083015ca7c847266798da184f59415",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nfl-injuries-2026",
+      "provider": "sportsdataverse",
+      "sport": "NFL",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_injuries/injuries_2026.parquet",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "0993d27bd888f3458a2b4a389e0cc58280e269690fd7f4e0063f86c730073e83",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "mlb-injuries-2026",
+      "provider": "sportsdataverse",
+      "sport": "MLB",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_injuries/injuries_2026.parquet",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "d1e90437b841c1907f3b247ca8ca31361faa1bc000a6b4effe4c1bf1100eb6d1",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nba-injuries-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_injuries/injuries_2027.parquet",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "b1c937ebcb53782a49dd61bac83883f9e95eda216d3f1b6ded8db32420def9aa",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-injuries-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_injuries/injuries_2027.parquet",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "73a561dec441fb2b50202af3841e9baa1b11fae8611d27c4b0adeff136a7a8ee",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nhl-rosters-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_rosters/rosters_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "46098393762f064ad57f6a959efa119d9a4f7187bbd580c1917b56c05e8e546a",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nba-boxscores-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_player_boxscores/player_boxscores_2027.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "de4b4b435cdfabca137551870ff61311a7c90db4bdeef83a850d5658d3fad700",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nba-schedule-results-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "seasonStartYear": 2026,
+      "version": "2026-27",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_schedules/nba_schedule_2027.csv.gz",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "513a9d29ca1c90d46fba60a5dd5771e452745d794a025dd735d4af391ddecadf",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "nfl-results-2026",
+      "provider": "nflverse",
+      "sport": "NFL",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "1fa7a20a8e75584f548cbebbb97a1141c37d63c1b6a9c63fd905a39087e5345d",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  },
+  {
+    "product": {
+      "id": "mlb-schedules-2026",
+      "provider": "sportsdataverse",
+      "sport": "MLB",
+      "seasonStartYear": 2026,
+      "version": "2026",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_schedules/mlb_schedule_2026.csv.gz",
+      "license": "CC-BY-4.0",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "attribution": "nflverse contributors and SportsDataverse contributors; upstream NFL, MLB, NBA and NHL statistical sources as identified in each release. CC BY 4.0. Filtered and normalized for Fantasy Evolution; no endorsement implied. Publication/completion instants are not inferred from artifact update times."
+    },
+    "purposes": [],
+    "permissionFingerprint": "7d1b53116f07212ed5b2dc629b03946cb1891d4375d512b825eaa875a26c4ab2",
+    "status": "PROPOSED_NOT_AUTHORIZED"
+  }
+]

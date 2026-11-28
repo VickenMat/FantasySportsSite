@@ -1,0 +1,50 @@
+{
+  "version": "standing-expansion-verification-1",
+  "baseCommit": "5e04f06",
+  "controllerTests": {
+    "run": 180,
+    "passed": 178,
+    "skipped": 2
+  },
+  "dashboardTests": 61,
+  "projectUnitTests": 416,
+  "acquisitionTargetedTests": 22,
+  "recoveryTargetedTests": 17,
+  "subtaskTargetedTests": 16,
+  "standingActivationTargetedTests": 12,
+  "bothTypeScriptConfigurations": "passed",
+  "eslint": "passed",
+  "frontendBuild": "passed",
+  "productionWebpackBuild": "passed",
+  "browserReport": "reports/expansion-ui-browser.json",
+  "databasePreservation": "reports/standing-preservation.json",
+  "runtimePreservation": "reports/standing-runtime-preservation.json",
+  "frozenArtifacts": 66,
+  "ownerPaused": true,
+  "additionalManagedModelLaunches": 0,
+  "retainedManagedTokens": 1129921,
+  "retainedManagedSessions": 13,
+  "nativeAuthoringUsage": "not exposed by managed receipt collector",
+  "historicalHttpAcquisitions": 0,
+  "newProfessionalFacts": 0,
+  "actualServiceRecoveries": 0,
+  "expandedActivated": false,
+  "expandedInstalled": false,
+  "additionalSpendingUsd": 0,
+  "acquisitionRuntimeAllowlist": [],
+  "handoffRuntimeAllowlist": [],
+  "externallyClassifiedHistoricalParents": 4,
+  "freshProposal": {
+    "approval_id": "DEV-EXPANSION-001",
+    "task_id": "AUTO-EXPANSION-001",
+    "target_fingerprint": "4f9789b28418be5a4cf9e84d8b6a712c060c0a9ef576472a727dcb9c362776b6",
+    "task_fingerprint": "b82d47a4e34e6f1143d68416eb7b00687b52753dfcbe2a5eb5080d25895e0497"
+  },
+  "disclosures": [
+    "Initial parallel Next typecheck raced the production build generated directory; sequential typecheck passed.",
+    "Lifecycle/recovery/acquisition authorization rejection and positive-dispatch cases are isolated fixtures, not live recovery/network/host shutdown.",
+    "Shared provider rate-window consumption is not polled by the dashboard; enforced limits and bounded own receipts are separate.",
+    "No new historical product/season/schema permission or exact handoff data grant is active; executable historical index is empty.",
+    "No scientific review/cohort/V9 baseline acceptance or token-savings measurement is fabricated."
+  ]
+}

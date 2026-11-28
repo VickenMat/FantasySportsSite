@@ -13,6 +13,10 @@ def development_profile(repo):
 
 def activation_plan(engine,repo,approval):
  # Dispatch by the exact prepared approval ID, never reuse read-only authority.
+ if approval.get('id')=='DEV-EXPANSION-001':
+  from standing_activation import plan,SCOPES
+  if set(approval.get('scope',[]))!=set(SCOPES):raise SafetyError('Exact expanded scope required.')
+  return plan(engine)
  if approval.get('id')=='DEV-ACTIVATION-001':
   if not isinstance(approval.get('scope'),list) or len(approval['scope'])!=2 or set(approval['scope'])!={'enable_unattended','enable_writable_execution'}:raise SafetyError('Development activation requires both exact restricted scopes.')
   from development import DevEngine
@@ -47,6 +51,9 @@ def control(repo,payload):
    except (SafetyError,OSError,ValueError,ImportError,AttributeError):plans[identifier]={'stale':True}
   return {'plans':plans}
 
+ if action=='expansion':
+  from standing_activation import status
+  return status(engine)
  if action=='v2':
   from control_center_v2 import snapshot
   return snapshot(engine)
@@ -63,8 +70,12 @@ def control(repo,payload):
   if payload.get('confirmed') is not True:raise SafetyError('Confirm proposal inspection; no worktree is deleted.')
   from control_center_v2 import cleanup_proposal
   return cleanup_proposal(engine,payload.get('taskId'))
+ if action=='prepareReview' and payload.get('approvalId')=='DEV-EXPANSION-001':
+  if payload.get('confirmed') is not True:raise SafetyError('Confirm inert exact review preparation.')
+  from standing_activation import prepare
+  return prepare(engine)
  if action=='prepareReview':
-  if payload.get('confirmed') is not True or payload.get('approvalId')!='DEV-ACTIVATION-001':raise SafetyError('Confirm the exact development review proposal.')
+  if payload.get('confirmed') is not True or payload.get('approvalId') not in {'DEV-ACTIVATION-001','DEV-EXPANSION-001'}:raise SafetyError('Confirm the exact development review proposal.')
   from development import DevEngine
   from development_activation import prepare
   return prepare(DevEngine(repo),bind_pending=True)
@@ -82,7 +93,7 @@ def control(repo,payload):
   return {'mode':'paused','cancelled':terminate_group(active.get('child'))}
  if action not in {'prioritize','guidance','concurrency','approve','reject'}:raise SafetyError('Unsupported owner control.')
  with engine.lock():
-  queue=engine.queue()
+  queue=read_json(engine.queue_path)
   if action=='concurrency':
    value=payload.get('limit')
    if isinstance(value,bool) or not isinstance(value,int) or not 1<=value<=3:raise SafetyError('Concurrency must be between one and three.')
@@ -132,6 +143,7 @@ def control(repo,payload):
    if not isinstance(raw_expiry,str):raise SafetyError('Explicit expiration is required.')
    expires=parse_time(raw_expiry)
    if expires<=now():raise SafetyError('A future explicit expiration is required.')
+   if approval['id']=='DEV-EXPANSION-001' and expires>now()+dt.timedelta(days=7):raise SafetyError('Expanded authorization is limited to seven days from the owner decision.')
    candidates=[t for t in queue['tasks'] if t['authorization_scope'].get('approval_id')==approval['id']]
    if len(candidates)!=1 or task_fingerprint(candidates[0])!=task_hash or candidates[0]['authorization_scope'].get('target_fingerprint')!=target:raise SafetyError('Approval does not bind the current task.')
    plan=activation_plan(engine,repo,approval)

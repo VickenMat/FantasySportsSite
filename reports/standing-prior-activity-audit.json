@@ -1,0 +1,66 @@
+{
+  "readOnly": true,
+  "since": "2026-11-28T14:52:51.556Z",
+  "allOriginalPrefixesPreserved": true,
+  "prefixes": {
+    "GameCompletionEvidence": {
+      "original": {
+        "count": "3273",
+        "fingerprint": "0e92d75a8dbc036284600d1d116838d1"
+      },
+      "currentOriginalPrefix": {
+        "count": "3273",
+        "fingerprint": "0e92d75a8dbc036284600d1d116838d1"
+      },
+      "preserved": true
+    },
+    "ImportBatch": {
+      "original": {
+        "count": "687",
+        "fingerprint": "87bdd99d5a86614ae6c93f8ac2078b1e"
+      },
+      "currentOriginalPrefix": {
+        "count": "687",
+        "fingerprint": "87bdd99d5a86614ae6c93f8ac2078b1e"
+      },
+      "preserved": true
+    },
+    "PlayerGameStat": {
+      "original": {
+        "count": "188540",
+        "fingerprint": "261d15eee609a266f7d7e8a08ab644f4"
+      },
+      "currentOriginalPrefix": {
+        "count": "188540",
+        "fingerprint": "261d15eee609a266f7d7e8a08ab644f4"
+      },
+      "preserved": true
+    },
+    "ScoreLedgerEntry": {
+      "original": {
+        "count": "796",
+        "fingerprint": "484d6c61e4bf636c2c568645c074f210"
+      },
+      "currentOriginalPrefix": {
+        "count": "796",
+        "fingerprint": "484d6c61e4bf636c2c568645c074f210"
+      },
+      "preserved": true
+    },
+    "ScoreLedger": {
+      "original": {
+        "count": "784",
+        "fingerprint": "fdb92b51afaf366168fc061c2a575443"
+      },
+      "currentOriginalPrefix": {
+        "count": "784",
+        "fingerprint": "fdb92b51afaf366168fc061c2a575443"
+      },
+      "preserved": true
+    }
+  },
+  "imports": [],
+  "scores": [],
+  "evidence": [],
+  "interpretation": "Pre-existing live worker append activity; Standing expansion made no operational writes. Exact source and decision records remain independently inspectable."
+}

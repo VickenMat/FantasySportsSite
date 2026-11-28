@@ -128,8 +128,9 @@ class V2ContextLifecycleTests(unittest.TestCase):
 
     def test_explicit_owner_pause_survives_raw_control_resume(self):
         self.lifecycle(drain=False)
-        self.dev.resume()
-        self.assertEqual(self.dev.control()['mode'], 'assisted')
+        with self.assertRaises(SafetyError):
+            self.dev.resume()
+        self.assertEqual(self.dev.control()['mode'], 'paused')
         with self.assertRaises(Interrupted): self.dev.guard(self.task('A'))
         self.assertTrue(json.loads((self.dev.runtime / 'workspace/lifecycle.json').read_text())['ownerPause'])
         self.assertEqual(self.dev.state()['executions'], [])

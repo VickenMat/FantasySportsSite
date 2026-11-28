@@ -1,0 +1,10 @@
+import {readdir,lstat,readFile,realpath} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+/** Bounded read-only projection of this operator's own immutable receipts. */
+export async function historicalProgress(root='data/historical_evidence',maxReceipts=100){
+ if(!Number.isInteger(maxReceipts)||maxReceipts<1||maxReceipts>1000)throw Error('Invalid receipt projection bound.');
+ const directory=resolve(root,'receipts');let names:string[]=[];try{if((await realpath(directory))!==directory)throw Error('Receipt source cannot traverse symlinks.');names=await readdir(directory);}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
+ const candidates: {name:string;mtime:number}[]=[];for(const name of names){if(!/^[a-f0-9-]{36}\.json$/.test(name))continue;const stat=await lstat(join(directory,name));if(stat.isFile()&&!stat.isSymbolicLink()&&stat.size<=128*1024)candidates.push({name,mtime:stat.mtimeMs});}
+ const requests=[];for(const {name} of candidates.sort((a,b)=>b.mtime-a.mtime).slice(0,maxReceipts)){let r:Record<string,unknown>;try{r=JSON.parse(await readFile(join(directory,name),'utf8'));}catch{continue;}if(!['HISTORICAL_ACQUISITION_RECEIPT_V1','HISTORICAL_ACQUISITION_FAILURE_V1'].includes(String(r.version)))continue;const metric=(v:unknown)=>typeof v==='number'&&Number.isSafeInteger(v)&&v>=0?v:null;requests.push({receiptId:name.slice(0,-5),manifestFingerprint:typeof r.manifestFingerprint==='string'&&/^[a-f0-9]{64}$/.test(r.manifestFingerprint)?r.manifestFingerprint:null,status:r.version==='HISTORICAL_ACQUISITION_RECEIPT_V1'?'RETRIEVED_PENDING_SCIENTIFIC_REVIEW':'FAILED_RETAINED_RECEIPT',requestsUsed:metric(r.requestsUsed),retrievedBytes:metric(r.retrievedBytes),transferredBytes:metric(r.transferredBytes),quarantined:metric(r.quarantined),scientificReview:r.version==='HISTORICAL_ACQUISITION_RECEIPT_V1'?'PENDING':'NOT_READY'});}
+ return{requests,coverage:{maxReceipts,observedReceipts:candidates.length,returnedReceipts:requests.length,truncated:candidates.length>maxReceipts},provenance:'OWN_IMMUTABLE_OPERATOR_RECEIPTS_READ_ONLY_NO_INFERENCE'};
+}

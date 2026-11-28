@@ -1,0 +1,532 @@
+{
+  "version": "HISTORICAL_ACQUISITION_STATUS_V1",
+  "authority": "PROPOSED_INACTIVE",
+  "requests": [
+    {
+      "id": "HIST-NHL-SHUTOUT-2023",
+      "taskId": "M62-NHL-STATS-005",
+      "purpose": "SHUTOUT_CREDIT",
+      "sport": "NHL",
+      "season": 2023,
+      "priority": 1,
+      "inventory": "shutout",
+      "blockedReason": "53 corrected starter components need explicit credit. Existing52 official summaries show contextual sole-goalie evidence but not explicit credit; no approved inference/award rule.",
+      "targetCount": 53,
+      "targetFingerprint": "f35a1bd3780c574ecd351af14c315014fa525abc72ff5cdb75f0e120bad1b6af",
+      "targetPath": "data/historical_evidence/proposals/shutout-targets.json",
+      "status": "TARGETS_PINNED_SOURCE_PERMISSION_OR_EVIDENCE_REVIEW_REQUIRED",
+      "scientificReview": "PENDING",
+      "retrievedBytes": 0,
+      "requestsUsed": 0,
+      "manifestPath": null,
+      "newNetworkAuthority": false
+    },
+    {
+      "id": "HIST-COMPLETION-2023",
+      "taskId": "M61-COMPLETION-003",
+      "purpose": "COMPLETION_UTC_DAY",
+      "sport": "ALL",
+      "season": 2023,
+      "priority": 2,
+      "inventory": "completion",
+      "blockedReason": "Missing actual completion days NFL270/NHL1260/MLB3/NBA1; scheduled dates/clock-free final rows and fetch times cannot substitute.",
+      "targetCount": 1534,
+      "targetFingerprint": "5b9076dc21bfd686bd7d0dec8392ced4e7658df3ad44d80a0c4b68145e3d6662",
+      "targetPath": "data/historical_evidence/proposals/completion-targets.json",
+      "status": "TARGETS_PINNED_SOURCE_PERMISSION_OR_EVIDENCE_REVIEW_REQUIRED",
+      "scientificReview": "PENDING",
+      "retrievedBytes": 0,
+      "requestsUsed": 0,
+      "manifestPath": null,
+      "newNetworkAuthority": false
+    },
+    {
+      "id": "HIST-INVENTORY-2023",
+      "taskId": "M61-INVENTORY-002",
+      "purpose": "INVENTORY",
+      "sport": "MLB,NHL",
+      "season": 2023,
+      "priority": 3,
+      "inventory": "inventory",
+      "blockedReason": "2430 MLB+1312 NHL exact game keys pinned. Shared-upstream alternative is retained but not accepted as independent D6 closure; no new approximation authorized.",
+      "targetCount": 3742,
+      "targetFingerprint": "2f8f5140ceac09b5fc9f3f058e408f15a3a4ad0ac867eb00d0cf9fbd449b9d50",
+      "targetPath": "data/historical_evidence/proposals/inventory-targets.json",
+      "status": "TARGETS_PINNED_SOURCE_PERMISSION_OR_EVIDENCE_REVIEW_REQUIRED",
+      "scientificReview": "PENDING",
+      "retrievedBytes": 0,
+      "requestsUsed": 0,
+      "manifestPath": null,
+      "newNetworkAuthority": false
+    },
+    {
+      "id": "HIST-PARTICIPATION-2023",
+      "taskId": "M62-PARTICIPATION-004",
+      "purpose": "PARTICIPATION",
+      "sport": "ALL",
+      "season": 2023,
+      "priority": 4,
+      "inventory": "participation",
+      "blockedReason": "12479 total unresolved assignments include53 already-played missing-SO cases, separately targeted;12426 remaining assignments need participation/membership evidence. Missing rows/nonstarting pitchers never prove DNP; applicable rosters and category completeness required.",
+      "targetCount": 12426,
+      "targetFingerprint": "1ee72dcd29f6415b693e0e1f3966db68e5162f00a4011b36216b6922eabdd09e",
+      "targetPath": "data/historical_evidence/proposals/participation-targets.json",
+      "status": "TARGETS_PINNED_SOURCE_PERMISSION_OR_EVIDENCE_REVIEW_REQUIRED",
+      "scientificReview": "PENDING",
+      "retrievedBytes": 0,
+      "requestsUsed": 0,
+      "manifestPath": null,
+      "newNetworkAuthority": false
+    }
+  ],
+  "providers": [
+    {
+      "sourceId": "nfl-rosters-2026",
+      "provider": "nflverse",
+      "sport": "NFL",
+      "season": "2026",
+      "purpose": "ROSTER_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv",
+      "licenseReference": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "maxBytes": 8388608
+    },
+    {
+      "sourceId": "nfl-statistics-2026",
+      "provider": "nflverse",
+      "sport": "NFL",
+      "season": "2026",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "licenseReference": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "maxBytes": 16777216
+    },
+    {
+      "sourceId": "nhl-skaters-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_skater_boxscores/skater_box_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 16777216
+    },
+    {
+      "sourceId": "nhl-goalies-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_goalie_boxscores/goalie_box_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 4194304
+    },
+    {
+      "sourceId": "nhl-scoring-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_scoring/scoring_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 16777216
+    },
+    {
+      "sourceId": "nba-rosters-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "ROSTER_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_rosters/rosters_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 4194304
+    },
+    {
+      "sourceId": "mlb-plays-2026",
+      "provider": "sportsdataverse",
+      "sport": "MLB",
+      "season": "2026",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pbp/mlb_pbp_2026.csv.gz",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 33554432
+    },
+    {
+      "sourceId": "nhl-events-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_pbp_lite/play_by_play_lite_2027.parquet",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 16777216
+    },
+    {
+      "sourceId": "nhl-game-info-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "GAME_STATE_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_game_info/game_info_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 1048576
+    },
+    {
+      "sourceId": "nba-listed-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "ROSTER_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_rosters/rosters_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 4194304
+    },
+    {
+      "sourceId": "nhl-scoring-structured-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_scoring/scoring_2027.parquet",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 4194304
+    },
+    {
+      "sourceId": "nfl-injuries-2026",
+      "provider": "sportsdataverse",
+      "sport": "NFL",
+      "season": "2026",
+      "purpose": "AVAILABILITY_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nfl_injuries/injuries_2026.parquet",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 8388608
+    },
+    {
+      "sourceId": "mlb-injuries-2026",
+      "provider": "sportsdataverse",
+      "sport": "MLB",
+      "season": "2026",
+      "purpose": "AVAILABILITY_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_mlb_injuries/injuries_2026.parquet",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 8388608
+    },
+    {
+      "sourceId": "nba-injuries-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "AVAILABILITY_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_injuries/injuries_2027.parquet",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 8388608
+    },
+    {
+      "sourceId": "nhl-injuries-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "AVAILABILITY_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nhl_injuries/injuries_2027.parquet",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 8388608
+    },
+    {
+      "sourceId": "nhl-rosters-2027",
+      "provider": "sportsdataverse",
+      "sport": "NHL",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "ROSTER_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nhl_rosters/rosters_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 2097152
+    },
+    {
+      "sourceId": "nba-boxscores-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_player_boxscores/player_boxscores_2027.csv",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 8388608
+    },
+    {
+      "sourceId": "nba-schedule-results-2027",
+      "provider": "sportsdataverse",
+      "sport": "NBA",
+      "season": "2026-27 (file ending2027)",
+      "purpose": "STATISTICAL_RELEASE",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_schedules/nba_schedule_2027.csv.gz",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 2097152
+    },
+    {
+      "sourceId": "nfl-results-2026",
+      "provider": "nflverse",
+      "sport": "NFL",
+      "season": "2026",
+      "purpose": "GAME_STATE_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+      "licenseReference": "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md",
+      "maxBytes": 4194304
+    },
+    {
+      "sourceId": "mlb-schedules-2026",
+      "provider": "sportsdataverse",
+      "sport": "MLB",
+      "season": "2026",
+      "purpose": "GAME_STATE_SNAPSHOT",
+      "status": "EXISTING_EXACT_CURRENT_RELEASE_PERMISSION",
+      "reason": "Existing release permission is not blanket historical season/purpose authority.",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_schedules/mlb_schedule_2026.csv.gz",
+      "licenseReference": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.md",
+      "maxBytes": 131072
+    },
+    {
+      "sourceId": "retained:nba_crosswalk",
+      "provider": "sportsdataverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_crosswalk/nba_player_crosswalk_2024.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "dcb4958917e123722f5437f21d80aea01d6f5e32ab20e604432e383a32be9342",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:weekly_rosters",
+      "provider": "nflverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2023.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "0fa5abf9b462a087ecb17f3268ed7233ce9935e95d77be94ad6bac66adf8e281",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:snap_counts",
+      "provider": "nflverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2023.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "97873cab365dfb39286bc1de3ac772fa4b51f09cce52ae5f8317e006cc007f62",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:pbp",
+      "provider": "nflverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:nba_stats_schedules",
+      "provider": "sportsdataverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_schedules/nba_schedule_2024.csv.gz",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "b44f928855750ed16ad92548c1d9a659c263e550fa058839e7da89adec4daa5b",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:espn_nba_game_rosters",
+      "provider": "sportsdataverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_game_rosters/game_rosters_2024.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "f9e48a0280cd217d100b6de1112d38a95209b08683c42bf77bf6c658b7fd8303",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:espn_nba_player_boxscores",
+      "provider": "sportsdataverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_player_boxscores/player_box_2024.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "1e500a538ec45ddbcb58d9789b5494f8db4f25658eafd01d90f2d09600921665",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:espn_nba_pbp",
+      "provider": "sportsdataverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/espn_nba_pbp/play_by_play_2024.parquet",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "bda57bcb4f8aae57428979ac4a0f766f67c52c770d85b0e7fcf7237a333704b0",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    },
+    {
+      "sourceId": "retained:mlb_pbp",
+      "provider": "sportsdataverse",
+      "season": "2023 /2023-24 exact retained filename",
+      "purpose": "Existing M6 evidence inspection only; no new retrieval",
+      "status": "RETAINED_HASH_VERIFIED_NO_RETRIEVAL_NEEDED",
+      "sourceUrl": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/mlb_pbp/mlb_pbp_2023.csv.gz",
+      "license": "CC-BY-4.0",
+      "sourceSha256": "b4e02a37d99b87e5f76560c78ea7e65be989705057186d686265e882330f4b97",
+      "reason": "Use these immutable bytes first; prior retrieval is not standing authority to refetch every product/season."
+    }
+  ],
+  "manifests": [],
+  "diagnosis": {
+    "acceptedFourSportCycles": 0,
+    "actualNhlMissingInputs": {
+      "shutout": 53
+    },
+    "canonicalGames": 5244,
+    "correctedUnresolved": 12479,
+    "methodologyFingerprint": "3cd6215433978e520fc215dda4f4aa83463193c9a89b483ce4c1b24f9e1a1daa",
+    "missingCompletionBySport": {
+      "MLB": 3,
+      "NBA": 1,
+      "NFL": 270,
+      "NHL": 1260
+    },
+    "missingCompletionDays": 1534,
+    "networkCalls": 0,
+    "nhlIncompleteShutout": 53,
+    "operationalWrites": 0,
+    "scientificAcceptanceChanged": false,
+    "sources": [
+      {
+        "path": "reports/m62-game-reconciliation.json",
+        "sha256": "4e6be0af4c1d78c4491b26c6ef6553548d1d515cf9fb126158391cd7934f3929"
+      },
+      {
+        "path": "reports/m62-corrected-seed31.json",
+        "sha256": "1e3180d770edb52f6aece8c36e9288a9f1ab910a2830b646c37ee14255630faa"
+      },
+      {
+        "path": "reports/m62-denominator-bridge.json",
+        "sha256": "20bdbdd7688b5313d54d949eb2ce866c8eeae994645a2ae5424ba23dd4858b00"
+      },
+      {
+        "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+        "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+      },
+      {
+        "path": "data/simulation/evidence_closure_v1/corrected/seed-31.json",
+        "sha256": "abcbf42a806c5af4c44b7981572d8dd48b02596cda2f87c16a7e8c8e9f01fe81"
+      }
+    ],
+    "targetInventories": {
+      "completion": {
+        "count": 1534,
+        "fingerprint": "5b9076dc21bfd686bd7d0dec8392ced4e7658df3ad44d80a0c4b68145e3d6662",
+        "path": "data/historical_evidence/proposals/completion-targets.json"
+      },
+      "inventory": {
+        "count": 3742,
+        "fingerprint": "2f8f5140ceac09b5fc9f3f058e408f15a3a4ad0ac867eb00d0cf9fbd449b9d50",
+        "path": "data/historical_evidence/proposals/inventory-targets.json"
+      },
+      "participation": {
+        "count": 12426,
+        "fingerprint": "1ee72dcd29f6415b693e0e1f3966db68e5162f00a4011b36216b6922eabdd09e",
+        "path": "data/historical_evidence/proposals/participation-targets.json"
+      },
+      "shutout": {
+        "count": 53,
+        "fingerprint": "f35a1bd3780c574ecd351af14c315014fa525abc72ff5cdb75f0e120bad1b6af",
+        "path": "data/historical_evidence/proposals/shutout-targets.json"
+      },
+      "unresolvedAssignments": {
+        "count": 12479,
+        "fingerprint": "ec7c7e2d0028a81860fe5ce2ebfabf335b17698be64ad228f637a8bedc17baae",
+        "path": "data/historical_evidence/proposals/unresolvedAssignments-targets.json"
+      }
+    },
+    "verifiedCompletionDays": 3710,
+    "version": "HISTORICAL_LOCAL_DIAGNOSIS_V1"
+  },
+  "rateLimits": {
+    "perMinute": 60,
+    "perHour": 600,
+    "sharedWithExistingReleaseScheduler": true,
+    "activeAcquisitionRequests": 0
+  },
+  "quarantine": {
+    "newRecords": 0
+  },
+  "scientificReview": "PENDING",
+  "provenance": {
+    "fixture": false,
+    "networkCalls": 0,
+    "operationalWrites": 0,
+    "retainedObjectsVerified": 9
+  },
+  "gate": "Exact expanded activation AND individually approved manifest/product/season/purpose required; current approved-acquisition list is empty."
+}

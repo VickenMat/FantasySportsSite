@@ -1,0 +1,70 @@
+{
+  "observedAt": "2026-11-28T22:56:02.111892+00:00",
+  "observation": "READ_ONLY_LOCAL_HEALTH_NO_RECOVERY",
+  "httpStatus": 503,
+  "application": "available",
+  "database": "connected",
+  "status": "degraded",
+  "workerStates": {
+    "draftState": "HEALTHY",
+    "gameplayState": "HEALTHY",
+    "data": "HEALTHY"
+  },
+  "blockedDrafts": 1,
+  "blockedSchedules": 0,
+  "leagueHealth": "BLOCKED",
+  "data": {
+    "status": "HEALTHY",
+    "enabledBatchSources": 20,
+    "synchronized": 20,
+    "retrying": 0,
+    "stale": 0,
+    "liveFeedEnabled": false
+  },
+  "canonicalCompetition": {
+    "status": "ACTIVE",
+    "sports": [
+      {
+        "sport": "NFL",
+        "status": "REPLAY_VERIFIED",
+        "failures": 0,
+        "lastCycleProcessed": 0,
+        "lastCycleHeld": 167
+      },
+      {
+        "sport": "NBA",
+        "status": "AWAITING_ELIGIBLE_PROSPECTIVE_SOURCE",
+        "failures": 0,
+        "lastCycleProcessed": 0,
+        "lastCycleHeld": 270
+      },
+      {
+        "sport": "NHL",
+        "status": "REPLAY_VERIFIED",
+        "failures": 0,
+        "lastCycleProcessed": 0,
+        "lastCycleHeld": 405
+      }
+    ]
+  },
+  "recoveryPerformed": false,
+  "databaseWrites": false,
+  "modelsStarted": false,
+  "earlierObservation": {
+    "httpStatus": 503,
+    "dataWorker": "DEGRADED",
+    "canonicalCompetition": "DEGRADED",
+    "blockedDrafts": 1,
+    "sourceRetrying": 0,
+    "sourceStale": 0
+  },
+  "blockedDraftDiagnosis": {
+    "sport": "NBA",
+    "condition": "ROSTER_NONCOMPLIANCE",
+    "benchUsed": 14,
+    "benchLimit": 5,
+    "implementationDefectEstablished": false,
+    "restartAppropriate": false,
+    "resolution": "Commissioner/owner must restore roster compliance through normal authorized gameplay; no player movement performed."
+  }
+}

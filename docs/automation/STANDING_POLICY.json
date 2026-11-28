@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "status": "implementation_approved_runtime_pending",
+  "additionalSpendingUsd": 0,
+  "approvedAcquisitionManifestFingerprints": [],
+  "subtasks": {
+    "maxDepth": 1,
+    "maxChildrenPerParent": 4,
+    "maxQueueTasks": 128,
+    "maxAttemptsPerFamily": 3,
+    "maxModelLaunchesPerFamily": 12,
+    "childRetryLimit": 1
+  },
+  "recovery": {
+    "maxAttemptsPer24h": 2,
+    "cooldownSeconds": 1800,
+    "targets": [
+      "fantasy-stack",
+      "draft-timer",
+      "gameplay",
+      "professional-data"
+    ],
+    "mechanism": "verified_existing_supervisor_only"
+  },
+  "acquisition": {
+    "sharedRequestsPerMinute": 60,
+    "sharedRequestsPerHour": 600,
+    "specialistNetwork": false,
+    "newProductsOrSeasonsRequireOwnerApproval": true
+  },
+  "gates": [
+    "new gameplay",
+    "scoring or methodology",
+    "V10",
+    "historical approximations",
+    "new provider/product/season",
+    "broader network",
+    "migrations/backfills",
+    "deployment",
+    "remote exposure",
+    "increased budgets",
+    "security boundaries",
+    "new milestones"
+  ],
+  "prohibited": [
+    "purchases",
+    "topups",
+    "paid fallback",
+    "new paid services",
+    "force-push",
+    "destructive resets",
+    "protected data deletion",
+    "credential disclosure",
+    "security bypass",
+    "fabricated evidence"
+  ],
+  "approvedEvidenceHandoffFingerprints": [],
+  "maxAuthorizationSeconds": 604800,
+  "approvedEvidenceHandoffBindings": []
+}

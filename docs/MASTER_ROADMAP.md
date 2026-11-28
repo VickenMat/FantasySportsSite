@@ -12,3 +12,6 @@ This index points to authoritative milestone documents; it adds no gameplay spec
 | V10 and M7 | Unauthorized | Do not begin or activate from a queue entry |
 
 Dependency order: close2023 exact inventories and completion evidence; verify applicable roster/participation facts and statistical uncertainty; accept cohort manifest under frozen policies; unchanged V9 validation seeds31–50; M6.1/M6.3 acceptance; only then separately authorized later phases. Do not run reserved2025/51–70 campaigns. Generalize the successfully accepted method to2024,2021,2022,2017,2018;2016 requires sufficient prior warm-up. Keep2019/2020 excluded and partial2026 out of primary baseline.
+
+
+Standing expansion continuation: the existing controller/dashboard now implement bounded inherited subtasks, supervisor-only crash recovery and fixed historical acquisition/review/handoff mechanisms. The previously approved job stays owner-paused; new DEV-EXPANSION-001 runtime scope remains unapproved. [Review and evidence](automation/STANDING_EXPANSION_COMPLETION_REPORT.md). These mechanisms add no historical facts or M6 acceptance; exact source/product/season permissions and scientific gates remain separate.

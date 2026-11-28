@@ -1,3 +1,5 @@
+> Historical5e04f06 review: this prior exact scope was subsequently approved by the owner and installed. Current modified sources are owner-paused and require the separate [expanded review](STANDING_ACTIVATION_REVIEW.md). Statements below describe the original proposal-time observation, not the current installation state.
+
 # Exact unattended development activation review
 
 This is the sole pending activation request, **DEV-ACTIVATION-001**, for task **AUTO-DEVELOPMENT-001**. It supersedes the withdrawn read-only request. No approval, arming or installation has been performed. The later user instruction explicitly withholds persistent scheduling until this new exact writable scope is reviewed and approved.

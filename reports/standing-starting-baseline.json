@@ -1,0 +1,48 @@
+{
+  "version": "standing-starting-baseline-1",
+  "capturedAt": "2026-11-28T22:53:36.928Z",
+  "previousCheckpoint": "5e04f06",
+  "originalAppendOnlyPrefixesPreserved": true,
+  "prefix": {
+    "ProfessionalDataDecision": {
+      "count": "56762",
+      "fingerprint": "ff16a695b554084289a9fc3dc2dc154d"
+    },
+    "ProfessionalDataObservation": {
+      "count": "56762",
+      "fingerprint": "4ec3b7cc70dec9a98cc2e246e33423ed"
+    },
+    "PlayerAvailabilityEvidence": {
+      "count": "1679",
+      "fingerprint": "ae8ef99f4d41b8a20fbe485f608e2581"
+    },
+    "RookieEligibilityEvidence": {
+      "count": "15375",
+      "fingerprint": "47eb0f10812ae8ccaaa4ee7cf0224766"
+    }
+  },
+  "authorizedRecurringActivitySinceCheckpoint": [
+    {
+      "provider": "sportsdataverse-nba-roster",
+      "sport": "NBA",
+      "category": "NBA_POSITION_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Approved prospective NBA granular/family snapshot; exact effective/publication unknown, history retained.",
+      "count": 528
+    },
+    {
+      "provider": "sportsdataverse-open-data",
+      "sport": "NBA",
+      "category": "PLAYER_SNAPSHOT",
+      "outcome": "ACCEPTED",
+      "reason": "Prospective observed professional team association; fantasy ownership unchanged.",
+      "count": 528
+    }
+  ],
+  "sessionRefreshRequiresFreshBaseline": true,
+  "protectedGameplayTablesUnchanged": true,
+  "priorCheckpointDifferences": [],
+  "priorDifferencesRequireInvestigation": false,
+  "freshBaselinePath": "data/operations/standing_before_preservation.json",
+  "productionWrites": 0
+}

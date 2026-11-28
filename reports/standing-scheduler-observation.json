@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-28T23:27:21.294034Z",
+  "oldSchedulerLoaded": true,
+  "oldInstallationUnchanged": true,
+  "ownerPaused": true,
+  "controlMode": "paused",
+  "expandedPending": true,
+  "expandedDecision": null,
+  "expandedExpiresAt": null,
+  "expandedFresh": true,
+  "targetFingerprint": "4f9789b28418be5a4cf9e84d8b6a712c060c0a9ef576472a727dcb9c362776b6",
+  "taskFingerprint": "b82d47a4e34e6f1143d68416eb7b00687b52753dfcbe2a5eb5080d25895e0497",
+  "expandedArmed": false,
+  "expandedInstalled": false,
+  "oldAuthorityRejectsChangedSources": true,
+  "newAuthorityRejectsPendingApproval": true
+}

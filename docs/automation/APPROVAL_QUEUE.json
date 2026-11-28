@@ -47,6 +47,41 @@
         "enable_unattended",
         "enable_writable_execution"
       ],
+      "expires_at": "2026-12-05T23:59:00Z",
+      "status": "approved",
+      "decision": {
+        "actor_kind": "human",
+        "actor": "project_owner",
+        "recorded_at": "2026-11-28T22:36:22.709377Z",
+        "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
+      }
+    },
+    {
+      "id": "DEV-EXPANSION-001",
+      "exact_proposed_action": "Approve the exact expanded standing development policy, inherited bounded subtasks, verified supervisor recovery and fixed approved-manifest acquisition operator",
+      "why_approval_required": "Implementation is approved; expanded runtime security authority remains separately gated",
+      "alternatives": [
+        "Keep owner pause and existing records",
+        "Approve existing development only after a separately reviewed current target"
+      ],
+      "recommendation": "Review limits, product/season exclusions and synthetic versus observed evidence; choose an explicit seven-day expiration",
+      "expected_consequences": "Bounded subscription development and deterministic operators only within exact reviewed scope; no new provider product/season, DB backfill or paid authority",
+      "affected_resources": [
+        "Existing canonical task/state records",
+        "Exact parent file/data grants",
+        "Verified application supervisor only",
+        "Shared provider request budget and immutable evidence storage",
+        "Existing development launchd label"
+      ],
+      "target_fingerprint": "4f9789b28418be5a4cf9e84d8b6a712c060c0a9ef576472a727dcb9c362776b6",
+      "task_fingerprint": "b82d47a4e34e6f1143d68416eb7b00687b52753dfcbe2a5eb5080d25895e0497",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition"
+      ],
       "expires_at": null,
       "status": "pending",
       "decision": null

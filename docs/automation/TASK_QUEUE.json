@@ -88,11 +88,11 @@
         "Use existing architecture and frozenD1–D6; no invented evidence",
         "Independent reviewer verifies actual output before acceptance"
       ],
-      "status": "ready",
+      "status": "blocked",
       "attempt_count": 1,
       "last_execution_time": "2026-11-28T05:21:14.187061Z",
       "associated_commit": "1bc38fce6a9751a2995c0d6be6e9a891073e6d59",
-      "blocker_classification": null,
+      "blocker_classification": "EXTERNAL_EVIDENCE_SOURCE_PERMISSION_OR_FACTS_REQUIRED",
       "development": {
         "writable_paths": [
           "scripts/historical_tasks/inventory.py",
@@ -155,11 +155,11 @@
         "Use existing architecture and frozenD1–D6; no invented evidence",
         "Independent reviewer verifies actual output before acceptance"
       ],
-      "status": "ready",
+      "status": "blocked",
       "attempt_count": 0,
       "last_execution_time": null,
       "associated_commit": null,
-      "blocker_classification": null,
+      "blocker_classification": "EXTERNAL_EVIDENCE_SOURCE_PERMISSION_OR_FACTS_REQUIRED",
       "development": {
         "writable_paths": [
           "scripts/historical_tasks/completion.py",
@@ -222,11 +222,11 @@
         "Use existing architecture and frozenD1–D6; no invented evidence",
         "Independent reviewer verifies actual output before acceptance"
       ],
-      "status": "ready",
+      "status": "blocked",
       "attempt_count": 0,
       "last_execution_time": null,
       "associated_commit": null,
-      "blocker_classification": null,
+      "blocker_classification": "EXTERNAL_EVIDENCE_SOURCE_PERMISSION_OR_FACTS_REQUIRED",
       "development": {
         "writable_paths": [
           "scripts/historical_tasks/participation.py",
@@ -289,11 +289,11 @@
         "Use existing architecture and frozenD1–D6; no invented evidence",
         "Independent reviewer verifies actual output before acceptance"
       ],
-      "status": "ready",
+      "status": "blocked",
       "attempt_count": 0,
       "last_execution_time": null,
       "associated_commit": null,
-      "blocker_classification": null,
+      "blocker_classification": "EXTERNAL_EVIDENCE_SOURCE_PERMISSION_OR_FACTS_REQUIRED",
       "development": {
         "writable_paths": [
           "scripts/historical_tasks/nhl_shutouts.py",
@@ -614,6 +614,38 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "EXACT_OWNER_APPROVAL_REQUIRED"
+    },
+    {
+      "id": "AUTO-EXPANSION-001",
+      "title": "Review expanded standing authorization",
+      "description": "Exact owner review of existing writable development, monotonic subtasks, narrow supervisor recovery and controlled acquisition; no activation from implementation approval.",
+      "milestone": "AUTOMATION",
+      "priority": 100,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition"
+        ],
+        "target_fingerprint": "4f9789b28418be5a4cf9e84d8b6a712c060c0a9ef576472a727dcb9c362776b6",
+        "approval_id": "DEV-EXPANSION-001"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Separately reviewed seven-day operational authorization",
+      "acceptance_criteria": [
+        "Human exact-target decision with explicit expiration",
+        "Owner pause retained until explicit reactivation",
+        "Product/season/evidence and operational database authority remain separate"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "EXPANDED_EXACT_OWNER_APPROVAL_REQUIRED"
     }
   ]
 }

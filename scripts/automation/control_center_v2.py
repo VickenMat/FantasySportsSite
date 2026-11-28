@@ -15,7 +15,7 @@ REQUIRES=['New gameplay or scoring methodology/weights','V10 optimization or act
 PROHIBITED=['Credit purchases, top-ups, paid API fallback or new paid services','Force-push or destructive database reset','Protected dataset deletion or credential disclosure','Security-control bypass or fabricated statistical/acceptance evidence']
 
 def authorization():
- return {'current':{'ordinary':ORDINARY,'approvalRequired':REQUIRES,'prohibited':PROHIBITED,'boundaries':['Exact task/profile/data grants; one integration authority','No unrestricted specialist network or operational database credentials','Authenticated owner workspace controls are separate from agent standing authority','Unattended development remains unapproved']},'proposed':{'active':False,'ordinary':['Create subtasks within pre-approved milestones and bounded file/data scope','Research permitted free sources through separately approved fixed acquisition mechanisms','Safely recover managed services using independently reviewed ownership receipts',*ORDINARY],'approvalRequired':REQUIRES,'prohibited':PROHIBITED},'reviewPath':'docs/automation/V2_AUTHORIZATION_POLICY_REVIEW.md','scopeExpanded':False}
+ return {'current':{'ordinary':ORDINARY,'approvalRequired':REQUIRES,'prohibited':PROHIBITED,'boundaries':['Exact task/profile/data grants; one integration authority','No unrestricted specialist network or operational database credentials','Authenticated owner workspace controls are separate from agent standing authority','Only the current exact owner-approved and armed target can admit unattended development; owner pause remains authoritative']},'proposed':{'active':False,'ordinary':['Create subtasks within pre-approved milestones and bounded file/data scope','Research permitted free sources through separately approved fixed acquisition mechanisms','Safely recover managed services using independently reviewed ownership receipts',*ORDINARY],'approvalRequired':REQUIRES,'prohibited':PROHIBITED},'reviewPath':'docs/automation/V2_AUTHORIZATION_POLICY_REVIEW.md','scopeExpanded':False}
 
 def local_budget(engine,at=None):
  at=at or now();state=engine.state();valid=[];unknown=0
@@ -35,6 +35,20 @@ def local_budget(engine,at=None):
  return {'at':stamp(at),'limit':limit,'used':len(valid),'available':max(0,limit-len(valid)) if not unknown else None,'reservations':valid,'unknownReservationTimestamps':unknown,'earliestNextEligibleLaunch':valid[max(0,len(valid)-limit)]['expiresAt'] if len(valid)>=limit else stamp(at),'pause':{'local':reason if reason=='MODEL_LAUNCH_BUDGET' else None,'provider':reason if reason=='CODEX_USAGE_LIMIT' else None,'owner':reason if control.get('mode') in {'paused','emergency_stop'} and reason not in {'MODEL_LAUNCH_BUDGET','CODEX_USAGE_LIMIT'} else None},'activeDeadline':deadline,'remainingRetries':remaining,'policy':{**CONFIGURATION,'supported_revisions_per_attempt':1},'historyReset':False}
 
 def approval_details(engine,approval):
+ if approval.get('id')=='DEV-EXPANSION-001':
+  from standing_activation import candidate,MANIFEST as expanded_manifest,task as expanded_task,SCOPES as expanded_scopes,APPROVAL_ID as expanded_id
+  old=read_json(engine.owner_root/expanded_manifest,{})
+  current=candidate(engine);target=fingerprint(current);task=dict(expanded_task(engine));task['authorization_scope']={'actions':expanded_scopes,'target_fingerprint':target,'approval_id':expanded_id};task_hash=task_fingerprint(task)
+  changed=[{'path':p,'previous':old.get('files',{}).get(p),'current':current['files'].get(p)} for p in sorted(set(old.get('files',{}))|set(current['files'])) if old.get('files',{}).get(p)!=current['files'].get(p)]
+  configuration=[{'field':key,'previous':old.get(key),'current':current.get(key)} for key in ['configuration','policy'] if old.get(key)!=current.get(key)]
+  expired=False
+  try:expired=bool(approval.get('expires_at') and parse_time(approval['expires_at'])<=now())
+  except (ValueError,TypeError,SafetyError):expired=True
+  from standing_activation import plan
+  try:plan(engine);stale=approval.get('target_fingerprint')!=target or approval.get('task_fingerprint')!=task_hash
+  except (SafetyError,OSError,ValueError):stale=True
+  return {'stale':stale,'sourceFiles':changed,'configuration':configuration,'taskOrGrantChanges':[] if old.get('parentGrants')==current['parentGrants'] else ['Owner-maintained parent/task grants'],'previousTarget':approval.get('target_fingerprint'),'currentTarget':target,'previousTaskFingerprint':approval.get('task_fingerprint'),'currentTaskFingerprint':task_hash,'permissionsIncreased':True,'permissionChange':'Proposed three bounded expansions; implementation approval does not activate runtime authority. Old approval is preserved separately.','limitsChanged':old.get('configuration')!=current['configuration'] or old.get('policy')!=current['policy'],'schedulerChanged':old.get('scheduler')!=current['scheduler'],'expired':expired,'superseded':approval.get('status') in {'withdrawn','rejected'},'reason':'Fresh separate expanded exact review; no autonomous reactivation performed.','ordinaryApplicationCodeBound':False}
+
  if approval.get('id')!=APPROVAL_ID:return {'stale':True,'superseded':approval.get('status')=='withdrawn','reason':'Legacy or unsupported proposal; it cannot authorize the development workflow.','sourceFiles':[],'configuration':[],'previousTarget':approval.get('target_fingerprint'),'currentTarget':None,'permissionsIncreased':None}
  old=read_json(engine.owner_root/MANIFEST,{})
  current_sources=_sources(engine);old_sources=old.get('files',{})

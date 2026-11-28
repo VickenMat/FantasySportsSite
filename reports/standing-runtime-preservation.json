@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-28T23:21:59.696098Z",
+  "ownerPaused": true,
+  "mode": "paused",
+  "reservationsPreserved": true,
+  "reservationCount": 16,
+  "priorTaskEvidencePreserved": true,
+  "authorizedExternalStatusClassifications": 4,
+  "originalTaskSnapshotsRetainedPrivately": true,
+  "priorHumanApprovalPreserved": true,
+  "priorActivationPreserved": true,
+  "priorInstallationPreserved": true,
+  "expandedArmed": false,
+  "expandedInstalled": false,
+  "activeManagedReceipt": false,
+  "createdDerivedTasks": 0,
+  "priorApprovedFingerprint": "1095ff87f55bd03a83b1f0b0c95d6d2e2eb99cc43d977c945ecd0b06aa224e6c"
+}

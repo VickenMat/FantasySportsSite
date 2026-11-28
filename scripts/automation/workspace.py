@@ -517,7 +517,7 @@ class Workspace:
             if current and current.st_ino == owned.st_ino and current.st_dev == owned.st_dev:
                 path.unlink()
 
-    def _service(self, service, operation, confirmed=False):
+    def _service(self, service, operation, confirmed=False, *, pre_dispatch=None):
         if service not in SERVICE_IDS or operation not in OPERATIONS:
             raise SafetyError('Unsupported fixed service control.')
         state = self._snapshot(); row = next(item for item in state['services'] if item['id'] == service)
@@ -553,7 +553,11 @@ class Workspace:
             database = state['_ownership']['containers'].get('postgres')
             if not database or not database.get('running') or self.host.database_ready(database['id']) is not True:
                 raise SafetyError('A verified existing project database must be ready before starting dependent workers.')
-            pid = self.host.launch('scripts/dev-all.mjs')
+            with self.engine.lock() if pre_dispatch else contextlib.nullcontext():
+                with self.engine.lock('control', True) if pre_dispatch else contextlib.nullcontext():
+                    if pre_dispatch:
+                        pre_dispatch('start', None)
+                    pid = self.host.launch('scripts/dev-all.mjs')
             self._event('service_started', service)
             return {'serviceId': service, 'status': 'startup_requested', 'pid': pid, 'aiResumed': False}
         with self.engine.lock(), self._deployment_fence():
@@ -563,7 +567,10 @@ class Workspace:
                 identity = state['_ownership']['stack']
                 if not identity:
                     raise SafetyError('No exact owned supervisor to stop.')
-                self.host.signal(identity)
+                with self.engine.lock('control', True) if pre_dispatch else contextlib.nullcontext():
+                    if pre_dispatch:
+                        pre_dispatch('stop', identity)
+                    self.host.signal(identity)
                 deadline = time.monotonic() + 12
                 while self.host.identity(identity['pid']) == identity and time.monotonic() < deadline:
                     time.sleep(.1)
@@ -580,7 +587,7 @@ class Workspace:
                 self.host.container_action(operation, container['id'])
             self._event('service_' + ('started' if operation == 'start' else 'restarted' if operation == 'restart' else 'stopped'), service)
         if service == 'fantasy-stack' and operation == 'restart':
-            return self._service(service, 'start', True)
+            return self._service(service, 'start', True, pre_dispatch=pre_dispatch)
         return {'serviceId': service, 'status': 'control_completed', 'aiResumed': False}
 
     def action(self, name, payload=None):
@@ -627,7 +634,10 @@ class Workspace:
                         raise SafetyError('Emergency stop requires explicit acknowledgment.')
                     previous = lifecycle.get('previousMode', 'assisted')
                     if previous == 'development_autonomous':
-                        from development_activation import verify_armed
+                        if (self.engine.runtime/'standing-activation.json').exists():
+                            from standing_activation import verify_armed
+                        else:
+                            from development_activation import verify_armed
                         verify_armed(self.engine)
                     elif previous == 'autonomous':
                         self.engine.verify_activation()

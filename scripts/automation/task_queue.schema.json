@@ -160,7 +160,10 @@
             "failed",
             "blocked",
             "approval_required",
-            "paused"
+            "paused",
+            "proposed",
+            "validated",
+            "interrupted"
           ]
         },
         "attempt_count": {
@@ -237,6 +240,64 @@
               "type": "boolean"
             }
           }
+        },
+        "subtask": {
+          "type": "object",
+          "required": [
+            "parent_id",
+            "root_id",
+            "depth",
+            "required",
+            "retry_limit",
+            "semantic_fingerprint",
+            "parent_fingerprint",
+            "created_at",
+            "provenance",
+            "definition_fingerprint",
+            "authorization_fingerprint"
+          ],
+          "properties": {
+            "parent_id": {
+              "type": "string"
+            },
+            "root_id": {
+              "type": "string"
+            },
+            "depth": {
+              "type": "integer",
+              "const": 1
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "retry_limit": {
+              "type": "integer",
+              "const": 1
+            },
+            "semantic_fingerprint": {
+              "type": "string"
+            },
+            "parent_fingerprint": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "string"
+            },
+            "provenance": {
+              "type": "string"
+            },
+            "definition_fingerprint": {
+              "type": "string"
+            },
+            "authorization_fingerprint": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

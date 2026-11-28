@@ -25,12 +25,12 @@ import tempfile
 import plistlib
 
 VERSION = 1
-STATES = {'ready','running','verification','completed','failed','blocked','approval_required','paused'}
+STATES = {'ready','running','verification','completed','failed','blocked','approval_required','paused','proposed','validated','interrupted'}
 MODES = {'manual','assisted','autonomous','paused','approval_required','emergency_stop','development_autonomous'}
 ROLES = {'orchestrator','software_engineer','data_engineer','simulation_scientist','independent_reviewer','operations_engineer'}
 MILESTONES = {'AUTOMATION','MAINTENANCE','M6.0','M6.1','M6.2','M6.3'}
 ALLOWED = {'read_files','review_code','implement','run_tests','update_docs','offline_data','git_commit','git_push','approved_simulation'}
-RESTRICTED = {'change_gameplay','change_scoring','v10_optimize','v10_activate','apply_migration','operational_backfill','broaden_promotion_policy','purchase','restricted_provider','production_deploy','authorize_milestone','enable_unattended','enable_writable_execution'}
+RESTRICTED = {'change_gameplay','change_scoring','v10_optimize','v10_activate','apply_migration','operational_backfill','broaden_promotion_policy','purchase','restricted_provider','production_deploy','authorize_milestone','enable_unattended','enable_writable_execution','enable_subtask_creation','enable_service_recovery','enable_historical_acquisition'}
 PROHIBITED = {'force_push','database_reset','dataset_delete','credential_disclosure','modify_finalized_scores','overwrite_user_changes','fabricate_evidence'}
 SAFE_FILES = ('AGENTS.md','PROJECT_STATUS.md','docs/M6_MASTER_SPECIFICATION.md','docs/M6_HISTORICAL_PREPARATION.md','docs/automation/HANDOFF.md','docs/automation/AGENT_ROLES.md','docs/MASTER_ROADMAP.md','docs/AUTHORIZATION_POLICY.md')
 SAFE_PATH = '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
@@ -119,6 +119,7 @@ def terminate_group(identity, grace=1):
 def task_fingerprint(task):
     fields={key:task.get(key) for key in ('id','title','description','milestone','dependencies','assigned_role','authorization_scope','execution_kind','expected_deliverable','acceptance_criteria')}
     if 'development' in task: fields['development']=task['development']
+    if 'subtask' in task:fields['subtask']=task['subtask']
     return fingerprint(fields)
 
 def permission_flags(repo, credential_canary):
@@ -243,7 +244,12 @@ class Engine:
         finally: handle.close()
     def control(self): return read_json(self.control_path,{'version':1,'mode':'assisted','reason':None})
     def state(self): return read_json(self.state_path,{'version':1,'tasks':{},'executions':[]})
-    def queue(self): return validate_queue(read_json(self.queue_path))
+    def queue(self):
+        raw=read_json(self.queue_path)
+        derived=self.state().get('derived_tasks',{})
+        if not isinstance(derived,dict) or len(derived)>128:raise SafetyError('Invalid bounded derived definitions.')
+        raw['tasks']=[*raw['tasks'],*derived.values()]
+        return validate_queue(raw)
     def approvals(self): return read_json(self.approval_path,{'version':1,'approvals':[]})
     def save(self, state): atomic_json(self.state_path,state)
     def event(self, kind, **values):
@@ -310,6 +316,8 @@ class Engine:
             if decision not in {'accept','reject'}: raise SafetyError('Unknown review decision.')
             commit=associated_commit or row.get('associated_commit')
             if decision=='accept':
+                from subtasks import required_complete
+                if not required_complete(self,task_id,state):raise SafetyError('Required children lack actual accepted completion.')
                 if not isinstance(commit,str) or not re.fullmatch(r'[a-f0-9]{7,40}',commit): raise SafetyError('An actual reviewed main-history commit is required.')
                 self.git('merge-base','--is-ancestor',commit,'HEAD')
                 if task['execution_kind']=='implementation_handoff' and not associated_commit: raise SafetyError('Implementation handoff needs an explicitly reviewed integrated commit.')
@@ -344,6 +352,8 @@ class Engine:
     def resume(self, acknowledge=False):
         if os.environ.get('AUTOMATION_AGENT_CONTEXT')=='1': raise SafetyError('Worker agents cannot resume the controller.')
         with self.lock():
+            if read_json(self.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Persisted owner pause requires workspace resume with original authority checks.')
+            if read_json(self.runtime/'development-activation.json',{}).get('status')=='armed' or (self.runtime/'standing-activation.json').exists():raise SafetyError('Armed autonomous authority cannot be downgraded to assisted; use workspace resume.')
             if self.control()['mode']=='emergency_stop' and not acknowledge: raise SafetyError('Emergency stop requires explicit --acknowledge-stop.')
             state=self.state();self.recover(state)
             for row in state['tasks'].values():

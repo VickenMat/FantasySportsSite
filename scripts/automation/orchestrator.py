@@ -22,13 +22,32 @@ develop=commands.add_parser('develop');develop.add_argument('--max-tasks',type=i
 recover=commands.add_parser('recover-development');recover.add_argument('--task-id',required=True);recover.add_argument('--worktree',required=True);recover.add_argument('--head',required=True)
 for name in ['development-plan','prepare-development','activate-development','install-development','uninstall-development']:
  sub=commands.add_parser(name);sub.add_argument('--approval-id',default='DEV-ACTIVATION-001')
+for name in ['prepare-standing','standing-plan','activate-standing','install-standing']:
+ commands.add_parser(name)
+child=commands.add_parser('create-subtask');child.add_argument('--parent-task',required=True);child.add_argument('--spec',required=True,type=Path)
+recovery=commands.add_parser('recover-service');recovery.add_argument('--service',choices=['fantasy-stack','draft-timer','gameplay','professional-data'],required=True)
 args=parser.parse_args()
 try:
  engine=Engine(args.repo,args.runtime,args.queue,args.approvals)
- if args.command in {'develop','recover-development','development-plan','prepare-development','activate-development','install-development','uninstall-development'}:
+ if args.command in {'prepare-standing','standing-plan','activate-standing','install-standing'}:
+  import standing_activation as expanded
+  function={'prepare-standing':expanded.prepare,'standing-plan':expanded.plan,'activate-standing':expanded.activate,'install-standing':expanded.install}[args.command]
+  result=function(engine)
+ elif args.command=='create-subtask':
+  if args.spec.is_symlink() or not args.spec.is_file() or args.spec.stat().st_size>65536:raise SafetyError('Bounded nonsymlink subtask specification required.')
+  from subtasks import create
+  result=create(engine,args.parent_task,json.loads(args.spec.read_text()))
+ elif args.command=='recover-service':
+  from service_recovery import run
+  result=run(engine,args.service)
+ elif args.command in {'develop','recover-development','development-plan','prepare-development','activate-development','install-development','uninstall-development'}:
   from development import DevEngine
   engine=DevEngine(args.repo,args.runtime,args.queue,args.approvals)
-  if args.command=='develop':result=engine.develop(not args.dry_run,args.max_tasks)
+  if args.command=='develop':
+   if not args.dry_run and (engine.runtime/'standing-activation.json').exists():
+    from standing_activation import automatic_operations
+    automatic_operations(engine)
+   result=engine.develop(not args.dry_run,args.max_tasks)
   elif args.command=='recover-development':result=engine.recover_checkpoint(args.task_id,args.worktree,args.head)
   else:
    import development_activation as activation
