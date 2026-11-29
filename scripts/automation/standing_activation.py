@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import subprocess
 from engine import child_environment,SafetyError,atomic_json,read_json,stamp,task_fingerprint,fingerprint,approval_valid,parse_time,now
 import development_activation as previous
@@ -99,7 +100,7 @@ def prepare(engine):
 
 def verify_armed(engine):
  receipt=read_json(engine.runtime/'standing-activation.json',{})
- if receipt.get('approval_id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001','DEV-PERSISTENT-001'}:
+ if receipt.get('approval_id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'} or (isinstance(receipt.get('approval_id'),str) and re.fullmatch(r'DEV-PERSISTENT-\d{3}',receipt['approval_id'])):
   from maintenance_activation import verify_armed as verify_maintenance
   return verify_maintenance(engine,approval_id=receipt['approval_id'])
  p=plan(engine,True);r=read_json(engine.runtime/'standing-activation.json',{})

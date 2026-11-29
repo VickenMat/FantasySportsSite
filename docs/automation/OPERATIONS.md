@@ -1,5 +1,13 @@
 # Current development workflow
 
+## Recover standing authorization after revocation
+
+Settings shows **Grant Authorization** when the installed standing grant has been revoked. The owner opens it to inspect the previous approval ID, approved development resources, Until Revoked duration, $0 additional spending and disabled paid fallback. Confirming **Prepare new review** creates a new `DEV-PERSISTENT-NNN` pending proposal in the existing approval queue. It does not approve, arm or resume anything. The revoked decision, revocation timestamp, prior activation and audit records remain intact.
+
+In **Needs Your Attention**, review the new exact target and task fingerprints, source changes, limits and scope. Explicitly confirm the new proposal with **Until I revoke it** selected. The approval records a new owner decision; development remains paused. Return to Settings and confirm **Resume Development** separately. That action verifies the current exact grant, existing owned scheduler bytes and owner pause, arms the new identity, rebinds the existing installation receipt to the new target and resumes through Workspace Controls. It neither creates a second scheduler nor resets launch reservations, task attempts or development history. If scheduler ownership or bytes differ, resume fails closed for operator review. Emergency stop still requires its own acknowledgement.
+
+After resuming, **Revoke Authorization** remains available. Revoking again pauses admission and retains both decisions. The next recovery uses the next numbered identity. Changed grants, policy limits, paid access, database operations, deployment and new product scope require their own authorization; this workflow cannot expand them. The Control Center must be restarted after these source changes before using the new controls. Do not edit the approval queue by hand to undo revocation.
+
 The later complete-system request supersedes the legacy handoff-only implementation scope below. Use [Autonomous development operations](AUTONOMOUS_DEVELOPMENT.md) for bounded writable cycles, exact grants, independent review, integration and the new inactive scheduling proposal. Existing read-only controls remain available; AUTO-ACTIVATION-001 is withdrawn and cannot authorize development.
 
 ## Legacy read-only workflow reference

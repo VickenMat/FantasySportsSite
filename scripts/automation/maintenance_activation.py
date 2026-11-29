@@ -1,6 +1,6 @@
 """Separate maintenance review; retain both established approval identities."""
 from __future__ import annotations
-import hashlib,datetime as dt,plistlib
+import hashlib,datetime as dt,plistlib,re
 from engine import SafetyError,atomic_json,read_json,stamp,fingerprint,task_fingerprint,approval_valid,parse_time
 import standing_activation as standing
 import development_activation as previous
@@ -12,8 +12,13 @@ USABILITY_APPROVAL_ID='DEV-USABILITY-001'
 PERSISTENT_APPROVAL_ID='DEV-PERSISTENT-001'
 REVIEWS={PERSISTENT_APPROVAL_ID:{'task':'AUTO-PERSISTENT-001','manifest':'docs/automation/PERSISTENT_ACTIVATION_MANIFEST.json','folder':'persistent','kind':'REVOCABLE_STANDING_DEVELOPMENT'},APPROVAL_ID:{'task':TASK_ID,'manifest':MANIFEST,'folder':'maintenance','kind':'APPROVED_MAINTENANCE_BATCH_AUTHORIZATION'},USABILITY_APPROVAL_ID:{'task':'AUTO-USABILITY-001','manifest':'docs/automation/USABILITY_ACTIVATION_MANIFEST.json','folder':'usability','kind':'OWNER_INTERFACE_AND_APPROVED_MAINTENANCE'}}
 def review(approval_id):
+ if re.fullmatch(r'DEV-PERSISTENT-\d{3}',approval_id) and approval_id!=PERSISTENT_APPROVAL_ID:
+  suffix=approval_id.rsplit('-',1)[1]
+  return {'task':'AUTO-PERSISTENT-'+suffix,'manifest':'docs/automation/PERSISTENT_ACTIVATION_MANIFEST-'+suffix+'.json','folder':'persistent','kind':'REVOCABLE_STANDING_DEVELOPMENT'}
  if approval_id not in REVIEWS:raise SafetyError('Unknown exact runtime review identity.')
  return REVIEWS[approval_id]
+
+def persistent(approval_id):return bool(re.fullmatch(r'DEV-PERSISTENT-\d{3}',approval_id))
 
 
 def task(engine,approval_id=APPROVAL_ID):
@@ -26,11 +31,11 @@ def candidate(engine,approval_id=APPROVAL_ID):
  cfg=review(approval_id)
  value=standing.candidate(engine)
  value['kind']=cfg['kind'];value['approvalId']=approval_id
- value['parentGrants']=[g for g in value['parentGrants'] if g['taskId'] not in {r['task'] for r in REVIEWS.values()}]
- value['preservesPreviousApprovals']=[previous.APPROVAL_ID,standing.APPROVAL_ID]+([APPROVAL_ID] if approval_id in {USABILITY_APPROVAL_ID,PERSISTENT_APPROVAL_ID} else [])
+ value['parentGrants']=[g for g in value['parentGrants'] if g['taskId'] not in {r['task'] for r in REVIEWS.values()} and not re.fullmatch(r'AUTO-PERSISTENT-\d{3}',g['taskId'])]
+ value['preservesPreviousApprovals']=[previous.APPROVAL_ID,standing.APPROVAL_ID]+([APPROVAL_ID] if approval_id==USABILITY_APPROVAL_ID or persistent(approval_id) else [])
  name='docs/automation/MAINTENANCE_BATCH.json';path=previous._rooted(engine,name)
  value['files'][name]=hashlib.sha256(path.read_bytes()).hexdigest()
- if approval_id in {USABILITY_APPROVAL_ID,PERSISTENT_APPROVAL_ID}:
+ if approval_id==USABILITY_APPROVAL_ID or persistent(approval_id):
   prior=next((a for a in engine.approvals()['approvals'] if a['id']==APPROVAL_ID and a['status']=='approved'),None)
   if not prior or not prior.get('expires_at'):raise SafetyError('Existing approved maintenance expiry required for UI continuation.')
   approved=read_json(previous._rooted(engine,MANIFEST))
@@ -62,7 +67,7 @@ def plan(engine,require_approval=False,approval_id=APPROVAL_ID):
   if not approval_valid(t['authorization_scope'],result['task_fingerprint'],SCOPES,engine.approvals()):raise SafetyError('Exact human maintenance approval with future expiry required.')
   a=next(a for a in engine.approvals()['approvals'] if a['id']==approval_id)
   if approval_id==USABILITY_APPROVAL_ID and parse_time(a['expires_at'])>parse_time(manifest['continuationExpiresAt']):raise SafetyError('Interface continuation cannot extend the approved maintenance expiry.')
-  if approval_id==PERSISTENT_APPROVAL_ID:
+  if persistent(approval_id):
    from standing_duration import assert_duration_current
    assert_duration_current(engine,a)
   elif (parse_time(a['expires_at'])-parse_time(a['decision']['recorded_at'])).total_seconds()>manifest['policy']['maxAuthorizationSeconds']:raise SafetyError('Maintenance authorization exceeds the existing seven-day envelope.')
@@ -85,7 +90,7 @@ def prepare(engine,approval_id=APPROVAL_ID):
    t['description']='The owner authorized the usability redesign. Continue the already approved17-item maintenance batch with the same exact grants, limits, security and expiry boundary; review updated owner-facing controls and source hashes only. Preserve every previous human decision and history. One explicit approval-and-continue lets the coordinator handle the existing arming/install/resume steps.'
    a['exact_proposed_action']='Approve the simpler Control Center and continue the already approved maintenance batch. Same10 offline phases,7 testing capability holds, unchanged limits/data rights/spending.'
    a['why_approval_required']='Owner-facing control and consent UI changed. Exact UI-source review is required; product work and individual grants are already approved.'
-  if approval_id==PERSISTENT_APPROVAL_ID:
+  if persistent(approval_id):
    t['title']='Review persistent, revocable standing development authorization'
    t['description']='One consolidated exact review of the existing maintenance grants with until-revoked, one-time or preset temporary duration. Revocation and changed security sources fail closed. Preserve all prior decisions, counters, task history and restrictions.'
    a.update(duration='until_revoked',expires_at=None)

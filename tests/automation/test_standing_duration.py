@@ -52,6 +52,34 @@ class StandingDurationTests(unittest.TestCase):
   with self.assertRaises(SafetyError):standing.verify_armed(self.e)
  def test_revoke_preserves_emergency_stop(self):
   a=self.approve();atomic_json(self.e.control_path,{'version':1,'mode':'emergency_stop','reason':'OWNER_EMERGENCY_STOP'});duration.revoke(self.e,self.payload(a));self.assertEqual(self.e.control()['mode'],'emergency_stop')
+ def test_revoke_reauthorize_resume_revoke_again_preserves_scope_and_history(self):
+  from workspace import Workspace
+  import hashlib
+  a=self.approve();original=copy.deepcopy(a);old_queue=copy.deepcopy(self.e.queue());old_state=copy.deepcopy(self.e.state())
+  destination=self.e.runtime/'owned-scheduler.plist';scheduler=(self.e.owner_root/activation.review(a['id'])['manifest']);manifest=read_json(scheduler);payload=(self.e.owner_root/manifest['scheduler']['path']).read_bytes();destination.write_bytes(payload)
+  atomic_json(self.e.runtime/'standing-installation.json',{'status':'installed','label':standing.previous.LABEL,'destination':str(destination),'sha256':hashlib.sha256(payload).hexdigest(),'target_fingerprint':a['target_fingerprint']})
+  duration.revoke(self.e,self.payload(a))
+  with self.assertRaises(SafetyError):duration.resume_development(self.e,{**self.payload(a),'confirmed':True})
+  with mock.patch.object(standing.previous,'_destination',return_value=destination):
+   prepared=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
+   self.assertEqual(prepared['approvalId'],'DEV-PERSISTENT-002');self.assertFalse(duration.status(self.e)['active'])
+   with self.assertRaises(SafetyError):duration.resume_development(self.e,{'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
+   from pathlib import Path
+   import importlib.util
+   path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('recovery_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+   recorded=bridge.control(self.e.owner_root,{'action':'approve','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True})
+   self.assertFalse(recorded['armed']);self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+   result=duration.resume_development(self.e,{'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
+   self.assertTrue(result['schedulerReused']);self.assertFalse(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause']);self.assertEqual(self.e.control()['mode'],'development_autonomous')
+   self.assertTrue(duration.status(self.e)['active'])
+   Workspace(self.e.owner_root).action('pause',{'confirmed':True});self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+   Workspace(self.e.owner_root).action('resume',{'confirmed':True});self.assertFalse(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+   self.assertEqual(destination.read_bytes(),payload);self.assertEqual(self.e.state(),old_state)
+   rows=self.e.approvals()['approvals'];self.assertEqual(next(x for x in rows if x['id']==a['id'])['decision'],original['decision']);self.assertEqual(next(x for x in rows if x['id']==a['id'])['status'],'revoked')
+   new=next(x for x in rows if x['id']==prepared['approvalId']);self.assertEqual(new['scope'],original['scope']);self.assertEqual(new['duration'],'until_revoked')
+   self.assertEqual(len(self.e.queue()['tasks']),len(old_queue['tasks'])+1)
+   duration.revoke(self.e,self.payload(new));self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+   again=duration.prepare_reauthorization(self.e,{'previousApprovalId':new['id'],'targetFingerprint':new['target_fingerprint'],'taskFingerprint':new['task_fingerprint'],'confirmed':True});self.assertEqual(again['approvalId'],'DEV-PERSISTENT-003')
  def test_revoke_requires_exact_confirmation_and_cannot_be_overwritten_by_decided_prepare(self):
   a=self.approve();p=self.payload(a);p['targetFingerprint']='0'*64
   with self.assertRaises(SafetyError):duration.revoke(self.e,p)

@@ -3,6 +3,7 @@ import datetime as dt,json,os,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/automation'))
 from engine import Engine,SafetyError,BusyError,atomic_json,read_json,task_fingerprint,stamp,now,parse_time,terminate_group,owned_group_members,process_identity,ID,SHA
+from maintenance_activation import persistent
 
 def development_profile(repo):
  try:
@@ -13,7 +14,8 @@ def development_profile(repo):
 
 def activation_plan(engine,repo,approval):
  # Dispatch by the exact prepared approval ID, never reuse read-only authority.
- if approval.get('id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001','DEV-PERSISTENT-001'}:
+ from maintenance_activation import persistent
+ if approval.get('id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'} or persistent(str(approval.get('id',''))):
   from maintenance_activation import plan,SCOPES
   if set(approval.get('scope',[]))!=set(SCOPES):raise SafetyError('Exact maintenance scope required.')
   return plan(engine,approval_id=approval['id'])
@@ -50,6 +52,12 @@ def control(repo,payload):
  if action=='revokeAuthorization':
   from standing_duration import revoke
   return revoke(engine,payload)
+ if action=='prepareReauthorization':
+  from standing_duration import prepare_reauthorization
+  return prepare_reauthorization(engine,payload)
+ if action=='resumeDevelopment':
+  from standing_duration import resume_development
+  return resume_development(engine,payload)
  if action=='proposal':
   plans={}
   for approval in engine.approvals().get('approvals',[]):
@@ -86,7 +94,7 @@ def control(repo,payload):
   if payload.get('confirmed') is not True:raise SafetyError('Confirm proposal inspection; no worktree is deleted.')
   from control_center_v2 import cleanup_proposal
   return cleanup_proposal(engine,payload.get('taskId'))
- if action=='prepareReview' and payload.get('approvalId') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001','DEV-PERSISTENT-001'}:
+ if action=='prepareReview' and (payload.get('approvalId') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'} or persistent(str(payload.get('approvalId','')))):
   if payload.get('confirmed') is not True:raise SafetyError('Confirm inert maintenance review preparation.')
   from maintenance_activation import prepare
   return prepare(engine,approval_id=payload['approvalId'])
@@ -159,8 +167,8 @@ def control(repo,payload):
   if not isinstance(target,str) or not SHA.fullmatch(target) or not isinstance(task_hash,str) or not SHA.fullmatch(task_hash) or approval.get('target_fingerprint')!=target or approval.get('task_fingerprint')!=task_hash:raise SafetyError('The exact reviewed target has changed.')
   if action=='approve':
    if approval.get('status')!='pending':raise SafetyError('Approval is already decided.')
-   persistent=approval['id']=='DEV-PERSISTENT-001'
-   if persistent:
+   standing_grant=persistent(approval['id'])
+   if standing_grant:
     if payload.get('expiresAt') is not None:raise SafetyError('Use a duration preset, not a mandatory timestamp.')
     from standing_duration import duration_fields
     fields=duration_fields(payload.get('duration','until_revoked'),payload.get('durationPreset'))
@@ -177,7 +185,7 @@ def control(repo,payload):
    plan=activation_plan(engine,repo,approval)
    if plan['target_fingerprint']!=target or plan['task_fingerprint']!=task_hash:raise SafetyError('Activation proposal is stale.')
    if approval['id']=='DEV-USABILITY-001' and expires>parse_time(plan['manifest']['continuationExpiresAt']):raise SafetyError('This interface review cannot extend the previously approved maintenance end date.')
-   approval.update(status='approved',**fields) if persistent else approval.update(status='approved',expires_at=stamp(expires))
+   approval.update(status='approved',**fields) if standing_grant else approval.update(status='approved',expires_at=stamp(expires))
   else:approval['status']='rejected'
   approval['decision']={'actor_kind':'human','actor':'project_owner','recorded_at':stamp(),'source_reference':'Authenticated local Control Center owner session; explicit exact-target confirmation'}
   atomic_json(engine.approval_path,approvals)

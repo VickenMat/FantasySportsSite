@@ -50,6 +50,16 @@ it('requires exact confirmed revocation without accepting duration or activation
  expect(validateControl(base)).toBe('revokeAuthorization');
  for(const extra of [{confirmed:false},{confirmed:'true'},{approvalId:undefined},{targetFingerprint:undefined},{taskFingerprint:'not-a-hash'},{duration:'until_revoked'},{activate:true}])expect(()=>validateControl({...base,...extra})).toThrow();
 });
+it('requires exact owner confirmation for new standing review and separate resume',()=>{
+ const exact={targetFingerprint:'a'.repeat(64),taskFingerprint:'b'.repeat(64),confirmed:true};
+ expect(validateControl({action:'prepareReauthorization',previousApprovalId:'DEV-PERSISTENT-001',...exact})).toBe('prepareReauthorization');
+ expect(validateControl({action:'approve',approvalId:'DEV-PERSISTENT-002',duration:'until_revoked',...exact})).toBe('approve');
+ expect(validateControl({action:'resumeDevelopment',approvalId:'DEV-PERSISTENT-002',...exact})).toBe('resumeDevelopment');
+ for(const action of ['prepareReauthorization','resumeDevelopment']){
+  const id=action==='prepareReauthorization'?{previousApprovalId:'DEV-PERSISTENT-001'}:{approvalId:'DEV-PERSISTENT-002'};
+  for(const extra of [{confirmed:false},{targetFingerprint:'bad'},{command:'launchctl bootstrap'},{duration:'until_revoked'}])expect(()=>validateControl({action,...id,...exact,...extra})).toThrow();
+ }
+});
 it('projects duration and revocation history without exposing private authorization fields',()=>{
  const result=publicApproval({id:'standing',duration:'one_time',one_time_run_id:'bounded-run',consumed_at:'2026-11-28T12:00:00Z',status:'revoked',revoked_at:'2026-11-28T13:00:00Z',revoked_by:'owner',revocation_reason:'password=private-secret',rawAuthorization:'never publish',revocation:{privateContext:'never publish'}});
  expect(result).toMatchObject({duration:'one_time',one_time_run_id:'bounded-run',status:'revoked',revoked_by:'owner'});
