@@ -149,9 +149,14 @@
         "enable_historical_acquisition",
         "enable_product_management"
       ],
-      "expires_at": null,
-      "status": "pending",
-      "decision": null
+      "expires_at": "2026-12-06T01:00:00Z",
+      "status": "approved",
+      "decision": {
+        "actor_kind": "human",
+        "actor": "project_owner",
+        "recorded_at": "2026-11-29T02:23:41.026220Z",
+        "source_reference": "Explicit owner chat approval: approve DEV-USABILITY-001 and authorize arming, installation and resume; preserve existing expiration, backlog, usage limits and $0 spending."
+      }
     }
   ]
 }
