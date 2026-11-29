@@ -16,3 +16,83 @@ it('rejects fabricated future event precision, inverted bounds and pre-policy ob
 it('requires audited completion review when a final game subsequently appears live and does not silently clear it',()=>{const final=operationalGameClock(claim({status:'FINAL',observedAt:at(14)}));const reopened=operationalGameClock(claim({status:'LIVE',observedAt:at(15)}),final);expect(reopened.completionReviewPending).toBe(true);expect(operationalGameClock(claim({status:'FINAL',observedAt:at(16)}),reopened)).toMatchObject({completionReviewPending:true,operationalCompletedAt:at(14)});});
 
 it('prefers available exact actual start over an unresolved interval before an earlier operational lock exists',()=>{expect(operationalGameClock(claim({status:'LIVE',observedAt:at(12),scheduledStartsAt:null,actualStartsAt:at(10),startBounds:{earliest:at(9),latest:at(11)}}))).toMatchObject({operationalLockAt:at(10),lockPrecision:'EXACT_VERIFIED'});});
+
+it('preserves the played lock through a cross-week postponement, restart and resumption', () => {
+ const makeup = '2036-01-28T10:00:00.000Z';
+ const resumed = '2036-01-29T12:00:00.000Z';
+ const scheduled = operationalGameClock(claim());
+ const postponed = operationalGameClock(claim({
+  status: 'POSTPONED', observedAt: at(9), scheduledStartsAt: makeup, pregameVerified: true,
+ }), scheduled);
+ expect(postponed).toMatchObject({
+  started: false, operationalLockAt: makeup, lockPrecision: 'SCHEDULED_FALLBACK',
+  actualStartsAt: null, actualCompletedAt: null,
+ });
+
+ const live = operationalGameClock(claim({
+  status: 'LIVE', observedAt: '2036-01-28T11:00:00.000Z', scheduledStartsAt: makeup,
+ }), postponed);
+ let clock: typeof live = JSON.parse(JSON.stringify(live));
+ expect(clock).toMatchObject({
+  started: true, operationalLockAt: makeup, lockPrecision: 'SCHEDULED_FALLBACK',
+  actualStartsAt: null, operationalCompletedAt: null, completionPrecision: null, actualCompletedAt: null,
+ });
+ for (const observation of [
+  claim(),
+  claim({ status: 'POSTPONED', observedAt: at(9), scheduledStartsAt: resumed, pregameVerified: true }),
+  claim({ status: 'SUSPENDED', observedAt: '2036-01-28T12:00:00.000Z', scheduledStartsAt: resumed }),
+  claim({ status: 'LIVE', observedAt: resumed, scheduledStartsAt: resumed }),
+ ]) {
+  clock = operationalGameClock(observation, clock);
+  expect(clock).toEqual(live);
+ }
+});
+
+it('keeps open start evidence observational and retains bounded endpoints through stale replays', () => {
+ const live = operationalGameClock(claim({
+  status: 'LIVE', observedAt: at(11), scheduledStartsAt: null,
+  startBounds: { earliest: null, latest: at(10) },
+ }));
+ expect(live).toMatchObject({
+  operationalLockAt: at(11), lockPrecision: 'OBSERVED_IN_PROGRESS', actualStartsAt: null,
+ });
+
+ const suspended = operationalGameClock(claim({
+  status: 'SUSPENDED', observedAt: at(12), scheduledStartsAt: null,
+  startBounds: { earliest: at(9), latest: at(10) },
+ }), live);
+ expect(suspended).toMatchObject({
+  operationalLockAt: at(9), lockPrecision: 'BOUNDED_START', actualStartsAt: null,
+  operationalCompletedAt: null, completionPrecision: null, actualCompletedAt: null,
+ });
+
+ const final = operationalGameClock(claim({
+  status: 'FINAL', observedAt: at(15), scheduledStartsAt: null,
+  completionBounds: { earliest: null, latest: at(14) },
+ }), suspended);
+ expect(final).toMatchObject({
+  operationalLockAt: at(9), lockPrecision: 'BOUNDED_START', actualStartsAt: null,
+  operationalCompletedAt: at(14), completionPrecision: 'BOUNDED_COMPLETION', actualCompletedAt: null,
+ });
+ const restarted: typeof final = JSON.parse(JSON.stringify(final));
+ const staleFinal = claim({ status: 'FINAL', observedAt: at(9), scheduledStartsAt: null });
+ expect(operationalGameClock(staleFinal, restarted)).toEqual(final);
+});
+
+it('assigns precision only to evidence that supports the selected lock', () => {
+ const unscheduled = operationalGameClock(claim({ scheduledStartsAt: null }));
+ expect(unscheduled).toMatchObject({ operationalLockAt: null, lockPrecision: null, actualStartsAt: null });
+
+ const scheduled = operationalGameClock(claim({ observedAt: at(10) }));
+ expect(scheduled).toMatchObject({
+  started: false, operationalLockAt: at(10), lockPrecision: 'SCHEDULED_FALLBACK', actualStartsAt: null,
+ });
+
+ const live = operationalGameClock(claim({ status: 'LIVE', observedAt: at(11), actualStartsAt: at(10) }), scheduled);
+ const suspended = operationalGameClock(claim({
+  status: 'SUSPENDED', observedAt: at(12), startBounds: { earliest: at(10), latest: at(11) },
+ }), live);
+ expect(suspended).toMatchObject({
+  started: true, operationalLockAt: at(10), lockPrecision: 'EXACT_VERIFIED', actualStartsAt: at(10),
+ });
+});

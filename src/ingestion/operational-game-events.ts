@@ -14,11 +14,21 @@ export function operationalGameClock(claim:OperationalGameClaim,previous?:Operat
  if(claim.completedAt&&(claim.status!=='FINAL'||(claim.actualStartsAt&&Date.parse(claim.completedAt)<Date.parse(claim.actualStartsAt))))throw Error('Exact completion conflicts with the game state.');
  if(claim.actualStartsAt&&claim.startBounds&&((claim.startBounds.earliest&&Date.parse(claim.actualStartsAt)<Date.parse(claim.startBounds.earliest))||Date.parse(claim.actualStartsAt)>Date.parse(claim.startBounds.latest)))throw Error('Exact start conflicts with supplied interval evidence.');
  if(claim.actualStartsAt&&['SCHEDULED','POSTPONED'].includes(claim.status))throw Error('Pregame state cannot assert an actual start.');
- const started=Boolean(previous?.started||claim.actualStartsAt||['LIVE','SUSPENDED','FINAL'].includes(claim.status));
- const observedStart=started&&!claim.actualStartsAt?claim.startBounds?.earliest??claim.observedAt:null;
+ const claimShowsPlay=Boolean(claim.actualStartsAt||['LIVE','SUSPENDED','FINAL'].includes(claim.status));
+ const started=Boolean(previous?.started||claimShowsPlay);
+ const boundedStart=claimShowsPlay&&!claim.actualStartsAt?claim.startBounds?.earliest??null:null;
+ const observedStart=claimShowsPlay&&!claim.actualStartsAt&&!boundedStart?claim.observedAt:null;
  const replacePregame=claim.pregameVerified&&!previous?.started&&['SCHEDULED','POSTPONED'].includes(claim.status);
  const scheduled=previous?.started?previous.operationalLockAt:replacePregame?claim.scheduledStartsAt:first([previous?.operationalLockAt,claim.scheduledStartsAt]);
- const lock=first([scheduled,claim.actualStartsAt,started?previous?.operationalLockAt:null,observedStart]);
+ const lock=first([scheduled,claim.actualStartsAt,started?previous?.operationalLockAt:null,boundedStart,observedStart]);
+ let lockPrecision:OperationalGameClock['lockPrecision']=null;
+ if(lock){
+  if(lock===claim.actualStartsAt||lock===previous?.actualStartsAt)lockPrecision='EXACT_VERIFIED';
+  else if(lock===boundedStart)lockPrecision='BOUNDED_START';
+  else if(lock===observedStart&&(lock!==previous?.operationalLockAt||previous.lockPrecision==='SCHEDULED_FALLBACK'))lockPrecision='OBSERVED_IN_PROGRESS';
+  else if(lock===previous?.operationalLockAt)lockPrecision=previous.lockPrecision;
+  else lockPrecision='SCHEDULED_FALLBACK';
+ }
  let completion=previous?.operationalCompletedAt??null,precision=previous?.completionPrecision??null;
  if(claim.status==='FINAL'){
   const candidate=claim.completedAt??claim.completionBounds?.latest??claim.observedAt;
@@ -28,5 +38,5 @@ export function operationalGameClock(claim:OperationalGameClaim,previous?:Operat
   if(!previous?.operationalCompletedAt||completion!==previous.operationalCompletedAt)precision=claim.completedAt?'EXACT_VERIFIED':claim.completionBounds?'BOUNDED_COMPLETION':'OBSERVED_FINAL';
  }
  const completionReviewPending=Boolean(previous?.completionReviewPending||(previous?.operationalCompletedAt&&claim.status!=='FINAL'));
- return{completionReviewPending,operationalLockAt:lock,started,operationalCompletedAt:completion,lockPrecision:lock===claim.actualStartsAt?'EXACT_VERIFIED':lock===claim.startBounds?.earliest?'BOUNDED_START':lock===claim.observedAt?'OBSERVED_IN_PROGRESS':lock===previous?.operationalLockAt?previous.lockPrecision:lock?'SCHEDULED_FALLBACK':null,completionPrecision:precision,actualStartsAt:first([previous?.actualStartsAt,claim.actualStartsAt]),actualCompletedAt:claim.completedAt??previous?.actualCompletedAt??null};
+ return{completionReviewPending,operationalLockAt:lock,started,operationalCompletedAt:completion,lockPrecision,completionPrecision:precision,actualStartsAt:first([previous?.actualStartsAt,claim.actualStartsAt]),actualCompletedAt:claim.completedAt??previous?.actualCompletedAt??null};
 }
