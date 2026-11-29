@@ -146,7 +146,7 @@
     "control-center/usability-browser-check.mjs": "779a789167b3c7c71a8c33c06058183423b29a72027548b455fc563faa11c9a3",
     "control-center/usage.ts": "80de33bb56c68bca2415da5ec4fc26139e9b0d7c8d24c26f6e0d5e2e681fabf3",
     "control-center/v2-browser-check.mjs": "01599d187267f44e904ccaa88bc824c4224d43dd175ed1846a67da222d9a5f63",
-    "control-center/v3-browser-check.mjs": "73dcc11074dab03c997d3ed294cf205eb940475ff89d7f6d2a09fbb69df7f334",
+    "control-center/v3-browser-check.mjs": "2905f2323d748bf4c0546471cdc71cb75e6241ad7e7d73ada242f63a36d08383",
     "control-center/vitest.config.ts": "0b2cd12d4e1b9cf4c6c7eb5011005ecad529a5393e448b1d394b7a897d89d026",
     "docs/AUTHORIZATION_POLICY.md": "ba3a4a9d979962b8871be1e924bd9950dafc091c75d6dbbf9179f061735d2293",
     "docs/DECISION_LOG.md": "030c6c285589cbbaa3e39d3ee3050062bd14888028979a94c6ac7333080232c2",

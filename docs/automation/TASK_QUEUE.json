@@ -1605,7 +1605,7 @@
           "enable_historical_acquisition",
           "enable_product_management"
         ],
-        "target_fingerprint": "f737d7e7cf1303464099570ebcf170960211ebc906787ca1a0017da142f02ba7",
+        "target_fingerprint": "37544b59921b18691f1cdf5d63aff575c68fdab131a45567a01bf7343cd008ea",
         "approval_id": "DEV-PERSISTENT-005"
       },
       "execution_kind": "implementation_handoff",
