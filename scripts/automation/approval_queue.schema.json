@@ -26,11 +26,17 @@
         "task_fingerprint": {"$ref": "#/$defs/sha"},
         "scope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
         "expires_at": {"type": ["string", "null"], "format": "date-time"},
-        "status": {"enum": ["pending", "approved", "rejected", "expired", "withdrawn"]},
+        "status": {"enum": ["pending", "approved", "rejected", "expired", "withdrawn", "revoked", "completed", "superseded"]},
+        "duration": {"enum": ["until_revoked", "one_time", "temporary", "task", "product"]},
+        "one_time_run_id": {"type": ["string", "null"], "minLength": 1},
+        "consumed_at": {"type": ["string", "null"], "format": "date-time"},
+        "revoked_at": {"type": ["string", "null"], "format": "date-time"},
+        "revoked_by": {"type": ["string", "null"]},
+        "revocation_reason": {"type": ["string", "null"]},
         "decision": {"type": ["object", "null"], "properties": {"actor_kind": {"const": "human"}, "actor": {"const": "project_owner"}, "recorded_at": {"type": "string", "format": "date-time"}, "source_reference": {"type": "string"}}, "required": ["actor_kind", "actor", "recorded_at"], "additionalProperties": false}
       },
-      "allOf": [{"if": {"properties": {"status": {"const": "approved"}}}, "then": {"properties": {"target_fingerprint": {"type": "string"}, "task_fingerprint": {"type": "string"}, "expires_at": {"type": "string"}, "decision": {"type": "object"}}}}]
+      "allOf": [{"if": {"properties": {"status": {"const": "approved"}}}, "then": {"properties": {"target_fingerprint": {"type": "string"}, "task_fingerprint": {"type": "string"}, "decision": {"type": "object"}}, "allOf": [{"if": {"required": ["duration"], "properties": {"duration": {"enum": ["until_revoked", "one_time", "task", "product"]}}}, "then": {"properties": {"expires_at": {"type": "null"}}}, "else": {"properties": {"expires_at": {"type": "string"}}}}]}}]
     }
   },
-  "$comment": "This is an audit schema, not cryptographic human authentication. Agents have no approval command. Runtime exact-target/expiry checks remain mandatory."
+  "$comment": "This is an audit schema, not cryptographic human authentication. Missing duration retains legacy temporary expiry. Exact-target, revocation, duration and atomic one-time admission/consumption checks remain mandatory. Original human decisions are retained."
 }

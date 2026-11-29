@@ -23,6 +23,7 @@ import socket
 import sys
 import tempfile
 import plistlib
+from approval_duration import approval_current
 
 VERSION = 1
 STATES = {'ready','running','verification','completed','failed','blocked','approval_required','paused','proposed','validated','interrupted'}
@@ -196,11 +197,7 @@ def approval_valid(scope, task_hash, required, approvals, at=None):
     at=at or now();approval_id=scope.get('approval_id');target=scope.get('target_fingerprint')
     for approval in approvals.get('approvals',[]):
         if approval.get('id')!=approval_id or approval.get('status')!='approved': continue
-        decision=approval.get('decision',{})
-        if decision.get('actor_kind')!='human' or decision.get('actor')!='project_owner' or not decision.get('recorded_at'): return False
-        try:
-            if parse_time(decision['recorded_at'])>at or not approval.get('expires_at') or parse_time(approval['expires_at'])<=at: return False
-        except (ValueError,TypeError,SafetyError): return False
+        if not approval_current(approval, at): return False
         if not target or approval.get('target_fingerprint')!=target or approval.get('task_fingerprint')!=task_hash: return False
         return set(required).issubset(approval.get('scope',[]))
     return False
