@@ -1,0 +1,14 @@
+{
+  "pending": true,
+  "stale": false,
+  "exactPermissionExplanation": "Owner-approved17-item maintenance:10 exact offline grants and7 technical acceptance holds. Existing spending, network, database and launch limits are unchanged.",
+  "paused": true,
+  "runtimeCurrent": true,
+  "oldApproved": true,
+  "registeredExecutable": 10,
+  "held": 7,
+  "approvalRecorded": false,
+  "activationDispatched": false,
+  "workspaceOperations": 0,
+  "modelCalls": 0
+}

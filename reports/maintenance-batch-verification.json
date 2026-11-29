@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "date": "2026-11-28",
+  "preparedAt": "2026-11-29T01:26:33.764579+00:00",
+  "registered": 17,
+  "executableOfflinePhases": 10,
+  "capabilityHeldItems": 7,
+  "partialApplicationPhases": 5,
+  "originalItemsNewlyAccepted": 0,
+  "runtimeApprovalId": "DEV-MAINTENANCE-001",
+  "targetFingerprint": "e5a6c5f148b97d91f51ef3a30b03769f26fc5c750f33265135437793605779a5",
+  "taskFingerprint": "22cea42c4f6ed1e0376c501af7e8f304ec00292bd9d944cbc454fe5efb2f471e",
+  "proposedExplicitExpiry": "2026-12-06T01:00:00Z",
+  "newRuntimeStatus": "pending",
+  "newRuntimeDecision": null,
+  "newScopeArmed": false,
+  "newScopeInstalled": false,
+  "ownerPausePreserved": true,
+  "privateStateExactlyPreserved": true,
+  "priorApprovalRecordsExactlyPreserved": true,
+  "originalCanonicalTasksPreserved": true,
+  "existingExpandedArmingAndInstallationPreserved": true,
+  "existingExpandedReceiptTime": "2026-11-29T00:53:53.553270Z",
+  "existingReceiptPredatesTaskBaseline": true,
+  "reservationTimestampsPreserved": 16,
+  "newManagedModelLaunches": 0,
+  "frozenArtifactsPreserved": 66,
+  "newOperationalWrites": 0,
+  "newMigrations": 0,
+  "newAcquisitions": 0,
+  "additionalSpendingUsd": 0,
+  "tests": {
+    "controllerRegression": {
+      "collected": 194,
+      "passed": 192,
+      "skipped": 2
+    },
+    "targetedMaintenanceAfterReceiptPreservationFix": 13,
+    "controlCenter": 85,
+    "existingProductWorkflow": 25,
+    "documentValidatorFixtures": {
+      "passed": 5,
+      "rejectedMutations": 22
+    },
+    "controlCenterTypeScript": true,
+    "eslint": true,
+    "exactControllerPolicyValidation": 10
+  },
+  "pendingArtifactChecks": "Five fixed document/research targets await actual task outputs; passing fixture validators do not establish those outputs.",
+  "separateReviewIdentity": "Both old approved identities/manifests preserved. Earlier automatic-review rejection of repointing was resolved with a separate maintenance task/manifest/approval and tested receipt dispatch.",
+  "preservationScope": "No application/DB implementation or DB testing during registration. Original state, human records, canonical tasks, existing arming/install receipts and66frozen artifacts compared; no new90-table fingerprint audit claimed."
+}

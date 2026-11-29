@@ -188,6 +188,243 @@
         "test_seconds": 300,
         "push": true
       }
+    },
+    "APP-AUTH-005": {
+      "task_fingerprint": "62f6007b430f48c3c058b56f49f42b5ffce44ca6bd03f6cb5d9b68f1e9298bf2",
+      "development": {
+        "writable_paths": [
+          "src/lib/auth.ts",
+          "tests/unit/auth-reset.test.ts",
+          "tests/unit/auth-validation.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-reset.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-validation.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "APP-COMP-006": {
+      "task_fingerprint": "1cd677a2a711c60eb152d6e79891a6eb722c99d6db82ee1a97da387e5ceb09ab",
+      "development": {
+        "writable_paths": [
+          "src/server/competition.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "APP-LOCK-007": {
+      "task_fingerprint": "ae25afd32f658a52d92aa9ce1d5dae6d1fd244a0cdd13a816cf1e2072bfdebda",
+      "development": {
+        "writable_paths": [
+          "src/ingestion/operational-game-events.ts",
+          "tests/unit/operational-game-events.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/operational-game-events.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "APP-FIN-008": {
+      "task_fingerprint": "503ce00df06e8851a20fd52d9ad61b6d95e674c1c0402aaff8cddeaac8c5cb4f",
+      "development": {
+        "writable_paths": [
+          "src/server/finance.ts",
+          "src/server/faab.ts",
+          "src/finance/rules.ts",
+          "tests/unit/finance-transactions.test.ts",
+          "tests/unit/finance.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance-transactions.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "APP-STATE-011": {
+      "task_fingerprint": "819eb1d58ad87d298d31a4781429545926f028ce848f2ecde189992a0d86c455",
+      "development": {
+        "writable_paths": [
+          "src/server/player-statistics.ts",
+          "src/server/player-browser.ts",
+          "src/positions/current-position-status.ts",
+          "tests/unit/player-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/player-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "APP-ONBOARD-016": {
+      "task_fingerprint": "63b212aa09b607191553a32e6a5015ae6844d935877f5d087c61f2f455c11459",
+      "development": {
+        "writable_paths": [
+          "docs/M4_ACCEPTANCE_GUIDE.md",
+          "docs/product/onboarding-checklist.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_onboarding.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "TRACE-017": {
+      "task_fingerprint": "83a65bf5e8ed159ff8db350ec3e6c77ea3747eab9960a415318237b7b5cf4ce5",
+      "development": {
+        "writable_paths": [
+          "docs/product/requirements.json",
+          "scripts/product_catalogue/reconcile.py",
+          "reports/product-clause-assertions.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_traceability.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "M6-TIME-018": {
+      "task_fingerprint": "614f3b1037cb75493d869835b88b64b447dfb59879b4ce7604fcb645f9fab379",
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-review.md",
+          "reports/product-nfl-clock-review.json"
+        ],
+        "datasets": [
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_nfl_clock_review.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "M6-SOURCE-019": {
+      "task_fingerprint": "f6d9695851876949c5ecc65dbb7fd18ee13691ba3683d2150ba1bc37c5d08efc",
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-proposals.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_source_proposal.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    "RELEASE-020": {
+      "task_fingerprint": "8ba84b0f6303296aefbd1f9354799e501bbf26cae69da5196ea0aa771c73cc16",
+      "development": {
+        "writable_paths": [
+          "docs/product/manual-acceptance.md",
+          "docs/product/release-acceptance-packet.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_release_packet.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
     }
   }
 }

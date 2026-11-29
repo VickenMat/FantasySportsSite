@@ -647,6 +647,781 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "EXPANDED_EXACT_OWNER_APPROVAL_REQUIRED"
+    },
+    {
+      "id": "APP-A11Y-004",
+      "title": "Keyboard and focus regression for conditional claims and trade dialogs — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Existing E2 E checks modal roles and cancellation; keyboard-specific test only covers navigation. Component filename is a proposed path requiring exact-scope validation.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 201,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "Tab/ShiftTab remain inside modal; Escape cancels without reservation.",
+        "Focus returns to triggering player; accessible name and error announcement verified.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-AUTH-005",
+      "title": "Exercise password recovery through isolated SMTP fixture — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Auth implements mail-conditional reset and session revocation; dedicated end-to-end reset evidence not identified in inspected tests.\nExercise actual getAuth()/BetterAuth requestPasswordReset/resetPassword with installed memoryAdapter mocked into prismaAdapter. Mock Next-only imports, getDatabase, rate-limit and Nodemailer transport; synthetic AUTH_SECRET/URL only, no sockets. Test token expiry/reuse, session revocation, correct captured reset message, unknown-user/non-enumeration and SMTP-absent behavior against actual engine, not password schema alone. Preserve production configuration and auth rules. Prisma durability and real SMTP/browser acceptance remain pending.",
+      "milestone": "MAINTENANCE",
+      "priority": 10,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Exercise actual getAuth()/BetterAuth requestPasswordReset/resetPassword with installed memoryAdapter mocked into prismaAdapter. Mock Next-only imports, getDatabase, rate-limit and Nodemailer transport; synthetic AUTH_SECRET/URL only, no sockets. Test token expiry/reuse, session revocation, correct captured reset message, unknown-user/non-enumeration and SMTP-absent behavior against actual engine, not password schema alone. Preserve production configuration and auth rules. Prisma durability and real SMTP/browser acceptance remain pending.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/lib/auth.ts",
+          "tests/unit/auth-reset.test.ts",
+          "tests/unit/auth-validation.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-reset.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-validation.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-COMP-006",
+      "title": "Table-driven odd-team competition/placement acceptance — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Existing deterministic mechanisms verified; supplement unusual configuration assertion traceability.\nTable-drive actual roundRobinPairings/rankH2HStandings/championship award functions for3/5/7 franchises, complete opponent rotation, byes, stable original-seed ties and exact split awards. Preserve confirmed competition hierarchy. Persisted cycle/finalization DB acceptance is separate.",
+      "milestone": "MAINTENANCE",
+      "priority": 30,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Table-drive actual roundRobinPairings/rankH2HStandings/championship award functions for3/5/7 franchises, complete opponent rotation, byes, stable original-seed ties and exact split awards. Preserve confirmed competition hierarchy. Persisted cycle/finalization DB acceptance is separate.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/competition.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-LOCK-007",
+      "title": "Cross-period reschedule and suspended-game temporal regression — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Approved original-week and operational lock decisions need explicit linked regression packet.\nExtend actual operationalGameClock with adversarial multi-event sequences, JSON restart, stale source observations, suspension and cross-period postponements. Assert monotonic played locks and exact unknown-versus-bounded precision. Preserve original fantasy week; do not claim a pure clock test proves persisted scoring-period/snapshot behavior. Report source defects rather than altering historical methodology.",
+      "milestone": "MAINTENANCE",
+      "priority": 40,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Extend actual operationalGameClock with adversarial multi-event sequences, JSON restart, stale source observations, suspension and cross-period postponements. Assert monotonic played locks and exact unknown-versus-bounded precision. Preserve original fantasy week; do not claim a pure clock test proves persisted scoring-period/snapshot behavior. Report source defects rather than altering historical methodology.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/ingestion/operational-game-events.ts",
+          "tests/unit/operational-game-events.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/operational-game-events.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-FIN-008",
+      "title": "Concurrent mixed reservation cancellation and settlement property tests — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Reservations span trades, Vickrey and FAAB; extend joint scenarios without altering prices/rules.\nExercise actual bookFinance, reserveFaab, releaseFaabReservation and settlement decision functions with scripted in-memory Tx fixtures. Cover exact idempotent replay, mismatched-key rejection before writes, insufficient funds, reservation release/replay and recorded deltas; use actual production functions and meaningful negative cases. Do not represent mocked transactions as PostgreSQL concurrency, rollback or privacy acceptance. Fix only established defects in the listed production functions while preserving confirmed accounting rules; no database or financial writes.",
+      "milestone": "MAINTENANCE",
+      "priority": 20,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Exercise actual bookFinance, reserveFaab, releaseFaabReservation and settlement decision functions with scripted in-memory Tx fixtures. Cover exact idempotent replay, mismatched-key rejection before writes, insufficient funds, reservation release/replay and recorded deltas; use actual production functions and meaningful negative cases. Do not represent mocked transactions as PostgreSQL concurrency, rollback or privacy acceptance. Fix only established defects in the listed production functions while preserving confirmed accounting rules; no database or financial writes.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/finance.ts",
+          "src/server/faab.ts",
+          "src/finance/rules.ts",
+          "tests/unit/finance-transactions.test.ts",
+          "tests/unit/finance.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance-transactions.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-PERF-009",
+      "title": "Preserve populated waiver-query performance guard — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Prior final populated acceptance timed out until candidate SQL/planner statistics fixes; retain measured regression.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 201,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "Fresh disposable copied schema has planner statistics.",
+        "Actual EXPLAIN ANALYZE timing below unchanged10 s bound.",
+        "All historical/retracted team paths remain candidates.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-ACCESS-010",
+      "title": "Commissioner/member permission matrix across server actions — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Existing authorization implementation is verified; make requirement-to-assertion coverage explicit, not broad new M7 audit.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 201,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "Nonmember/member/commissioner controls separately tested.",
+        "Rejected action creates no financial/ownership/audit partial state.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-STATE-011",
+      "title": "Verify N/A versus known zero on player, waiver and recap views — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Read models distinguish unsupported/unknown; protect against future blanket acquisition ban.\nTest actual displayTenths and existing position/startable helpers with unknown,null,zero,negative adjustments,bigint/number and unsupported-versus-unknown eligibility. Mock DB-only imports if required; no sockets. Establish real presentation helper behavior, not source-text snapshots. Full player/waiver/recap browser acceptance remains pending.",
+      "milestone": "MAINTENANCE",
+      "priority": 50,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Test actual displayTenths and existing position/startable helpers with unknown,null,zero,negative adjustments,bigint/number and unsupported-versus-unknown eligibility. Mock DB-only imports if required; no sockets. Establish real presentation helper behavior, not source-text snapshots. Full player/waiver/recap browser acceptance remains pending.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/player-statistics.ts",
+          "src/server/player-browser.ts",
+          "src/positions/current-position-status.ts",
+          "tests/unit/player-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/player-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-DRAFT-012",
+      "title": "Reconnect timer/queue and correction-generation journey — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Existing restart/correction tests provide evidence; add one explicit cross-feature journey if current assertions do not cover it.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 202,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "Restart restores timer and queue order.",
+        "Undo only reversible paused snake last pick; stale timer cannot select.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-MOBILE-013",
+      "title": "Small-screen tables and zoom acceptance beyond390 px — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Current inspected E2E tests390px overflow, not all low-width/zoom combinations; defect not asserted.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 202,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "320 px viewport and200% zoom keep essential actions reachable.",
+        "Horizontal stat table scrolling does not hide primary buttons.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-LEAGUE-014",
+      "title": "Creation failure rollback and duplicate-name acceptance packet — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Original blocker was resolved; preserve reviewable matrix instead of reintroducing expected-count changes.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 202,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "2/4/6/8/10/12 and supported odd counts cover all format axes.",
+        "Failed constraints leave no league/cycle/franchise orphans.",
+        "Duplicate names retain unique slugs.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-SETTINGS-015",
+      "title": "Future settings and finalized historical score visibility — trusted acceptance pending",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Approved immutable-result behavior needs clear manual commissioner packet.\nAlready product-authorized. The current offline executor cannot run the required trusted isolated database/browser checks. This is a technical capability hold, not a request for another owner product decision. Do not attempt DB/browser execution or use a weaker check. Preserve the exact original acceptance cases for trusted coordinator execution.",
+      "milestone": "MAINTENANCE",
+      "priority": 202,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Trusted disposable DB/browser acceptance; no extra owner product decision",
+      "acceptance_criteria": [
+        "Future-cycle settings do not rewrite prior snapshots.",
+        "Post-final source corrections visible in stats but not finalized awards.",
+        "No current offline database/browser executor is available; acceptance stays pending."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-ONBOARD-016",
+      "title": "Manual onboarding and first-draft checklist for new league — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Manual onboarding can proceed independently of accepted scientific cohorts.\nWrite an actionable account→league→invitation→draft→lineup→waiver onboarding journey with real routes/labels and disposable prerequisites. Cover normal/historical and2-team multi-sport redraft/dynasty scope honestly. Preserve public landing/authentication navigation, known legacy NFL blocker and explicit sign-out. No operational fixtures or user credentials. Produce structured checklist passing fixed test; manual owner experience remains pending.",
+      "milestone": "MAINTENANCE",
+      "priority": 90,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Write an actionable account→league→invitation→draft→lineup→waiver onboarding journey with real routes/labels and disposable prerequisites. Cover normal/historical and2-team multi-sport redraft/dynasty scope honestly. Preserve public landing/authentication navigation, known legacy NFL blocker and explicit sign-out. No operational fixtures or user credentials. Produce structured checklist passing fixed test; manual owner experience remains pending.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "docs/M4_ACCEPTANCE_GUIDE.md",
+          "docs/product/onboarding-checklist.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_onboarding.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "TRACE-017",
+      "title": "Independently bind master clauses to concrete assertions — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Current307-row audit is line-addressed but explicitly distinguishes domain mapping from independent assertion proof.\nAudit all135 SOURCE_CLAUSE rows: bind concrete named assertions with actual test path,line and SHA, or record precise missing-test reasons. Respect latest confirmed/superseding rules. Do not label domain links or generic passing suites as individual acceptance; preserve stable IDs and original checklist counts. Keep accepted/new-scientific status unchanged. Implement report/reconciliation linkage required by the fixed independent test; no source acquisition or archive processing is required.",
+      "milestone": "MAINTENANCE",
+      "priority": 70,
+      "dependencies": [],
+      "assigned_role": "data_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Audit all135 SOURCE_CLAUSE rows: bind concrete named assertions with actual test path,line and SHA, or record precise missing-test reasons. Respect latest confirmed/superseding rules. Do not label domain links or generic passing suites as individual acceptance; preserve stable IDs and original checklist counts. Keep accepted/new-scientific status unchanged. Implement report/reconciliation linkage required by the fixed independent test; no source acquisition or archive processing is required.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "docs/product/requirements.json",
+          "scripts/product_catalogue/reconcile.py",
+          "reports/product-clause-assertions.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_traceability.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "M6-TIME-018",
+      "title": "Re-review two NFL accepted completion proofs against clock dictionary — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: nflreadr documents time_of_day asUTC; end_clock_time describes game time withoutUTC guarantee. Existing completion compiler uses latter.\nAudit the two accepted2023 NFL completion proofs against exact immutable retained rows and frozen chains. The retained WAS_DEN play4660 and NYG_BUF4490 end_clock_time values are full ISO Z timestamps; END GAME rows4673/4517 have zero clocks. Distinguish actual retained UTC format from ambiguous dictionary prose, and last-play-end evidence from independently official physical game-end evidence. Produce the fixed-check report schema with exact source rows/citations; preserve3710 accepted count and all originals. Do not invalidate/promote/overwrite accepted evidence. Read fixed test/helper for output contract.",
+      "milestone": "MAINTENANCE",
+      "priority": 60,
+      "dependencies": [],
+      "assigned_role": "simulation_scientist",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Audit the two accepted2023 NFL completion proofs against exact immutable retained rows and frozen chains. The retained WAS_DEN play4660 and NYG_BUF4490 end_clock_time values are full ISO Z timestamps; END GAME rows4673/4517 have zero clocks. Distinguish actual retained UTC format from ambiguous dictionary prose, and last-play-end evidence from independently official physical game-end evidence. Produce the fixed-check report schema with exact source rows/citations; preserve3710 accepted count and all originals. Do not invalidate/promote/overwrite accepted evidence. Read fixed test/helper for output contract.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-review.md",
+          "reports/product-nfl-clock-review.json"
+        ],
+        "datasets": [
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_nfl_clock_review.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "M6-SOURCE-019",
+      "title": "Bind Retrosheet 2023 independent inventory and appearance proposal — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: A specific independently published artifact may advance D6/participation but current GitHub/CCBY-only operator cannot fetch it.\nRefine the existing six source-specific historical proposals using retained metadata and target fingerprints: Retrosheet2023 canonical-ID/crosswalk requirements, attribution/license distinction, extraction/completeness/UTC limits and exact permission still needed. No network or dataset retrieval; executableManifests stays empty while rights/fields remain unverified. No inferred independence or UTC promotion. Follow fixed validator and preserve all targets.",
+      "milestone": "MAINTENANCE",
+      "priority": 80,
+      "dependencies": [],
+      "assigned_role": "data_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Refine the existing six source-specific historical proposals using retained metadata and target fingerprints: Retrosheet2023 canonical-ID/crosswalk requirements, attribution/license distinction, extraction/completeness/UTC limits and exact permission still needed. No network or dataset retrieval; executableManifests stays empty while rights/fields remain unverified. No inferred independence or UTC promotion. Follow fixed validator and preserve all targets.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-proposals.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_source_proposal.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "RELEASE-020",
+      "title": "Assemble existing-application manual acceptance evidence packet — offline phase",
+      "description": "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof.\nOriginal approved objective: Existing M4 complete mechanisms do not automatically establish initial public release readiness.\nAssemble existing-application acceptance journeys with exact local routes, isolated fixture/account requirements, steps/expected results, edge cases, actual automated evidence references and safe cleanup. Include meaningful auth/commissioner/draft/lineup/acquisition/finance/trade/competition journeys and separate engineering,owner,scientific signoff. Preserve pending owner signoff and no M7/public release approval. Follow fixed output contract.",
+      "milestone": "MAINTENANCE",
+      "priority": 100,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code",
+          "implement",
+          "run_tests",
+          "update_docs",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Verified offline phase with original acceptance gates retained",
+      "acceptance_criteria": [
+        "Assemble existing-application acceptance journeys with exact local routes, isolated fixture/account requirements, steps/expected results, edge cases, actual automated evidence references and safe cleanup. Include meaningful auth/commissioner/draft/lineup/acquisition/finance/trade/competition journeys and separate engineering,owner,scientific signoff. Preserve pending owner signoff and no M7/public release approval. Follow fixed output contract.",
+        "Owner approval: current maintenance continuation following commit393d317; all17 catalogue items approved subject to unchanged restrictions. Preserve all existing data, gameplay,56 V9weights,D1–D6 and scientific acceptance gates. No DB credentials/sockets/browser/network, source retrieval, production data mutation, new gameplay, M7/V10/contracts, migrations/backfills, spending or counters reset. The existing controller performs fixed checks, distinct review, isolated worktrees, verified integration and exact-SHA normal pushes. This task completes ONLY the described offline phase, not original DB/browser/owner/scientific acceptance. Report missing evidence honestly; do not replace unsupported acceptance with static/mocked proof."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "docs/product/manual-acceptance.md",
+          "docs/product/release-acceptance-packet.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_release_packet.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "AUTO-MAINTENANCE-001",
+      "title": "Approve and begin the consolidated maintenance batch",
+      "description": "One exact review covering owner-approved17 proposals:10 executable offline phases and7 technical DB/browser capability holds. Preserve both prior human approval records, all counters and existing restrictions. A subsequent explicit owner approve-and-start instruction permits the coordinator to arm/install/resume without individual grant or routine testing administration.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "e5a6c5f148b97d91f51ef3a30b03769f26fc5c750f33265135437793605779a5",
+        "approval_id": "DEV-MAINTENANCE-001"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact human review with explicit expiry within seven days",
+        "No inherited authority from either older approval",
+        "No budget reset, new source rights, operational writes or scientific acceptance"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }

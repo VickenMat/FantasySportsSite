@@ -83,6 +83,39 @@
         "enable_historical_acquisition",
         "enable_product_management"
       ],
+      "expires_at": "2026-12-05T17:35:00Z",
+      "status": "approved",
+      "decision": {
+        "actor_kind": "human",
+        "actor": "project_owner",
+        "recorded_at": "2026-11-29T00:35:21.339736Z",
+        "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
+      }
+    },
+    {
+      "id": "DEV-MAINTENANCE-001",
+      "exact_proposed_action": "Approve and begin the owner-authorized maintenance batch:10 offline phases,7 registered DB/browser capability holds; coordinator handles worktrees, checks, independent review and verified pushes.",
+      "why_approval_required": "Existing product approval is confirmed; new exact file/check/data grants change the runtime target. Neither prior approved identity is replaced.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.",
+      "affected_resources": [
+        "17 canonical maintenance tasks",
+        "10 exact offline file/check/data grants",
+        "Existing owned development scheduler only"
+      ],
+      "target_fingerprint": "e5a6c5f148b97d91f51ef3a30b03769f26fc5c750f33265135437793605779a5",
+      "task_fingerprint": "22cea42c4f6ed1e0376c501af7e8f304ec00292bd9d944cbc454fe5efb2f471e",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
       "expires_at": null,
       "status": "pending",
       "decision": null

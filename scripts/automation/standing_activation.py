@@ -98,6 +98,10 @@ def prepare(engine):
   return {k:v for k,v in plan(engine).items() if k!='manifest'}|{'armed':False,'installed':False,'ownerPaused':True}
 
 def verify_armed(engine):
+ receipt=read_json(engine.runtime/'standing-activation.json',{})
+ if receipt.get('approval_id')=='DEV-MAINTENANCE-001':
+  from maintenance_activation import verify_armed as verify_maintenance
+  return verify_maintenance(engine)
  p=plan(engine,True);r=read_json(engine.runtime/'standing-activation.json',{})
  if r.get('status')!='armed' or any(r.get(k)!=p[k] for k in ['approval_id','task_id','target_fingerprint','task_fingerprint']):raise SafetyError('Expanded authority is not separately armed.')
  return p
@@ -122,7 +126,7 @@ def verify_acquisition(engine,manifest_fingerprint):
  owner()
  p=runtime_guard(engine)
  if manifest_fingerprint not in p['manifest']['policy']['approvedAcquisitionManifestFingerprints']:raise SafetyError('No exact product/season/purpose acquisition permission in standing grant.')
- a=next(a for a in engine.approvals()['approvals'] if a['id']==APPROVAL_ID)
+ a=next(a for a in engine.approvals()['approvals'] if a['id']==p['approval_id'])
  return {'authorized':True,'manifestFingerprint':manifest_fingerprint,'authorizationFingerprint':p['target_fingerprint'],'expiresAt':a['expires_at']}
 
 def activate(engine):
@@ -134,10 +138,11 @@ def activate(engine):
   atomic_json(engine.runtime/'standing-activation.json',receipt);engine.event('owner_armed_expanded_policy',target_fingerprint=p['target_fingerprint'])
   return {'armed':True,'ownerPaused':True,'resumed':False,'targetFingerprint':p['target_fingerprint']}
 
-def install(engine):
+def install(engine,expected_approval_id=None):
  owner()
  with engine.lock():
   p=verify_armed(engine)
+  if expected_approval_id is not None and p['approval_id']!=expected_approval_id:raise SafetyError('Installed scope must match the exact requested review identity.')
   if engine.control()['mode']!='paused' or not read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Scheduler replacement requires persisted owner pause.')
   destination=previous._destination();old=read_json(engine.runtime/'development-installation.json',{})
   if old.get('label')!=previous.LABEL or old.get('destination')!=str(destination) or old.get('status')!='installed' or destination.is_symlink() or not destination.is_file() or hashlib.sha256(destination.read_bytes()).hexdigest()!=old.get('sha256'):raise SafetyError('Prior installed scheduler ownership must match exactly.')
@@ -179,8 +184,8 @@ def status(engine):
  except (SafetyError,OSError,ValueError):
   try:previous.verify_armed(engine);valid=True;valid_reason='Exact prior development authority verified; expanded actions remain excluded.'
   except (SafetyError,OSError,ValueError):pass
- activation={'valid':valid,'reason':valid_reason,'armed':read_json(engine.runtime/'standing-activation.json',{}).get('status')=='armed' or read_json(engine.runtime/'development-activation.json',{}).get('status')=='armed','installed':read_json(engine.runtime/'standing-installation.json',{}).get('status')=='installed' or read_json(engine.runtime/'development-installation.json',{}).get('status')=='installed','scope':APPROVAL_ID if (engine.runtime/'standing-activation.json').exists() else previous.APPROVAL_ID}
- return {'activation':activation,'active':active,'approvalId':APPROVAL_ID,'reason':why,'policy':read_json(engine.owner_root/POLICY),'subtasks':subtasks_status(engine),'recovery':recovery,'acquisition':acquisition}
+ activation={'valid':valid,'reason':valid_reason,'armed':read_json(engine.runtime/'standing-activation.json',{}).get('status')=='armed' or read_json(engine.runtime/'development-activation.json',{}).get('status')=='armed','installed':read_json(engine.runtime/'standing-installation.json',{}).get('status')=='installed' or read_json(engine.runtime/'development-installation.json',{}).get('status')=='installed','scope':read_json(engine.runtime/'standing-activation.json',{}).get('approval_id') if (engine.runtime/'standing-activation.json').exists() else previous.APPROVAL_ID}
+ return {'activation':activation,'active':active,'approvalId':read_json(engine.runtime/'standing-activation.json',{}).get('approval_id',APPROVAL_ID),'reason':why,'policy':read_json(engine.owner_root/POLICY),'subtasks':subtasks_status(engine),'recovery':recovery,'acquisition':acquisition}
 
 
 def automatic_operations(engine):
@@ -207,5 +212,5 @@ def verify_evidence_handoff(engine,handoff_fingerprint,target_task):
  if handoff_fingerprint not in p['manifest']['policy'].get('approvedEvidenceHandoffFingerprints',[]) or {'fingerprint':handoff_fingerprint,'targetTask':target_task} not in p['manifest']['policy'].get('approvedEvidenceHandoffBindings',[]):raise SafetyError('No exact reviewed evidence handoff and target-task permission.')
  target=next((t for t in engine.queue()['tasks'] if t['id']==target_task),None)
  if not target or target.get('subtask') or target_task not in {x['taskId'] for x in p['manifest']['parentGrants']}:raise SafetyError('No exact inherited root task for evidence handoff.')
- a=next(a for a in engine.approvals()['approvals'] if a['id']==APPROVAL_ID)
+ a=next(a for a in engine.approvals()['approvals'] if a['id']==p['approval_id'])
  return {'authorized':True,'handoffFingerprint':handoff_fingerprint,'targetTask':target_task,'authorizationFingerprint':p['target_fingerprint'],'expiresAt':a['expires_at'],'permittedDatasets':target.get('development',{}).get('datasets',[])}

@@ -13,6 +13,10 @@ def development_profile(repo):
 
 def activation_plan(engine,repo,approval):
  # Dispatch by the exact prepared approval ID, never reuse read-only authority.
+ if approval.get('id')=='DEV-MAINTENANCE-001':
+  from maintenance_activation import plan,SCOPES
+  if set(approval.get('scope',[]))!=set(SCOPES):raise SafetyError('Exact maintenance scope required.')
+  return plan(engine)
  if approval.get('id')=='DEV-EXPANSION-001':
   from standing_activation import plan,SCOPES
   if set(approval.get('scope',[]))!=set(SCOPES):raise SafetyError('Exact expanded scope required.')
@@ -76,6 +80,10 @@ def control(repo,payload):
   if payload.get('confirmed') is not True:raise SafetyError('Confirm proposal inspection; no worktree is deleted.')
   from control_center_v2 import cleanup_proposal
   return cleanup_proposal(engine,payload.get('taskId'))
+ if action=='prepareReview' and payload.get('approvalId')=='DEV-MAINTENANCE-001':
+  if payload.get('confirmed') is not True:raise SafetyError('Confirm inert maintenance review preparation.')
+  from maintenance_activation import prepare
+  return prepare(engine)
  if action=='prepareReview' and payload.get('approvalId')=='DEV-EXPANSION-001':
   if payload.get('confirmed') is not True:raise SafetyError('Confirm inert exact review preparation.')
   from standing_activation import prepare
@@ -149,7 +157,7 @@ def control(repo,payload):
    if not isinstance(raw_expiry,str):raise SafetyError('Explicit expiration is required.')
    expires=parse_time(raw_expiry)
    if expires<=now():raise SafetyError('A future explicit expiration is required.')
-   if approval['id']=='DEV-EXPANSION-001' and expires>now()+dt.timedelta(days=7):raise SafetyError('Expanded authorization is limited to seven days from the owner decision.')
+   if approval['id'] in {'DEV-EXPANSION-001','DEV-MAINTENANCE-001'} and expires>now()+dt.timedelta(days=7):raise SafetyError('Expanded authorization is limited to seven days from the owner decision.')
    candidates=[t for t in queue['tasks'] if t['authorization_scope'].get('approval_id')==approval['id']]
    if len(candidates)!=1 or task_fingerprint(candidates[0])!=task_hash or candidates[0]['authorization_scope'].get('target_fingerprint')!=target:raise SafetyError('Approval does not bind the current task.')
    plan=activation_plan(engine,repo,approval)

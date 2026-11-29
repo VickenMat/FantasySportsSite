@@ -16,7 +16,7 @@
       "participationAssignments": 12426,
       "totalUnresolved": 12479
     },
-    "currentTaskWork": "Product Management, roadmap, Overview and confirmed roster/lineup corrections are implemented; final regression, owner acceptance and exact activation review remain separate.",
+    "currentTaskWork": "All17 maintenance proposals are product-authorized:10 offline phases registered and7 held by the current DB/browser execution capability; one consolidated runtime review controls start. No item or scientific gate is auto-accepted.",
     "backlog": {
       "entries": 20,
       "implementedTargetedVerified": 2,
@@ -422,7 +422,7 @@
       "title": "Keyboard and focus regression for conditional claims and trade dialogs",
       "priority": 1,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Existing E2 E checks modal roles and cancellation; keyboard-specific test only covers navigation. Component filename is a proposed path requiring exact-scope validation.",
       "dependencies": [],
@@ -448,10 +448,10 @@
         "Tab/ShiftTab remain inside modal; Escape cancels without reservation.",
         "Focus returns to triggering player; accessible name and error announcement verified."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -536,7 +536,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-A11Y-004",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -544,7 +552,7 @@
       "title": "Exercise password recovery through isolated SMTP fixture",
       "priority": 1,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Auth implements mail-conditional reset and session revocation; dedicated end-to-end reset evidence not identified in inspected tests.",
       "dependencies": [],
@@ -571,10 +579,10 @@
         "Expired/reused token rejected; valid reset revokes prior sessions.",
         "SMTP absent remains clear and does not leak account existence."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -725,7 +733,36 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-AUTH-005",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "src/lib/auth.ts",
+            "tests/unit/auth-reset.test.ts",
+            "tests/unit/auth-validation.test.ts"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/auth-reset.test.ts"
+            },
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/auth-validation.test.ts"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -733,7 +770,7 @@
       "title": "Table-driven odd-team competition/placement acceptance",
       "priority": 1,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Existing deterministic mechanisms verified; supplement unusual configuration assertion traceability.",
       "dependencies": [],
@@ -761,10 +798,10 @@
         "3/5/7-team byes do not fabricate games.",
         "Same-round placement uses original seed; exact split awards sum."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -954,7 +991,36 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-COMP-006",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "src/server/competition.ts",
+            "tests/unit/competition.test.ts",
+            "tests/unit/competition-operations.test.ts"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/competition.test.ts"
+            },
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/competition-operations.test.ts"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -962,7 +1028,7 @@
       "title": "Cross-period reschedule and suspended-game temporal regression",
       "priority": 1,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Approved original-week and operational lock decisions need explicit linked regression packet.",
       "dependencies": [],
@@ -989,10 +1055,10 @@
         "Original fantasy week persists across postponement.",
         "Observed earlier lock never unlocks; post-lock mismatch requires audited review."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -1140,7 +1206,31 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-LOCK-007",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "src/ingestion/operational-game-events.ts",
+            "tests/unit/operational-game-events.test.ts"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/operational-game-events.test.ts"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -1148,7 +1238,7 @@
       "title": "Concurrent mixed reservation cancellation and settlement property tests",
       "priority": 1,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Reservations span trades, Vickrey and FAAB; extend joint scenarios without altering prices/rules.",
       "dependencies": [],
@@ -1176,10 +1266,10 @@
         "Two competing workflows conserve cash/assets.",
         "Retry adds no extra ledger event; cancelled bids reveal no rival bids."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -1359,7 +1449,38 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-FIN-008",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "src/server/finance.ts",
+            "src/server/faab.ts",
+            "src/finance/rules.ts",
+            "tests/unit/finance-transactions.test.ts",
+            "tests/unit/finance.test.ts"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/finance-transactions.test.ts"
+            },
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/finance.test.ts"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -1367,7 +1488,7 @@
       "title": "Preserve populated waiver-query performance guard",
       "priority": 1,
       "type": "PERFORMANCE_REGRESSION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Prior final populated acceptance timed out until candidate SQL/planner statistics fixes; retain measured regression.",
       "dependencies": [],
@@ -1394,10 +1515,10 @@
         "Actual EXPLAIN ANALYZE timing below unchanged10 s bound.",
         "All historical/retracted team paths remain candidates."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -1479,7 +1600,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-PERF-009",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -1487,7 +1616,7 @@
       "title": "Commissioner/member permission matrix across server actions",
       "priority": 1,
       "type": "SECURITY_REGRESSION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Existing authorization implementation is verified; make requirement-to-assertion coverage explicit, not broad new M7 audit.",
       "dependencies": [],
@@ -1513,10 +1642,10 @@
         "Nonmember/member/commissioner controls separately tested.",
         "Rejected action creates no financial/ownership/audit partial state."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -1622,7 +1751,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-ACCESS-010",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -1630,7 +1767,7 @@
       "title": "Verify N/A versus known zero on player, waiver and recap views",
       "priority": 1,
       "type": "READ_MODEL_REGRESSION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Read models distinguish unsupported/unknown; protect against future blanket acquisition ban.",
       "dependencies": [],
@@ -1658,10 +1795,10 @@
         "Known unsupported NFL role distinct from unknown eligibility.",
         "Bench acquisition remains permitted under approved rules."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -1815,7 +1952,38 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-STATE-011",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "src/server/player-statistics.ts",
+            "src/server/player-browser.ts",
+            "src/positions/current-position-status.ts",
+            "tests/unit/player-display.test.ts",
+            "tests/unit/ui-refinements.test.ts"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/player-display.test.ts"
+            },
+            {
+              "kind": "vitest_unit",
+              "path": "tests/unit/ui-refinements.test.ts"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -1823,7 +1991,7 @@
       "title": "Reconnect timer/queue and correction-generation journey",
       "priority": 2,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Existing restart/correction tests provide evidence; add one explicit cross-feature journey if current assertions do not cover it.",
       "dependencies": [],
@@ -1849,10 +2017,10 @@
         "Restart restores timer and queue order.",
         "Undo only reversible paused snake last pick; stale timer cannot select."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -1964,7 +2132,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-DRAFT-012",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -1972,7 +2148,7 @@
       "title": "Small-screen tables and zoom acceptance beyond390 px",
       "priority": 2,
       "type": "ACCESSIBILITY_REGRESSION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Current inspected E2E tests390px overflow, not all low-width/zoom combinations; defect not asserted.",
       "dependencies": [],
@@ -1998,10 +2174,10 @@
         "320 px viewport and200% zoom keep essential actions reachable.",
         "Horizontal stat table scrolling does not hide primary buttons."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2086,7 +2262,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-MOBILE-013",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2094,7 +2278,7 @@
       "title": "Creation failure rollback and duplicate-name acceptance packet",
       "priority": 2,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Original blocker was resolved; preserve reviewable matrix instead of reintroducing expected-count changes.",
       "dependencies": [],
@@ -2120,10 +2304,10 @@
         "Failed constraints leave no league/cycle/franchise orphans.",
         "Duplicate names retain unique slugs."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2197,7 +2381,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-LEAGUE-014",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2205,7 +2397,7 @@
       "title": "Future settings and finalized historical score visibility",
       "priority": 2,
       "type": "TEST_COVERAGE",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_EXECUTION_CAPABILITY_HELD",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Approved immutable-result behavior needs clear manual commissioner packet.",
       "dependencies": [],
@@ -2231,10 +2423,10 @@
         "Future-cycle settings do not rewrite prior snapshots.",
         "Post-final source corrections visible in stats but not finalized awards."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "PRODUCT_AUTHORIZED_TRUSTED_ACCEPTANCE_PROFILE_UNAVAILABLE",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2340,7 +2532,15 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-SETTINGS-015",
+        "registeredOfflinePhaseSupported": false,
+        "registeredDevelopmentGrant": null,
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2348,7 +2548,7 @@
       "title": "Manual onboarding and first-draft checklist for new league",
       "priority": 2,
       "type": "DOCUMENTATION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Manual onboarding can proceed independently of accepted scientific cohorts.",
       "dependencies": [],
@@ -2374,10 +2574,10 @@
         "Upcoming/following labels and source-pending blockers explained.",
         "Explicit sign-out only; logo preserves authenticated session."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2445,7 +2645,31 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "APP-ONBOARD-016",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "docs/M4_ACCEPTANCE_GUIDE.md",
+            "docs/product/onboarding-checklist.json"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "python_unittest",
+              "path": "tests/maintenance/test_onboarding.py"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2453,7 +2677,7 @@
       "title": "Independently bind master clauses to concrete assertions",
       "priority": 1,
       "type": "TRACEABILITY",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Current307-row audit is line-addressed but explicitly distinguishes domain mapping from independent assertion proof.",
       "dependencies": [],
@@ -2545,10 +2769,10 @@
         "Superseded original defaults link controlling later decision.",
         "No whole-spec completion inferred from directory names."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2691,7 +2915,32 @@
             "sha256": "abcbf42a806c5af4c44b7981572d8dd48b02596cda2f87c16a7e8c8e9f01fe81"
           }
         ],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "TRACE-017",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "docs/product/requirements.json",
+            "scripts/product_catalogue/reconcile.py",
+            "reports/product-clause-assertions.json"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "python_unittest",
+              "path": "tests/maintenance/test_traceability.py"
+            }
+          ],
+          "budget_kind": "research",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2699,7 +2948,7 @@
       "title": "Re-review two NFL accepted completion proofs against clock dictionary",
       "priority": 0,
       "type": "SCIENTIFIC_INVESTIGATION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "nflreadr documents time_of_day asUTC; end_clock_time describes game time withoutUTC guarantee. Existing completion compiler uses latter.",
       "dependencies": [],
@@ -2739,10 +2988,10 @@
         "Verify UTC semantic proof; ambiguous end_clock_time never mislabeledUTC.",
         "Propose independent overlay only; preserve accepted original reports."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2833,7 +3082,44 @@
             "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
           }
         ],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "M6-TIME-018",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "docs/product/historical-source-review.md",
+            "reports/product-nfl-clock-review.json"
+          ],
+          "datasets": [
+            {
+              "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+              "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+            },
+            {
+              "path": "data/historical_evidence/proposals/completion-targets.json",
+              "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+            },
+            {
+              "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+              "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+            }
+          ],
+          "checks": [
+            {
+              "kind": "python_unittest",
+              "path": "tests/maintenance/test_nfl_clock_review.py"
+            }
+          ],
+          "budget_kind": "research",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2841,7 +3127,7 @@
       "title": "Bind Retrosheet 2023 independent inventory and appearance proposal",
       "priority": 1,
       "type": "METADATA_INVESTIGATION",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "A specific independently published artifact may advance D6/participation but current GitHub/CCBY-only operator cannot fetch it.",
       "dependencies": [],
@@ -2867,10 +3153,10 @@
         "Specify non-name canonical crosswalk source before sampling.",
         "No UTC-day claim from local completion date."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -2938,7 +3224,30 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "M6-SOURCE-019",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "docs/product/historical-source-proposals.json"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "python_unittest",
+              "path": "tests/maintenance/test_source_proposal.py"
+            }
+          ],
+          "budget_kind": "research",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     },
     {
@@ -2946,7 +3255,7 @@
       "title": "Assemble existing-application manual acceptance evidence packet",
       "priority": 2,
       "type": "ACCEPTANCE_REVIEW",
-      "status": "PROPOSED_NOT_EXECUTABLE",
+      "status": "AUTHORIZED_OFFLINE_PHASE_QUEUED",
       "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
       "rationale": "Existing M4 complete mechanisms do not automatically establish initial public release readiness.",
       "dependencies": [],
@@ -2972,10 +3281,10 @@
         "Per-step expected state and reset-free disposable fixture instructions.",
         "User signoff separate from fixture result."
       ],
-      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "ownerAction": "Included in one consolidated runtime review; no individual product/grant administration is required.",
       "executionReview": {
         "version": "PROPOSED_EXECUTION_REVIEW_V1",
-        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "status": "EXACT_OFFLINE_PHASE_REGISTERED",
         "exactParentTaskId": null,
         "ownerGrantFingerprint": null,
         "newExactGrantRequired": true,
@@ -3043,7 +3352,31 @@
           "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
-        "currentControllerOutputPathsSupported": true
+        "currentControllerOutputPathsSupported": true,
+        "registeredTaskId": "RELEASE-020",
+        "registeredOfflinePhaseSupported": true,
+        "registeredDevelopmentGrant": {
+          "writable_paths": [
+            "docs/product/manual-acceptance.md",
+            "docs/product/release-acceptance-packet.json"
+          ],
+          "datasets": [],
+          "checks": [
+            {
+              "kind": "python_unittest",
+              "path": "tests/maintenance/test_release_packet.py"
+            }
+          ],
+          "budget_kind": "implementation",
+          "model_seconds": 900,
+          "test_seconds": 300,
+          "push": true
+        },
+        "newOwnerProductDecisionRequired": false
+      },
+      "ownerDecision": {
+        "status": "APPROVED_PRODUCT_WORK",
+        "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
     }
   ],

@@ -15,7 +15,9 @@
     }
   },
   "backlogEntries": 20,
-  "backlogCandidates": 17,
+  "backlogCandidates": 0,
+  "authorizedOfflinePhases": 10,
+  "authorizedCapabilityHeld": 7,
   "backlogImplementedTargetedVerified": 2,
   "backlogImplementedDocumentationReviewed": 1,
   "targetInventories": {

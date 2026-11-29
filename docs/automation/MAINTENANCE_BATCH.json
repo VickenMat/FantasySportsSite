@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "sourceCommit": "393d317",
+  "ownerAuthority": "Explicit owner approval of all17 maintenance/research proposals, current continuation",
+  "registered": 17,
+  "executableOfflinePhases": 10,
+  "capabilityHeldItems": 7,
+  "partialApplicationPhases": 5,
+  "items": [
+    {
+      "id": "APP-A11Y-004",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "49df65871d013a625387fb3e214e86a57631babe8c6fff72040ba9b2fff93428",
+      "remainingAcceptance": [
+        "Tab/ShiftTab remain inside modal; Escape cancels without reservation.",
+        "Focus returns to triggering player; accessible name and error announcement verified."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-AUTH-005",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "62f6007b430f48c3c058b56f49f42b5ffce44ca6bd03f6cb5d9b68f1e9298bf2",
+      "remainingAcceptance": [
+        "Expired/reused token rejected; valid reset revokes prior sessions.",
+        "SMTP absent remains clear and does not leak account existence."
+      ],
+      "development": {
+        "writable_paths": [
+          "src/lib/auth.ts",
+          "tests/unit/auth-reset.test.ts",
+          "tests/unit/auth-validation.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-reset.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-validation.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-COMP-006",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "1cd677a2a711c60eb152d6e79891a6eb722c99d6db82ee1a97da387e5ceb09ab",
+      "remainingAcceptance": [
+        "3/5/7-team byes do not fabricate games.",
+        "Same-round placement uses original seed; exact split awards sum."
+      ],
+      "development": {
+        "writable_paths": [
+          "src/server/competition.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-LOCK-007",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "ae25afd32f658a52d92aa9ce1d5dae6d1fd244a0cdd13a816cf1e2072bfdebda",
+      "remainingAcceptance": [
+        "Original fantasy week persists across postponement.",
+        "Observed earlier lock never unlocks; post-lock mismatch requires audited review."
+      ],
+      "development": {
+        "writable_paths": [
+          "src/ingestion/operational-game-events.ts",
+          "tests/unit/operational-game-events.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/operational-game-events.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-FIN-008",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "503ce00df06e8851a20fd52d9ad61b6d95e674c1c0402aaff8cddeaac8c5cb4f",
+      "remainingAcceptance": [
+        "Two competing workflows conserve cash/assets.",
+        "Retry adds no extra ledger event; cancelled bids reveal no rival bids."
+      ],
+      "development": {
+        "writable_paths": [
+          "src/server/finance.ts",
+          "src/server/faab.ts",
+          "src/finance/rules.ts",
+          "tests/unit/finance-transactions.test.ts",
+          "tests/unit/finance.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance-transactions.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-PERF-009",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "edef58f8121392282ac127b9c2f0fac7bc96681ea40ae98cd574056b31bbd42c",
+      "remainingAcceptance": [
+        "Fresh disposable copied schema has planner statistics.",
+        "Actual EXPLAIN ANALYZE timing below unchanged10 s bound.",
+        "All historical/retracted team paths remain candidates."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-ACCESS-010",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "e3ed66f51a7dff43da82b8652bb364fd59887e6fa4fdd94e338b6a7023138ee9",
+      "remainingAcceptance": [
+        "Nonmember/member/commissioner controls separately tested.",
+        "Rejected action creates no financial/ownership/audit partial state."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-STATE-011",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "819eb1d58ad87d298d31a4781429545926f028ce848f2ecde189992a0d86c455",
+      "remainingAcceptance": [
+        "Unknown GP/projection/position remains N/A.",
+        "Known unsupported NFL role distinct from unknown eligibility.",
+        "Bench acquisition remains permitted under approved rules."
+      ],
+      "development": {
+        "writable_paths": [
+          "src/server/player-statistics.ts",
+          "src/server/player-browser.ts",
+          "src/positions/current-position-status.ts",
+          "tests/unit/player-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/player-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-DRAFT-012",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "c607e39bfe178fed304d5c00212be8b0dfe0afdfeb3c581e00334a4a98d750b8",
+      "remainingAcceptance": [
+        "Restart restores timer and queue order.",
+        "Undo only reversible paused snake last pick; stale timer cannot select."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-MOBILE-013",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "5ace0a4a36a3c1bf80a69cee0113c630102e5d04d482ffebc2da730ebcfa3c8d",
+      "remainingAcceptance": [
+        "320 px viewport and200% zoom keep essential actions reachable.",
+        "Horizontal stat table scrolling does not hide primary buttons."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-LEAGUE-014",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "ebba4b7a005fd9cba3a40e4958098929384959a8d342d1a2669341346b978f6b",
+      "remainingAcceptance": [
+        "2/4/6/8/10/12 and supported odd counts cover all format axes.",
+        "Failed constraints leave no league/cycle/franchise orphans.",
+        "Duplicate names retain unique slugs."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-SETTINGS-015",
+      "productAuthorized": true,
+      "runtimePhase": "trusted_acceptance_capability_hold",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "fbdb66582ddfd858cf7f6e7f9604792a086c8b50edb08e0371a43a9ac8306b52",
+      "remainingAcceptance": [
+        "Future-cycle settings do not rewrite prior snapshots.",
+        "Post-final source corrections visible in stats but not finalized awards."
+      ],
+      "development": null
+    },
+    {
+      "id": "APP-ONBOARD-016",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "63b212aa09b607191553a32e6a5015ae6844d935877f5d087c61f2f455c11459",
+      "remainingAcceptance": [
+        "Two-owner public/private join journeys reproducible.",
+        "Upcoming/following labels and source-pending blockers explained.",
+        "Explicit sign-out only; logo preserves authenticated session."
+      ],
+      "development": {
+        "writable_paths": [
+          "docs/M4_ACCEPTANCE_GUIDE.md",
+          "docs/product/onboarding-checklist.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_onboarding.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "TRACE-017",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "83a65bf5e8ed159ff8db350ec3e6c77ea3747eab9960a415318237b7b5cf4ce5",
+      "remainingAcceptance": [
+        "Each source clause gets reviewed assertion IDs or precise missing test.",
+        "Superseded original defaults link controlling later decision.",
+        "No whole-spec completion inferred from directory names."
+      ],
+      "development": {
+        "writable_paths": [
+          "docs/product/requirements.json",
+          "scripts/product_catalogue/reconcile.py",
+          "reports/product-clause-assertions.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_traceability.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "M6-TIME-018",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "614f3b1037cb75493d869835b88b64b447dfb59879b4ce7604fcb645f9fab379",
+      "remainingAcceptance": [
+        "Read retained values for two supported final plays.",
+        "Verify UTC semantic proof; ambiguous end_clock_time never mislabeledUTC.",
+        "Propose independent overlay only; preserve accepted original reports."
+      ],
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-review.md",
+          "reports/product-nfl-clock-review.json"
+        ],
+        "datasets": [
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_nfl_clock_review.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "M6-SOURCE-019",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "f6d9695851876949c5ecc65dbb7fd18ee13691ba3683d2150ba1bc37c5d08efc",
+      "remainingAcceptance": [
+        "Resolve exact2023 asset links and attribution terms.",
+        "Specify non-name canonical crosswalk source before sampling.",
+        "No UTC-day claim from local completion date."
+      ],
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-proposals.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_source_proposal.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "id": "RELEASE-020",
+      "productAuthorized": true,
+      "runtimePhase": "offline_implementation",
+      "wholeItemAccepted": false,
+      "newOwnerProductDecisionRequired": false,
+      "taskFingerprint": "8ba84b0f6303296aefbd1f9354799e501bbf26cae69da5196ea0aa771c73cc16",
+      "remainingAcceptance": [
+        "Fresh isolated normal league, historical league, role access, financial and correction journeys.",
+        "Per-step expected state and reset-free disposable fixture instructions.",
+        "User signoff separate from fixture result."
+      ],
+      "development": {
+        "writable_paths": [
+          "docs/product/manual-acceptance.md",
+          "docs/product/release-acceptance-packet.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_release_packet.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    }
+  ],
+  "additionalSpendingUsd": 0,
+  "newDataRetrievalAuthorized": false,
+  "newOperationalWritesAuthorized": false,
+  "originalHistoricalParentsUnchanged": true
+}
