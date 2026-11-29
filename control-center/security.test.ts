@@ -36,3 +36,23 @@ it('restricts V2 controls to fixed operations and bounded fields',()=>{
 });
 
 it('exposes only request-binding references needed for live owner stages',()=>{const result=publicAutomation({tasks:[{id:'task',product_request:{requestId:'request',requestRevision:2,planFingerprint:'a'.repeat(64),privateConversation:'never publish'}}]});expect(result.tasks[0].product_request).toEqual({requestId:'request',requestRevision:2,planFingerprint:'a'.repeat(64)});expect(JSON.stringify(result)).not.toContain('privateConversation');});
+
+it('accepts only exact standing duration decisions and supported temporary presets',()=>{
+ const base={action:'approve',approvalId:'DEV-PERSISTENT-001',targetFingerprint:'a'.repeat(64),taskFingerprint:'b'.repeat(64),confirmed:true};
+ for(const duration of ['until_revoked','one_time'])expect(validateControl({...base,duration})).toBe('approve');
+ for(const durationPreset of ['1h','24h','7d','30d'])expect(validateControl({...base,duration:'temporary',durationPreset})).toBe('approve');
+ for(const extra of [{},{duration:'forever'},{duration:['until_revoked']},{duration:'temporary'},{duration:'temporary',durationPreset:['1h']},{duration:'temporary',durationPreset:'365d'},{duration:'one_time',durationPreset:'1h'},{duration:'until_revoked',expiresAt:'2030-01-01'},{duration:'until_revoked',confirmed:false},{duration:'until_revoked',targetFingerprint:'unbound'}])expect(()=>validateControl({...base,...extra})).toThrow();
+ expect(()=>validateControl({...base,approvalId:'DEV-ACTIVATION-001',duration:'until_revoked'})).toThrow();
+ expect(validateControl({...base,approvalId:'DEV-ACTIVATION-001',expiresAt:'2030-01-01'})).toBe('approve');
+});
+it('requires exact confirmed revocation without accepting duration or activation fields',()=>{
+ const base={action:'revokeAuthorization',approvalId:'DEV-PERSISTENT-001',targetFingerprint:'a'.repeat(64),taskFingerprint:'b'.repeat(64),confirmed:true};
+ expect(validateControl(base)).toBe('revokeAuthorization');
+ for(const extra of [{confirmed:false},{confirmed:'true'},{approvalId:undefined},{targetFingerprint:undefined},{taskFingerprint:'not-a-hash'},{duration:'until_revoked'},{activate:true}])expect(()=>validateControl({...base,...extra})).toThrow();
+});
+it('projects duration and revocation history without exposing private authorization fields',()=>{
+ const result=publicApproval({id:'standing',duration:'one_time',one_time_run_id:'bounded-run',consumed_at:'2026-11-28T12:00:00Z',status:'revoked',revoked_at:'2026-11-28T13:00:00Z',revoked_by:'owner',revocation_reason:'password=private-secret',rawAuthorization:'never publish',revocation:{privateContext:'never publish'}});
+ expect(result).toMatchObject({duration:'one_time',one_time_run_id:'bounded-run',status:'revoked',revoked_by:'owner'});
+ expect(JSON.stringify(result)).not.toContain('private-secret');expect(JSON.stringify(result)).not.toContain('never publish');
+ expect(publicApproval({duration:'invalid'}).duration).toBeNull();expect(publicApproval({duration:['until_revoked']}).duration).toBeNull();
+});
