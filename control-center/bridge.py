@@ -48,13 +48,18 @@ def control(repo,payload):
   return result
  if action=='standingAuthorization':
   from standing_duration import status
-  return status(engine)
+  from authorization_persistence import pending
+  return {**status(engine),'persistence':pending(engine)}
  if action=='revokeAuthorization':
   from standing_duration import revoke
-  return revoke(engine,payload)
+  return revoke(engine,payload,persist_owner=True)
+ if action=='authorizationPersistence':
+  if payload.get('operation') not in {'retryPush','retryCommit'} or payload.get('confirmed') is not True:raise SafetyError('Confirm exact authorization persistence retry.')
+  from authorization_persistence import retry_push,retry_commit
+  with engine.lock(),engine.lock('authorization',True):return retry_push(engine) if payload['operation']=='retryPush' else retry_commit(engine)
  if action=='prepareReauthorization':
   from standing_duration import prepare_reauthorization
-  return prepare_reauthorization(engine,payload)
+  return prepare_reauthorization(engine,payload,persist_owner=True)
  if action=='resumeDevelopment':
   from standing_duration import resume_development
   return resume_development(engine,payload)
@@ -97,16 +102,16 @@ def control(repo,payload):
  if action=='prepareReview' and (payload.get('approvalId') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'} or persistent(str(payload.get('approvalId','')))):
   if payload.get('confirmed') is not True:raise SafetyError('Confirm inert maintenance review preparation.')
   from maintenance_activation import prepare
-  return prepare(engine,approval_id=payload['approvalId'])
+  return prepare(engine,approval_id=payload['approvalId'],persist_owner=True)
  if action=='prepareReview' and payload.get('approvalId')=='DEV-EXPANSION-001':
   if payload.get('confirmed') is not True:raise SafetyError('Confirm inert exact review preparation.')
   from standing_activation import prepare
-  return prepare(engine)
+  return prepare(engine,persist_owner=True)
  if action=='prepareReview':
   if payload.get('confirmed') is not True or payload.get('approvalId') not in {'DEV-ACTIVATION-001','DEV-EXPANSION-001'}:raise SafetyError('Confirm the exact development review proposal.')
   from development import DevEngine
   from development_activation import prepare
-  return prepare(DevEngine(repo),bind_pending=True)
+  return prepare(DevEngine(repo),bind_pending=True,persist_owner=True)
  if action=='identity':return {'identity':process_identity(int(payload['pid'])),'observationAvailable':process_identity(os.getpid()) is not None}
  if action=='pause':return engine.pause()
  if action=='stop':return engine.pause(True)
@@ -162,6 +167,8 @@ def control(repo,payload):
    return {'taskId':task['id'],'taskFingerprint':task_fingerprint(task),'activationReviewRequired':grant_update is not None}
   approvals=engine.approvals();approval=next((a for a in approvals['approvals'] if a.get('id')==payload.get('approvalId')),None)
   if not approval or approval.get('status') not in {'pending','approved'}:raise SafetyError('No current reviewable approval exists.')
+  from authorization_persistence import require_clean_base,persist
+  base=require_clean_base(engine);before=json.loads(json.dumps(approvals))
   if payload.get('confirmed') is not True:raise SafetyError('Explicit confirmation is required.')
   target=payload.get('targetFingerprint');task_hash=payload.get('taskFingerprint')
   if not isinstance(target,str) or not SHA.fullmatch(target) or not isinstance(task_hash,str) or not SHA.fullmatch(task_hash) or approval.get('target_fingerprint')!=target or approval.get('task_fingerprint')!=task_hash:raise SafetyError('The exact reviewed target has changed.')
@@ -189,8 +196,9 @@ def control(repo,payload):
   else:approval['status']='rejected'
   approval['decision']={'actor_kind':'human','actor':'project_owner','recorded_at':stamp(),'source_reference':'Authenticated local Control Center owner session; explicit exact-target confirmation'}
   atomic_json(engine.approval_path,approvals)
+  publication=persist(engine,base,before,approval['id'],action)
   # Recording approval NEVER arms the controller or installs a scheduler.
-  return {'approvalId':approval['id'],'status':approval['status'],'armed':False,'installed':False}
+  return {'approvalId':approval['id'],'status':approval['status'],'armed':False,'installed':False,**publication}
 
 if __name__=='__main__':
  try:

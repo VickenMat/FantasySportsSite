@@ -81,15 +81,30 @@ def status(engine):
  installation=installed.get('status')=='installed' and installed.get('target_fingerprint')==a.get('target_fingerprint')
  return {'approvalId':a['id'],'status':'revoked' if a['status']=='revoked' else 'completed' if consumed else 'expired' if expired else a['status'],'active':active,'duration':a.get('duration','temporary'),'expiresAt':a.get('expires_at'),'sourceValid':source_valid,'activationStatus':'current' if valid and approval_current(a) else 'historical' if armed else 'not_armed','installationStatus':'recorded_for_target' if installation else 'not_recorded','reason':'Exact standing authorization is active; owner pause, emergency stop and capacity still govern execution.' if active else 'Authorization has been revoked; development remains paused.' if a['status']=='revoked' else 'Authorization is consumed.' if consumed else 'Authorization has expired.' if expired else 'Standing authorization is not installed or requires a fresh source review.','targetFingerprint':a.get('target_fingerprint'),'taskFingerprint':a.get('task_fingerprint')}
 
-def revoke(engine,payload):
+def revoke(engine,payload,persist_owner=False):
  if payload.get('confirmed') is not True:raise SafetyError('Confirm revoking this exact authorization.')
- with engine.lock('authorization',True):
+ # Persist owner pause first, including when an active cycle holds the Git lease.
+ if persist_owner:
+  with engine.lock('control',True):
+   control=engine.control();path=engine.runtime/'workspace/lifecycle.json';life=read_json(path,{})
+   previous=control.get('mode') if control.get('mode') in {'assisted','development_autonomous','autonomous'} else life.get('previousMode','assisted')
+   atomic_json(path,{**life,'version':1,'ownerPause':True,'drain':False,'deadline':None,'purpose':'authorization_revocation_requested','previousMode':previous,'requestedAt':stamp()})
+   if control.get('mode')!='emergency_stop':atomic_json(engine.control_path,{'version':1,'mode':'paused','reason':'AUTHORIZATION_REVOCATION_REQUESTED','updated_at':stamp()})
+ from contextlib import nullcontext
+ with (engine.lock() if persist_owner else nullcontext()),engine.lock('authorization',True):
+  if persist_owner:
+   from authorization_persistence import require_clean_base
+   base=require_clean_base(engine);before=engine.approvals()
   approvals=engine.approvals();a=next((a for a in approvals['approvals'] if a['id']==payload.get('approvalId')),None)
   current=active_approval(engine)
   if not a or not current or current['id']!=a['id'] or a.get('status')!='approved':raise SafetyError('Select the currently armed standing authorization.')
   if a.get('target_fingerprint')!=payload.get('targetFingerprint') or a.get('task_fingerprint')!=payload.get('taskFingerprint'):raise SafetyError('The exact revocation target changed.')
   a.update(status='revoked',revoked_at=stamp(),revoked_by='project_owner',revocation_reason='Explicit authenticated owner revocation; original approval decision retained.')
   atomic_json(engine.approval_path,approvals)
+  publication={}
+  if persist_owner:
+   from authorization_persistence import persist
+   publication=persist(engine,base,before,a['id'],'revoke')
  # Independent control lock allows revocation during a task and never clears an emergency stop.
  with engine.lock('control',True):
   control=engine.control();path=engine.runtime/'workspace/lifecycle.json';life=read_json(path,{})
@@ -97,9 +112,9 @@ def revoke(engine,payload):
   atomic_json(path,{**life,'version':1,'ownerPause':True,'drain':False,'deadline':None,'purpose':'authorization_revoked','previousMode':previous,'requestedAt':stamp()})
   if control.get('mode')!='emergency_stop':atomic_json(engine.control_path,{'version':1,'mode':'paused','reason':'AUTHORIZATION_REVOKED','updated_at':stamp()})
  engine.event('standing_authorization_revoked',approval_id=a['id'],history_preserved=True)
- return {'approvalId':a['id'],'status':'revoked','active':False,'mode':engine.control()['mode'],'ownerPause':True,'historyPreserved':True}
+ return {'approvalId':a['id'],'status':'revoked','active':False,'mode':engine.control()['mode'],'ownerPause':True,'historyPreserved':True,**publication}
 
-def prepare_reauthorization(engine,payload):
+def prepare_reauthorization(engine,payload,persist_owner=False):
  if payload.get('confirmed') is not True:raise SafetyError('Confirm review of the previous standing scope.')
  from maintenance_activation import prepare,review,persistent,candidate
  approvals=engine.approvals()['approvals'];old=active_approval(engine)
@@ -117,12 +132,15 @@ def prepare_reauthorization(engine,payload):
  for field in ('configuration','policy','parentGrants'):
   if previous.get(field)!=proposed.get(field):raise SafetyError('Standing scope or limits changed; a separate expanded review is required.')
  if {k:v for k,v in previous['scheduler'].items() if k!='path'}!={k:v for k,v in proposed['scheduler'].items() if k!='path'}:raise SafetyError('Scheduler authority changed; a separate review is required.')
- result=prepare(engine,new_id)
+ result=prepare(engine,new_id,persist_owner=persist_owner)
  engine.event('standing_reauthorization_prepared',previous_approval_id=old['id'],approval_id=new_id,history_preserved=True)
- return {'approvalId':new_id,'previousApprovalId':old['id'],'status':'pending','prepared':True,'ownerPaused':True,'targetFingerprint':result['target_fingerprint'],'taskFingerprint':result['task_fingerprint']}
+ return {'approvalId':new_id,'previousApprovalId':old['id'],'status':'pending','prepared':True,'ownerPaused':True,'targetFingerprint':result['target_fingerprint'],'taskFingerprint':result['task_fingerprint'],**{k:result[k] for k in ('commit','pushPending','persistenceError') if k in result}}
 
 def resume_development(engine,payload):
  if payload.get('confirmed') is not True:raise SafetyError('Explicit Resume Development confirmation required.')
+ from authorization_persistence import pending
+ if pending(engine).get('push_pending'):raise SafetyError('Authorization publication is pending; development remains owner-paused.')
+ if engine.git('status','--porcelain=v1','-z','--untracked-files=all').strip():raise SafetyError('Primary checkout is dirty; development remains owner-paused.')
  from maintenance_activation import activate,install,plan,persistent
  from standing_activation import previous
  from workspace import Workspace

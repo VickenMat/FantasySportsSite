@@ -14,6 +14,12 @@ Use `npm run control-center:start -- --port 3101` if port 3100 is occupied. The 
 
 The owner password is generated locally in `.automation/control-center/owner-password.txt`, mode0600. Open that file locally; **do not paste it into a conversation or log**. `npm run control-center:credentials` reports its location without printing the password. The UI never returns it through an API. Login creates an eight-hour HttpOnly,SameSite=Strict owner session and a separate CSRF token. Lock workspace explicitly invalidates that browser session. No Codex OAuth/API credentials are collected by the dashboard.
 
+## Authorization Git persistence
+
+Authenticated owner approval, rejection, standing revocation and new standing successor preparation now checkpoint exact authorization files under the controller lease. The owner control validates the selected decision and unchanged historical rows, requires a clean primary checkout at the tracked upstream, commits only the named queue and proposal files, then pushes the exact verified commit with a normal fast forward. No agent can use this path to approve itself. The existing clean checkout rule remains in force.
+
+Settings shows the private publication checkpoint if commit or push fails. A failed push leaves a clean local commit and blocks autonomous admission and Resume Development. Use **Retry exact push** after restoring the upstream connection. A failed commit retains the exact pending files and offers **Retry exact commit**; recovery checks the same decision, file set and base before publishing. Other checkout changes or Git divergence stop recovery for review. Revocation persists owner pause first, so an active controller lease or publication failure cannot silently continue development. A new authorization is still a separate owner decision and Resume Development is still separate.
+
 ## Architecture and sources
 
 React19/TypeScript is bundled locally with the existing esbuild version. A separate Node24 HTTP server uses built-in SQLite; it imports no Next.js or Prisma runtime. Node24's SQLite API is experimental, so the repository's pinned Node engine is required. `control-center/tsconfig.json` is independent from the fantasy application's type configuration.

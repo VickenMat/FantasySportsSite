@@ -71,9 +71,12 @@ def ensure_records(engine):
   a['approvals'].append({'id':APPROVAL_ID,'exact_proposed_action':'Approve the exact expanded standing development policy, inherited bounded subtasks, verified supervisor recovery and fixed approved-manifest acquisition operator','why_approval_required':'Implementation is approved; expanded runtime security authority remains separately gated','alternatives':['Keep owner pause and existing records','Approve existing development only after a separately reviewed current target'],'recommendation':'Review limits, product/season exclusions and synthetic versus observed evidence; choose an explicit seven-day expiration','expected_consequences':'Bounded subscription development and deterministic operators only within exact reviewed scope; no new provider product/season, DB backfill or paid authority','affected_resources':['Existing canonical task/state records','Exact parent file/data grants','Verified application supervisor only','Shared provider request budget and immutable evidence storage','Existing development launchd label'],'target_fingerprint':None,'task_fingerprint':None,'scope':SCOPES,'expires_at':None,'status':'pending','decision':None})
   atomic_json(engine.approval_path,a)
 
-def prepare(engine):
+def prepare(engine,persist_owner=False):
  owner()
  with engine.lock(),engine.lock('authorization',True):
+  if persist_owner:
+   from authorization_persistence import require_clean_base
+   base=require_clean_base(engine);before=engine.approvals()
   life=read_json(engine.runtime/'workspace/lifecycle.json',{})
   if engine.control()['mode']!='paused' or not life.get('ownerPause'):raise SafetyError('Expanded preparation requires persisted owner pause.')
   ensure_records(engine)
@@ -96,7 +99,11 @@ def prepare(engine):
   q=read_json(engine.queue_path);t=next(t for t in q['tasks'] if t['id']==TASK_ID);t['authorization_scope']={'actions':SCOPES,'target_fingerprint':fingerprint(m),'approval_id':APPROVAL_ID}
   a.update(target_fingerprint=fingerprint(m),task_fingerprint=task_fingerprint(t),status='pending',decision=None,expires_at=None)
   atomic_json(engine.queue_path,q);atomic_json(engine.approval_path,approvals)
-  return {k:v for k,v in plan(engine).items() if k!='manifest'}|{'armed':False,'installed':False,'ownerPaused':True}
+  result={k:v for k,v in plan(engine).items() if k!='manifest'}|{'armed':False,'installed':False,'ownerPaused':True}
+  if persist_owner:
+   from authorization_persistence import persist,QUEUE,TASKS
+   result.update(persist(engine,base,before,APPROVAL_ID,'prepare_existing',(QUEUE,TASKS,MANIFEST)))
+  return result
 
 def verify_armed(engine):
  receipt=read_json(engine.runtime/'standing-activation.json',{})

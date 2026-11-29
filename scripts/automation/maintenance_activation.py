@@ -73,10 +73,13 @@ def plan(engine,require_approval=False,approval_id=APPROVAL_ID):
   elif (parse_time(a['expires_at'])-parse_time(a['decision']['recorded_at'])).total_seconds()>manifest['policy']['maxAuthorizationSeconds']:raise SafetyError('Maintenance authorization exceeds the existing seven-day envelope.')
  return result
 
-def prepare(engine,approval_id=APPROVAL_ID):
+def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
  cfg=review(approval_id)
  standing.owner()
  with engine.lock(),engine.lock('authorization',True):
+  if persist_owner:
+   from authorization_persistence import require_clean_base
+   base=require_clean_base(engine);before=engine.approvals()
   if engine.control()['mode']!='paused' or not read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Persisted owner pause required.')
   queue=engine.queue();approvals=engine.approvals();a=next((a for a in approvals['approvals'] if a['id']==approval_id),None)
   if a and (a['status']!='pending' or a.get('decision') is not None):raise SafetyError('Decided maintenance review cannot be replaced.')
@@ -103,7 +106,11 @@ def prepare(engine,approval_id=APPROVAL_ID):
   m=candidate(engine,approval_id);previous._atomic_bytes(engine.owner_root/m['scheduler']['path'],plistlib.dumps(previous._plist(engine),sort_keys=True));atomic_json(engine.owner_root/cfg['manifest'],m)
   t['authorization_scope']={'actions':SCOPES,'target_fingerprint':fingerprint(m),'approval_id':approval_id};a.update(target_fingerprint=fingerprint(m),task_fingerprint=task_fingerprint(t))
   atomic_json(engine.queue_path,queue);atomic_json(engine.approval_path,approvals)
-  return {k:v for k,v in plan(engine,approval_id=approval_id).items() if k!='manifest'}|{'ownerPaused':True,'armed':False,'installed':False}
+  result={k:v for k,v in plan(engine,approval_id=approval_id).items() if k!='manifest'}|{'ownerPaused':True,'armed':False,'installed':False}
+  if persist_owner:
+   from authorization_persistence import persist,QUEUE,TASKS
+   result.update(persist(engine,base,before,approval_id,'prepare',(QUEUE,TASKS,cfg['manifest'])))
+  return result
 
 def verify_armed(engine,approval_id=APPROVAL_ID):
  p=plan(engine,True,approval_id);r=read_json(engine.runtime/'standing-activation.json',{})

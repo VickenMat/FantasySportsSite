@@ -13,8 +13,18 @@ from approval_duration import approval_current
 class StandingDurationTests(unittest.TestCase):
  def setUp(self):
   self.f=fixtures.UsabilityReviewTests();self.f.setUp();self.f.approve();self.e=self.f.e;self.old=copy.deepcopy(self.e.approvals());self.old_state=copy.deepcopy(self.e.state())
- def tearDown(self):self.f.tearDown()
+  # These legacy duration tests prepare fixture queues directly. Exact Git publication
+  # is exercised separately against a disposable repository and local bare remote.
+  self.persistence=[mock.patch('authorization_persistence.require_clean_base',return_value='fixture'),mock.patch('authorization_persistence.persist',return_value={'commit':'fixture','pushPending':False})]
+  for patch in self.persistence:patch.start()
+ def tearDown(self):
+  for patch in reversed(self.persistence):patch.stop()
+  self.f.tearDown()
  def prepare(self):return activation.prepare(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID)
+ def resume_fixture(self,payload):
+  original_git=self.e.git
+  with mock.patch.object(self.e,'git',side_effect=lambda *args,**kw:b'' if args[:2]==('status','--porcelain=v1') else original_git(*args,**kw)):
+   return duration.resume_development(self.e,payload)
  def approve(self,kind='until_revoked',preset=None):
   p=self.prepare();q=self.e.approvals();a=next(a for a in q['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID);a.update(status='approved',decision={'actor_kind':'human','actor':'project_owner','recorded_at':stamp()},**duration.duration_fields(kind,preset));atomic_json(self.e.approval_path,q);activation.activate(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID);return next(a for a in q['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID)
  def test_fresh_review_defaults_to_persistent_without_converting_prior_decisions(self):
@@ -59,20 +69,20 @@ class StandingDurationTests(unittest.TestCase):
   destination=self.e.runtime/'owned-scheduler.plist';scheduler=(self.e.owner_root/activation.review(a['id'])['manifest']);manifest=read_json(scheduler);payload=(self.e.owner_root/manifest['scheduler']['path']).read_bytes();destination.write_bytes(payload)
   atomic_json(self.e.runtime/'standing-installation.json',{'status':'installed','label':standing.previous.LABEL,'destination':str(destination),'sha256':hashlib.sha256(payload).hexdigest(),'target_fingerprint':a['target_fingerprint']})
   duration.revoke(self.e,self.payload(a))
-  with self.assertRaises(SafetyError):duration.resume_development(self.e,{**self.payload(a),'confirmed':True})
+  with self.assertRaises(SafetyError):self.resume_fixture({**self.payload(a),'confirmed':True})
   with mock.patch.object(standing.previous,'_destination',return_value=destination),mock.patch.object(standing.previous,'_job_loaded',return_value=True):
    prepared=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
    self.assertEqual(prepared['approvalId'],'DEV-PERSISTENT-002');self.assertFalse(duration.status(self.e)['active'])
-   with self.assertRaises(SafetyError):duration.resume_development(self.e,{'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
+   with self.assertRaises(SafetyError):self.resume_fixture({'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
    from pathlib import Path
    import importlib.util
    path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('recovery_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
    recorded=bridge.control(self.e.owner_root,{'action':'approve','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True})
    self.assertFalse(recorded['armed']);self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
    atomic_json(self.e.run_path,{'run_id':'existing-execution'})
-   with self.assertRaises(SafetyError):duration.resume_development(self.e,{'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
+   with self.assertRaises(SafetyError):self.resume_fixture({'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
    self.assertEqual(read_json(self.e.runtime/'standing-activation.json')['approval_id'],a['id']);atomic_json(self.e.run_path,{})
-   result=duration.resume_development(self.e,{'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
+   result=self.resume_fixture({'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
    self.assertTrue(result['schedulerReused']);self.assertFalse(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause']);self.assertEqual(self.e.control()['mode'],'development_autonomous')
    self.assertTrue(duration.status(self.e)['active'])
    Workspace(self.e.owner_root).action('pause',{'confirmed':True});self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
@@ -119,7 +129,7 @@ class StandingDurationTests(unittest.TestCase):
   path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('reload_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
   bridge.control(self.e.owner_root,{'action':'approve','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True})
   with mock.patch.object(standing.previous,'_destination',return_value=destination),mock.patch.object(standing.previous,'_job_loaded',side_effect=[False,False,True]),mock.patch.object(standing.previous,'_launchctl') as launch:
-   result=duration.resume_development(self.e,{'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
+   result=self.resume_fixture({'approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'confirmed':True})
   self.assertFalse(result['schedulerReused']);self.assertTrue(result['schedulerInstalled']);self.assertEqual(launch.call_count,1);self.assertEqual(launch.call_args.args[0][0],'bootstrap');self.assertEqual(destination.read_bytes(),payload)
  def test_revoke_requires_exact_confirmation_and_cannot_be_overwritten_by_decided_prepare(self):
   a=self.approve();p=self.payload(a);p['targetFingerprint']='0'*64

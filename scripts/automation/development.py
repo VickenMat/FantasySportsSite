@@ -154,6 +154,8 @@ class DevEngine(Engine):
         if mode in {'paused','emergency_stop','approval_required','manual'} or queue_mode in {'paused','emergency_stop','approval_required','manual'}:raise Interrupted('Persistent owner control prevents further phases.')
         if queue_mode not in {'assisted','development_autonomous'}:raise SafetyError('Queue mode is not authorized for development.')
         if mode=='development_autonomous':
+            from authorization_persistence import pending as authorization_pending
+            if authorization_pending(self).get('push_pending'):raise SafetyError('Authorization publication is pending; no autonomous development claim or integration.')
             if (self.runtime/'standing-activation.json').exists():
                 from standing_activation import verify_armed
             else:

@@ -188,10 +188,13 @@ def development_activation_plan(engine):
     return verify(engine, require_approval=False)
 
 
-def prepare(engine, bind_pending=False):
+def prepare(engine, bind_pending=False,persist_owner=False):
     if bind_pending:
         _owner_only()
     with engine.lock(), engine.lock('authorization', True):
+        if persist_owner:
+            from authorization_persistence import require_clean_base
+            base=require_clean_base(engine);before=engine.approvals()
         if engine.control()['mode'] not in {'assisted', 'manual','paused','emergency_stop','approval_required'}:
             raise SafetyError('Prepare development scheduling only while the controller is inactive and assisted/manual.')
         approvals = engine.approvals()
@@ -223,9 +226,13 @@ def prepare(engine, bind_pending=False):
                               target_fingerprint=plan['target_fingerprint'], task_fingerprint=plan['task_fingerprint'])
             atomic_json(engine.queue_path, queue)
             atomic_json(engine.approval_path, approvals)
-        return {**{key: plan[key] for key in ('target_fingerprint', 'task_fingerprint', 'task_id', 'approval_id', 'configuration')},
+        result={**{key: plan[key] for key in ('target_fingerprint', 'task_fingerprint', 'task_id', 'approval_id', 'configuration')},
                 'manifest': str(engine.owner_root / MANIFEST), 'scheduler': str(path),
                 'installed': False, 'armed': False, 'approval_status': 'pending'}
+        if persist_owner:
+            from authorization_persistence import persist,QUEUE,TASKS
+            result.update(persist(engine,base,before,APPROVAL_ID,'prepare_existing',(QUEUE,TASKS,MANIFEST)))
+        return result
 
 
 def _armed(engine, plan):

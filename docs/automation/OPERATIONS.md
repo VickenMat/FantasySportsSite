@@ -1,3 +1,5 @@
+Current owner control: DEV-PERSISTENT-005 was approved before the November 29 authorization persistence repair. Owner pause is persisted for changed security sources; a new exact successor review and owner decision are required before development resumes. Authorization queue decisions now receive exact Git persistence through the authenticated dashboard, with private retry receipts for commit or push failure.
+
 # Current development workflow
 
 ## Navigate the V3 Control Center
