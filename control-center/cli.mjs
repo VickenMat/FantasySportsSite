@@ -13,11 +13,20 @@ const readMeta=()=>{try{return JSON.parse(readFileSync(metaPath,'utf8'));}catch{
 const [action='status',...args]=process.argv.slice(2);const portArg=args.indexOf('--port');const port=portArg>=0?Number(args[portArg+1]):3100;
 let observationAvailable=false;
 const identity=(pid)=>{const result=spawnSync(python,[join(repo,'control-center/bridge.py'),repo],{input:JSON.stringify({action:'identity',pid}),encoding:'utf8',env,timeout:5000});try{const parsed=JSON.parse(result.stdout);observationAvailable=parsed.observationAvailable===true;return parsed.identity;}catch{return null;}};
+const schedulerStatus=()=>{
+ const result=spawnSync(python,[join(repo,'control-center/bridge.py'),repo],{input:JSON.stringify({action:'standingAuthorization'}),encoding:'utf8',env,timeout:5000});
+ let standing;try{if(result.status===0)standing=JSON.parse(result.stdout);}catch{}
+ const loaded=spawnSync('/bin/launchctl',['print',`gui/${process.getuid()}/com.fantasyevolution.development`],{encoding:'utf8',timeout:5000});
+ const schedulerLoaded=loaded.status===0;
+ const authorizationActive=standing?.active===true&&standing?.sourceValid===true;
+ const activationCurrent=standing?.activationStatus==='current'&&standing?.installationStatus==='recorded_for_target';
+ return {schedulerActivated:authorizationActive&&activationCurrent&&schedulerLoaded,schedulerLoaded,authorizationActive,activationCurrent};
+};
 async function compile(){const folder=join(runtime,'web');mkdirSync(folder,{recursive:true,mode:0o700});await build({entryPoints:[join(repo,'control-center/ui/main.tsx')],bundle:true,platform:'browser',format:'esm',target:'es2022',outfile:join(folder,'app.js'),minify:true,jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});copyFileSync(join(repo,'control-center/ui/index.html'),join(folder,'index.html'));console.log('Control Center frontend built locally.');}
 try{
  if(action==='build')await compile();
  else if(action==='credentials'){const path=join(runtime,'owner-password.txt');if(!existsSync(path))throw Error('Start the local Control Center first.');console.log(`Open this owner-only file locally to retrieve the password: ${path}`);console.log('The password is never returned by the dashboard or printed by this command.');}
- else if(action==='status'){const meta=readMeta(),actual=meta?.pid?identity(meta.pid):null;const live=actual&&meta.identity&&JSON.stringify(actual)===JSON.stringify(meta.identity);console.log(JSON.stringify({running:live?true:meta&&!observationAvailable?null:false,processObservation:observationAvailable?'verified':'unavailable',url:live?`http://localhost:${meta.port}`:null,schedulerActivated:false}));}
+ else if(action==='status'){const meta=readMeta(),actual=meta?.pid?identity(meta.pid):null;const live=actual&&meta.identity&&JSON.stringify(actual)===JSON.stringify(meta.identity);console.log(JSON.stringify({running:live?true:meta&&!observationAvailable?null:false,processObservation:observationAvailable?'verified':'unavailable',url:live?`http://localhost:${meta.port}`:null,...schedulerStatus()}));}
  else if(action==='stop'){const meta=readMeta(),actual=meta?.pid?identity(meta.pid):null;if(!actual||!meta.identity||JSON.stringify(actual)!==JSON.stringify(meta.identity))throw Error('No verified owned dashboard process to stop; no unrelated process was signalled.');process.kill(meta.pid,'SIGTERM');console.log('Sent shutdown to the verified dashboard process. Agent/controller and scheduler state were not changed.');}
  else if(action==='start'){
   if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid loopback port.');
