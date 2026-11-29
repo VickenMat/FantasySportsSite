@@ -18,7 +18,7 @@ class StandingDurationTests(unittest.TestCase):
  def approve(self,kind='until_revoked',preset=None):
   p=self.prepare();q=self.e.approvals();a=next(a for a in q['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID);a.update(status='approved',decision={'actor_kind':'human','actor':'project_owner','recorded_at':stamp()},**duration.duration_fields(kind,preset));atomic_json(self.e.approval_path,q);activation.activate(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID);return next(a for a in q['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID)
  def test_fresh_review_defaults_to_persistent_without_converting_prior_decisions(self):
-  self.prepare();a=self.e.approvals()['approvals'];self.assertTrue(all(x in a for x in self.old['approvals']));self.assertEqual(a[-1]['duration'],'until_revoked');self.assertIsNone(a[-1]['expires_at']);self.assertEqual(self.e.state(),self.old_state)
+  self.prepare();a=self.e.approvals()['approvals'];self.assertTrue(all(x in a for x in self.old['approvals']));self.assertEqual(a[-1]['duration'],'until_revoked');self.assertIsNone(a[-1]['expires_at']);self.assertEqual(self.e.state(),self.old_state);self.assertNotIn('seven days',' '.join(activation.task(self.e,activation.PERSISTENT_APPROVAL_ID)['acceptance_criteria']))
  def test_unapproved_new_profile_cannot_arm(self):
   self.prepare()
   with self.assertRaises(SafetyError):activation.activate(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID)

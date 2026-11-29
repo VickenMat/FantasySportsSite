@@ -93,6 +93,7 @@ def prepare(engine,approval_id=APPROVAL_ID):
   if persistent(approval_id):
    t['title']='Review persistent, revocable standing development authorization'
    t['description']='One consolidated exact review of the existing maintenance grants with until-revoked, one-time or preset temporary duration. Revocation and changed security sources fail closed. Preserve all prior decisions, counters, task history and restrictions.'
+   t['acceptance_criteria']=['Exact human review with the selected standing duration','No inherited authority from earlier approvals','No budget reset, new source rights, operational writes or scientific acceptance']
    a.update(duration='until_revoked',expires_at=None)
    a['exact_proposed_action']='Authorize the unchanged maintenance development scope until revoked, with explicit one-time and temporary alternatives.'
    a['why_approval_required']='The owner requested a new duration policy. Existing temporary approvals remain temporary; persistent runtime authority requires this separate exact decision.'
