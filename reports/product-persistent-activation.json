@@ -33,5 +33,8 @@
     "capabilityHeld": 7
   },
   "additionalSpendingUsd": 0,
-  "applicationDatabaseWritesOrTests": 0
+  "applicationDatabaseWritesOrTests": 0,
+  "liveDashboardVerified": true,
+  "currentOwnerTestingPackets": 4,
+  "displayMetadataRepair": "Removed credential-shaped separator from a testing heading; text validator and security sources unchanged."
 }

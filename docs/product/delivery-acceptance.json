@@ -263,7 +263,7 @@
     },
     {
       "key": "standing-authorization",
-      "title": "Standing authorization: duration choices and revocation",
+      "title": "Standing authorization duration choices and revocation",
       "expectedBehavior": "Ordinary standing review defaults to Until revoked, also offers one complete task workflow and simple temporary presets. No timestamp entry. Settings separates active authorization from paused execution and confirms exact revocation.",
       "fixture": "Existing local owner session. Open and Cancel approval/revocation only; accepting this testing packet does not approve runtime authorization or start work.",
       "url": "http://localhost:3100/",
