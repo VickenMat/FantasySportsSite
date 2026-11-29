@@ -1,0 +1,32 @@
+{
+  "version": "control-center-v3-browser-1",
+  "actualLocalDashboard": true,
+  "sections": [
+    "Overview",
+    "Projects",
+    "Agents",
+    "Inbox",
+    "Activity",
+    "Settings"
+  ],
+  "viewports": [
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "provider": {
+    "usedPercent": 53,
+    "remainingPercent": 47,
+    "observedAt": "2026-11-29T05:18:32.000Z"
+  },
+  "ownerControlsExecuted": 0,
+  "modelCalls": 0,
+  "screenshotsDirectory": "docs/automation/screenshots/v3",
+  "beforeScreenshot": "docs/automation/screenshots/v2/overview.png",
+  "browserErrors": 0
+}

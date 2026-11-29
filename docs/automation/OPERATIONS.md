@@ -1,5 +1,11 @@
 # Current development workflow
 
+## Navigate the V3 Control Center
+
+The dashboard opens to **Overview** for verified current work, owner attention, account-wide Codex provider usage and the registered project. Open **Projects → Fantasy Evolution** for the project summary, **Work** for task history and **Product** for product requests. **Agents** shows only verified managed sessions working or waiting now; completed sessions are in **Activity**. **Inbox** holds actual owner decisions, including exact authorization reviews. **Settings → Global** contains appearance; **Settings → Project** contains standing authorization, pause/resume and emergency controls; **Settings → Advanced** retains local capacity, usage accounting, infrastructure and technical diagnostics. Expand technical details when an exact ID, fingerprint, receipt or log is needed. Light/dark appearance is a browser preference only.
+
+The V3 project registry currently contains Fantasy Evolution alone. A future independent Control Center can reuse the presentation components and add isolated project adapters, but a separate project must first define its own authenticated state, authorization and scheduler ownership. This release does not migrate or share scheduler state. UI source changes bound by the activation manifest require a fresh exact owner review before development resumes; do not treat a previous approval as authority for changed source.
+
 ## Observe Codex provider usage
 
 Overview places **Codex Provider Usage** beside **Local execution capacity**. The provider panel reads only the supported `codex app-server --listen stdio://` account rate-limit metadata through the standalone [provider usage adapter](../../tools/codex-provider-usage/README.md). It shows reported primary and optional secondary windows, additional named limits, used and remaining percentages, reset time and countdown, credit balance, available free-reset count, ordinary availability, and the last successful observation. Provider windows can be shared across Codex, Work, Workspace Agents and ChatGPT for Excel; the panel does not attribute usage to this project. Local reservations remain the separate controller's 16-launch rolling limit.

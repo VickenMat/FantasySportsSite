@@ -20,7 +20,9 @@ React19/TypeScript is bundled locally with the existing esbuild version. A separ
 
 Private `.automation/control-center/` contains authentication/audit/control SQLite, telemetry SQLite, lifecycle metadata and built static assets. Parent directories are0700; database/authentication/log files are0600. No raw datasets or professional database contents enter these databases. Queues remain `docs/automation/TASK_QUEUE.json` and `APPROVAL_QUEUE.json`; the fixed Python bridge mutates them only under the existing controller lease. There is no competing scheduler/task system and no arbitrary command endpoint.
 
-The nine sections are Overview, Agents, Tasks, Token Usage, Approvals, Activity, Git & Testing, Infrastructure and Settings. Configured roles are separate from observed executions. Verified process liveness is scoped to managed controller receipts, not a claim to see every IDE/account process. Session/parent IDs, model/reasoning, task, milestone, timing, retries, recorded snapshot/commit and intervention are shown where observed; absent fields remain unavailable. Historical sessions are never marked live merely because they were imported.
+V3 presents six primary destinations: **Overview, Projects, Agents, Inbox, Activity, Settings**. Overview shows the real registered project, verified working agents, owner decisions, provider usage and meaningful recent activity. Projects contains Fantasy Evolution's summary, Work and Product views; project settings contain authorization, pause and resume. Inbox keeps owner decisions. Activity groups retained evidence by task. Settings separates Global appearance, Project controls and Advanced diagnostics. The former Tasks, Token Usage, Approvals, Git & Testing and Infrastructure capabilities remain reachable through these destinations. The typed project adapter reads the existing Fantasy Evolution state; adding another project later requires its own independently scoped adapter and backend, not an inferred scheduler or agent.
+
+Configured roles are separate from observed executions. Verified process liveness is scoped to managed controller receipts, not a claim to see every IDE/account process. Session/parent IDs, model/reasoning, task, milestone, timing, retries, recorded snapshot/commit and intervention are shown where observed in expandable details; absent fields remain unavailable. Historical sessions are never marked live merely because they were imported. Light and dark appearance choices are stored only in this browser.
 
 ## Token accounting and subscription policy
 
@@ -55,6 +57,8 @@ npm run control-center:browser
 ```
 
 HTTP tests use temporary Git repositories and synthetic owner/approval fixtures. They do not grant real approvals. Browser screenshots and the managed demonstration use actual loopback state, with credentials kept in process memory and HAR/tracing disabled. [Browser receipt](../../reports/control-center-browser.json). Screenshots: [desktop](screenshots/overview.png), [token usage](screenshots/token-usage.png), [mobile](screenshots/mobile-overview.png). The final completion receipt records exact counts, database preservation and the unchanged milestone gates.
+
+V3's read-only live browser check is `node control-center/v3-browser-check.mjs` after a local build. It verifies all six destinations, Work and Product tabs, Project and Advanced settings, reported provider values against the authenticated API, light/dark appearance and tablet/mobile widths. It never executes an owner control. See the [V3 browser receipt](../../reports/control-center-v3-browser.json), [before screenshot](screenshots/v2/overview.png), and [after screenshots](screenshots/v3/overview-dark.png), [light](screenshots/v3/overview-light.png), [mobile](screenshots/v3/overview-mobile.png).
 
 ## Remote notifications prepared for review
 
