@@ -37,6 +37,15 @@ export async function accountForWaiver(tx: Prisma.TransactionClient, leagueId: s
 }
 
 export async function reserveFaab(tx: Prisma.TransactionClient, account: FaabAccount, claimId: string, amount: number) {
+  const idempotencyKey = `faab-reserve:${claimId}`;
+  const prior = await tx.faabLedgerEntry.findUnique({ where: { idempotencyKey } });
+  if (prior) {
+    if (prior.accountId !== account.id || prior.claimId !== claimId || prior.type !== "RESERVATION" ||
+        prior.balanceDelta !== 0 || prior.reservedDelta !== amount) {
+      throw new Error("FAAB idempotency key was reused for a different operation.");
+    }
+    return;
+  }
   const updated = await tx.faabAccount.updateMany({
     where: { id: account.id, balance: { gte: account.reserved + amount }, reserved: account.reserved },
     data: { reserved: { increment: amount } },
@@ -45,7 +54,7 @@ export async function reserveFaab(tx: Prisma.TransactionClient, account: FaabAcc
   await tx.faabLedgerEntry.create({ data: {
     accountId: account.id, claimId, type: "RESERVATION", balanceDelta: 0, reservedDelta: amount,
     balanceAfter: account.balance, reservedAfter: account.reserved + amount, reason: "Sealed waiver bid reservation.",
-    idempotencyKey: `faab-reserve:${claimId}`,
+    idempotencyKey,
   } });
 }
 
@@ -54,6 +63,9 @@ export async function releaseFaabReservation(tx: Prisma.TransactionClient, claim
   const account = claim.faabAccount;
   if (!account || claim.bid === 0) return;
   if (await tx.faabLedgerEntry.findUnique({ where: { idempotencyKey: `faab-release:${claimId}` } })) return;
+  if (await tx.faabLedgerEntry.findUnique({ where: { idempotencyKey: `faab-settle:${claimId}` } })) {
+    throw new Error("A settled FAAB claim cannot be released.");
+  }
   const updated = await tx.faabAccount.updateMany({ where: { id: account.id, reserved: { gte: claim.bid } }, data: { reserved: { decrement: claim.bid } } });
   if (updated.count !== 1) throw new Error("The FAAB reservation is inconsistent.");
   await tx.faabLedgerEntry.create({ data: {
@@ -67,6 +79,9 @@ export async function settleFaab(tx: Prisma.TransactionClient, claimId: string) 
   const account = claim.faabAccount;
   if (!account) throw new Error("This waiver claim has no FAAB account.");
   if (await tx.faabLedgerEntry.findUnique({ where: { idempotencyKey: `faab-settle:${claimId}` } })) return account;
+  if (await tx.faabLedgerEntry.findUnique({ where: { idempotencyKey: `faab-release:${claimId}` } })) {
+    throw new Error("A released FAAB claim cannot be settled.");
+  }
   const updated = await tx.faabAccount.updateMany({
     where: { id: account.id, balance: { gte: claim.bid }, reserved: { gte: claim.bid } },
     data: { balance: { decrement: claim.bid }, reserved: { decrement: claim.bid } },

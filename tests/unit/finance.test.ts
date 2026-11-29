@@ -14,3 +14,12 @@ it("settles second price with floors, sole bids, equal maxima and recorded prior
   expect(auctionWinner([{ ...bids[0], maximum: 19 }, { ...bids[1], maximum: 19 }], 1, "VICKREY")).toEqual({ teamId: "low", price: 19 });
   expect(auctionWinner(bids, 1, "ENGLISH").price).toBe(19);
 });
+
+it("rejects Vickrey settlement with no bids, a bid below the floor, or ambiguous winning priority", () => {
+  const bid = { teamId: "first", maximum: 9, tieRank: 1 };
+  expect(() => auctionWinner([], 1, "VICKREY")).toThrow(/valid funded bids/);
+  expect(() => auctionWinner([bid, { teamId: "below-floor", maximum: 3, tieRank: 2 }], 4, "VICKREY"))
+    .toThrow(/nonnegative integer currency/);
+  expect(() => auctionWinner([bid, { ...bid, teamId: "tied" }], 1, "VICKREY"))
+    .toThrow(/unique tie priority/);
+});
