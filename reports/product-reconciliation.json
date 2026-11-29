@@ -1,0 +1,100 @@
+{
+  "version": "PRODUCT_RECONCILIATION_V1",
+  "requirements": 361,
+  "sourceClauses": 135,
+  "checklistAccounting": {
+    "M4": {
+      "checked": 60
+    },
+    "M5": {
+      "checked": 16,
+      "unchecked": 16
+    },
+    "M6": {
+      "checked": 19,
+      "unchecked": 9
+    }
+  },
+  "backlogCandidates": 17,
+  "sourceProposals": 6,
+  "newDatasetRequests": 0,
+  "databaseWrites": 0,
+  "newScientificFacts": 0,
+  "runtimeActivation": false,
+  "retainedDiagnosis": {
+    "acceptedFourSportCycles": 0,
+    "actualNhlMissingInputs": {
+      "shutout": 53
+    },
+    "canonicalGames": 5244,
+    "correctedUnresolved": 12479,
+    "methodologyFingerprint": "3cd6215433978e520fc215dda4f4aa83463193c9a89b483ce4c1b24f9e1a1daa",
+    "missingCompletionBySport": {
+      "MLB": 3,
+      "NBA": 1,
+      "NFL": 270,
+      "NHL": 1260
+    },
+    "missingCompletionDays": 1534,
+    "networkCalls": 0,
+    "nhlIncompleteShutout": 53,
+    "operationalWrites": 0,
+    "scientificAcceptanceChanged": false,
+    "sources": [
+      {
+        "path": "reports/m62-game-reconciliation.json",
+        "sha256": "4e6be0af4c1d78c4491b26c6ef6553548d1d515cf9fb126158391cd7934f3929"
+      },
+      {
+        "path": "reports/m62-corrected-seed31.json",
+        "sha256": "1e3180d770edb52f6aece8c36e9288a9f1ab910a2830b646c37ee14255630faa"
+      },
+      {
+        "path": "reports/m62-denominator-bridge.json",
+        "sha256": "20bdbdd7688b5313d54d949eb2ce866c8eeae994645a2ae5424ba23dd4858b00"
+      },
+      {
+        "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+        "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+      },
+      {
+        "path": "data/simulation/evidence_closure_v1/corrected/seed-31.json",
+        "sha256": "abcbf42a806c5af4c44b7981572d8dd48b02596cda2f87c16a7e8c8e9f01fe81"
+      }
+    ],
+    "targetInventories": {
+      "completion": {
+        "count": 1534,
+        "fingerprint": "5b9076dc21bfd686bd7d0dec8392ced4e7658df3ad44d80a0c4b68145e3d6662",
+        "path": "data/historical_evidence/proposals/completion-targets.json"
+      },
+      "inventory": {
+        "count": 3742,
+        "fingerprint": "2f8f5140ceac09b5fc9f3f058e408f15a3a4ad0ac867eb00d0cf9fbd449b9d50",
+        "path": "data/historical_evidence/proposals/inventory-targets.json"
+      },
+      "participation": {
+        "count": 12426,
+        "fingerprint": "1ee72dcd29f6415b693e0e1f3966db68e5162f00a4011b36216b6922eabdd09e",
+        "path": "data/historical_evidence/proposals/participation-targets.json"
+      },
+      "shutout": {
+        "count": 53,
+        "fingerprint": "f35a1bd3780c574ecd351af14c315014fa525abc72ff5cdb75f0e120bad1b6af",
+        "path": "data/historical_evidence/proposals/shutout-targets.json"
+      },
+      "unresolvedAssignments": {
+        "count": 12479,
+        "fingerprint": "ec7c7e2d0028a81860fe5ce2ebfabf335b17698be64ad228f637a8bedc17baae",
+        "path": "data/historical_evidence/proposals/unresolvedAssignments-targets.json"
+      }
+    },
+    "verifiedCompletionDays": 3710,
+    "version": "HISTORICAL_LOCAL_DIAGNOSIS_V1"
+  },
+  "currentOwnerSections": 38,
+  "backlogImplementedTargetedVerified": 2,
+  "backlogRemainingProposed": 17,
+  "backlogEntries": 20,
+  "backlogImplementedDocumentationReviewed": 1
+}

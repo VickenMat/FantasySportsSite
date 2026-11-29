@@ -1,18 +1,18 @@
 # M4 unresolved and externally blocked behavior
 
-The M4 master specification supersedes earlier proposals and resolves salary increases, dead cap, Vickrey acquisition, keeper costs, H2H structure, tiebreakers, universal budgets, and NFL Week 18 handling. The items below remain gated because the specification intentionally defers them or because authoritative evidence is unavailable.
+The M4 master specification supersedes earlier proposals and resolves salary increases, dead cap, Vickrey acquisition, keeper costs, H2H structure, tiebreakers, universal budgets, and NFL Week 18 handling. This document is reconciled through the M5/M6 evidence work on 2026-11-28. Historical M4 counts describe the original archive, not current coverage. Later approved append-only enrichments and narrow recurring policies supersede the original blanket data-absence statements; none authorize inferred missing values or unrestricted feeds.
 
 | Area | Remaining dependency | Safe behavior |
 | --- | --- | --- |
 | Contracts | Expiration, extensions, tags and restricted free agency are deferred beyond M4. | Contract automation stays disabled; no expiry is inferred. |
-| Rookie eligibility | Official sport-specific evidence is not bundled. | `PENDING_DATA`; no player is inferred to be a rookie from age, draft year or absence. |
-| Injury and IR | Complete authoritative availability designations are not bundled. | Only verified evidence can unlock IR; offseason inactivity and retirement do not qualify. |
+| Rookie eligibility | Coverage is source/player-specific; approved explicit classifications now exist for some players. | `PENDING_DATA`; no player is inferred to be a rookie from age, draft year or absence. |
+| Injury and IR | Approved prospective availability observations cover a subset; complete coverage is not established. | Only verified evidence can unlock IR; offseason inactivity and retirement do not qualify. |
 | Retirement | Verified retirement evidence is not bundled. | Players remain rostered and are never inferred retired from missing statistics. |
 | Professional schedules | V5 is accepted. Four NBA crosswalk rows remain unresolved, five future starts are unpublished, and observed season boundaries lack independent verification. | Use accepted games where eligible and keep unavailable dates pending. |
-| Correction publication time | The development archive has no official publication timestamps on its 107,312 stat revisions. | Preserve statistical revisions and keep competitive outcomes provisional until official timestamps are available. |
-| Waiver game clock | The schedule bundle gives starts and completion statuses. It lacks verified game-completion instants. | Apply the verified release clock. Keep game-completion holds pending until a source provides the required instant. |
+| Correction publication time | The development archive has no official publication timestamps on its 107,312 stat revisions. | Preserve original revision/publication fields. Use only separately approved observed-completion and box clocks where their required evidence is complete; keep unsupported outcomes provisional. Never relabel an observed clock as an official publication timestamp. |
+| Waiver game clock | V5 alone gives starts/status, not completion instants. Later observed completion evidence covers only specific games. | Apply the verified release clock. Apply game-completion holds only where approved evidence provides the required instant; unknown completion remains pending. |
 | Schedule normalization | Formula is explicitly unapproved. | Extension point only; never apply a multiplier. |
-| MLB/NBA position repair | Current local accepted Parquet files contain no position columns; no repaired position source was found under project data. | Display unknown positions, retain canonical IDs, and keep historical observations separate from current eligibility. Do not infer positions from age, role category or missing records. |
+| MLB/NBA position repair | Seven immutable recovered CSV sources are now retained and excluded from Git. Reviewed MLB historical position revisions were appended; NBA estimates and conflicts retain provenance and are not official current eligibility. | Use approved evidence for its exact player/season and historical/current purpose; display unknown elsewhere and retain canonical IDs. Do not infer positions from age, role category or missing records. |
 
 ## Final decisions resolved by the latest request
 
@@ -20,11 +20,13 @@ No rookie lottery or ordinary custom ordering; reverse finalized standings only.
 
 ## Data blockers
 
-The remaining gameplay continuation adds exact missing-input counts in PLAYER_DATA_AUDIT.md. MLB's missing totals are role ambiguity (215 appearances / 135 players), while NHL has missing faceoff/shorthanded inputs and goalie outcomes (13,499 appearances / 831 players, overlapping reasons). These are not authorizations to choose a role or substitute zero. Historical position repairs have an idempotent append-only mechanism and manifest contract, but no concrete development target set or backfill approval exists without verified files.
+The original M4 missing-input counts remain in `PLAYER_DATA_AUDIT.md` as historical evidence. Subsequent exact NHL faceoff/shorthanded revisions and MLB role/materialization approvals are recorded in `M5_REAL_DATA_REVIEW.md` and the M5 completion reports. The confirmed MLB rule is PITCHER for the starting pitcher, otherwise HITTER when the player bats. Unresolved appearances remain withheld; no unknown input becomes zero. Recovered source positions are reconciled by canonical identity, season and evidence; estimates do not become official current eligibility. Existing accepted Parquet inputs remain unchanged.
+
+Current historical scientific blockers are enumerated in `product/historical-source-review.md` and its target-fingerprinted proposals. The four historical parents remain externally blocked. Source metadata review is not acquisition authority, an executable manifest, independent corroboration, or acceptance of a four-sport M6 cohort.
 
 Rookie drafts default to four rounds and support longer persisted configurations through the approved lifecycle migration. Inventory expansion preserves existing original slots and traded ownership. Rookie lottery and ordinary custom ordering are revoked. Reverse finalized sport standings is mandatory.
 
-Current availability, retirement status, rookie eligibility, verified game-completion instants, independently verified future season boundaries, and official statistical publication times remain unavailable across the development archive. The reconstructed master specification is now authoritative for confirmed decisions; isolated synthetic fixtures must exercise the corresponding mechanisms without manufacturing production evidence.
+Availability, retirement, rookie, completion-clock, season-boundary and publication coverage must each be evaluated for the specific retained evidence; no archive-wide completeness is asserted. The reconstructed master specification is now authoritative for confirmed decisions; isolated synthetic fixtures must exercise the corresponding mechanisms without manufacturing production evidence.
 
 ## Administrative safety boundaries
 

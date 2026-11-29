@@ -1,5 +1,7 @@
 # Standing expansion and historical evidence completion
 
+Historical checkpoint report. The later [Product continuation](../product/COMPLETION_REPORT.md) supersedes the pending scope and corrects the earlier NBA-roster diagnosis below: the NBA draft at pick11 is blocked by franchise-wide **legacy NFL** bench overflow, not an NBA roster with14 bench entries. No historical observation/report payload or operational roster was rewritten.
+
 This continuation implements the three owner-approved capabilities in the existing controller and Control Center. **Expanded runtime authority remains pending. Owner pause is persisted.** The previous exact DEV-ACTIVATION-001 human approval and installed/armed history are retained; the old target cannot authorize changed security sources. No scheduler was armed, replaced, installed or resumed during this work. Spending authorization remains $0.
 
 ## Subtasks and resource inheritance

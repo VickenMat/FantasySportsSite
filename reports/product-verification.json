@@ -1,0 +1,97 @@
+{
+  "version": "PRODUCT_OPERATIONAL_VERIFICATION_V1",
+  "date": "2026-11-28",
+  "timezone": "America/Los_Angeles",
+  "baselineCommit": "25abb8a",
+  "suites": {
+    "projectUnit": {
+      "passed": 428,
+      "files": 81
+    },
+    "integrationRepeatFreshDisposableSchema": {
+      "passed": 169,
+      "files": 58
+    },
+    "controlCenter": {
+      "passed": 85,
+      "files": 9,
+      "productStoreIncluded": 24
+    },
+    "controller": {
+      "collected": 182,
+      "passed": 180,
+      "skipped": 2,
+      "skips": "Platform-specific enforcement fixtures; no assertions removed."
+    },
+    "focusedProductWorkflow": {
+      "passed": 25
+    },
+    "standingApprovalAfterArchiveFix": {
+      "passed": 14
+    },
+    "applicationChromiumDisposableSchema": {
+      "passed": 20,
+      "skipped": 4,
+      "testPort": 3101,
+      "skips": "One explicit live-development test and three separately gated real-source population/competition cases."
+    }
+  },
+  "checks": {
+    "projectTypeScript": true,
+    "controlCenterTypeScript": true,
+    "eslint": true,
+    "webpackProductionBuild": true,
+    "controlCenterFrontendBuild": true,
+    "gitDiffCheck": true,
+    "catalogueValidation": true,
+    "exactBacklogGrantDetailsRendered": true,
+    "staleDeliveryEvidenceVisiblyUnverified": true
+  },
+  "browser": {
+    "report": "reports/product-ui-browser.json",
+    "actualPersistentVerificationOnlyRequest": true,
+    "canonicalRequirementsUnchanged": 361,
+    "workspaceDialogCancellations": 7,
+    "workspaceActionsDispatched": 0,
+    "productViews": 10,
+    "mobileWidth": 390,
+    "renderedCssZoomPercent": 200,
+    "sincePreviousVisitVerified": true,
+    "browserErrors": 0,
+    "activeAgentRendering": "SEPARATE_LABELED_BROWSER_MEMORY_FIXTURE"
+  },
+  "positiveExecutionProof": {
+    "test": "scripts/automation/tests/test_product_intake.py",
+    "persistentStore": "REAL_TEMPORARY_SQLITE",
+    "taskAdmission": "EXISTING_CANONICAL_SUBTASK_CONTROLLER",
+    "requirementsCommit": "REAL_TEMPORARY_GIT_AUTOMATIC_EXACT_METADATA_CHECKPOINT",
+    "implementationAndIntegration": "REAL_TEMPORARY_GIT",
+    "unitChecks": "REAL_PYTHON_SUBPROCESS",
+    "authority": "SYNTHETIC_FIXTURE",
+    "modelExecutor": "SYNTHETIC_FIXTURE",
+    "remotePush": "MOCKED_NO_NETWORK",
+    "mainRuntimeActivation": false,
+    "mainManagedModelLaunches": 0,
+    "ownerAcceptanceAsserted": false
+  },
+  "preservation": {
+    "database": "reports/product-preservation.json",
+    "runtime": "reports/product-runtime-preservation.json",
+    "developmentWrites": 0,
+    "migrations": 0,
+    "backfills": 0,
+    "frozenArtifacts": 66,
+    "v9Weights": 56
+  },
+  "disclosedAttempts": [
+    "Initial sandboxed controller process-observation tests could not access host process identity; the complete host run passed.",
+    "Initial integration run had168 passes and one5000ms identity-resolution timeout while other full checks compiled; isolated2/2 and complete fresh-schema169/169 reruns passed without assertion/timeout changes.",
+    "Initial application Chromium startup detected Control Center port3100 in use and refused reuse; rerun used isolatedport3101.",
+    "Passing application workflow emitted one PrismaP2025 LeagueSport log. Its fixture deletes the league while the main page remains open, consistent with in-flight revalidation; this does not establish a production waiver failure or a clean server-console claim."
+  ],
+  "limitations": [
+    "No live main scheduler/model stage, service crash recovery, account exhaustion, shutdown or new historical acquisition used as proof.",
+    "Native authoring/chat usage outside retained managed receipt coverage.",
+    "No actual owner acceptance or scientific M6 acceptance inferred."
+  ]
+}

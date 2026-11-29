@@ -1,0 +1,75 @@
+{
+  "observedAt": "2026-11-29T00:17:22.291278+00:00",
+  "httpStatus": 503,
+  "application": "available",
+  "database": "connected",
+  "draftState": "HEALTHY",
+  "gameplayState": "HEALTHY",
+  "professionalDataState": "HEALTHY",
+  "blockedDrafts": 1,
+  "blockedSchedules": 0,
+  "data": {
+    "status": "HEALTHY",
+    "canonicalCompetition": {
+      "status": "ACTIVE",
+      "retrying": 0,
+      "sports": [
+        {
+          "sport": "NFL",
+          "status": "REPLAY_VERIFIED",
+          "lastFailure": null,
+          "failures": 0,
+          "nextRetryAt": null,
+          "nextCycleAt": "2026-11-29T00:17:39.072Z",
+          "leaseUntil": null,
+          "lastProcessedAt": "2026-11-29T00:16:39.072Z",
+          "lastAcceptedAt": "2026-11-28T14:22:38.370Z",
+          "lastAcceptedGameId": "9acb9399-323a-4eee-89b8-163f80a2a159",
+          "lastCycleProcessed": 0,
+          "lastCycleReplay": 1,
+          "lastCycleHeld": 167
+        },
+        {
+          "sport": "NBA",
+          "status": "AWAITING_ELIGIBLE_PROSPECTIVE_SOURCE",
+          "lastFailure": null,
+          "failures": 0,
+          "nextRetryAt": null,
+          "nextCycleAt": "2026-11-29T00:17:53.497Z",
+          "leaseUntil": null,
+          "lastProcessedAt": "2026-11-29T00:16:53.497Z",
+          "lastAcceptedAt": null,
+          "lastAcceptedGameId": null,
+          "lastCycleProcessed": 0,
+          "lastCycleReplay": 0,
+          "lastCycleHeld": 270
+        },
+        {
+          "sport": "NHL",
+          "status": "REPLAY_VERIFIED",
+          "lastFailure": null,
+          "failures": 0,
+          "nextRetryAt": null,
+          "nextCycleAt": "2026-11-29T00:17:53.562Z",
+          "leaseUntil": null,
+          "lastProcessedAt": "2026-11-29T00:16:53.562Z",
+          "lastAcceptedAt": "2026-11-28T08:27:59.761Z",
+          "lastAcceptedGameId": "37059b6a-419a-469a-a87b-4799867661d4",
+          "lastCycleProcessed": 0,
+          "lastCycleReplay": 9,
+          "lastCycleHeld": 405
+        }
+      ]
+    },
+    "enabledBatchSources": 20,
+    "synchronized": 20,
+    "retrying": 0,
+    "stale": 0,
+    "liveFeedEnabled": false,
+    "canonicalSnapshotsEnabled": true,
+    "recurringStatisticalPromotionEnabled": true,
+    "competitiveScoring": "APPROVED_CONSERVATIVE_OBSERVED_POLICY"
+  },
+  "noRecoveryDispatched": true,
+  "noDataRepairPerformed": true
+}

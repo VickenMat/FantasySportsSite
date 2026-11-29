@@ -123,6 +123,8 @@ class DevEngine(Engine):
         if approval_id!='DEV-ACTIVATION-001':raise SafetyError('Development proposal ID differs.')
         return development_activation_plan(self)
     def policy(self,task,validate_data=True):
+        from product_intake import verify_task_binding
+        verify_task_binding(self,task)
         denied,reason=authorize(task,self.approvals())
         if denied:raise SafetyError(reason)
         if task['execution_kind']!='writable_implementation' or not {'implement','run_tests'}.issubset(task['authorization_scope']['actions']):raise SafetyError('Explicit writable implementation/test scope required.')
@@ -385,9 +387,11 @@ class DevEngine(Engine):
         self.guard(task)
         branch=self.git('branch','--show-current').decode().strip();remote=self.git('remote','get-url','origin').decode().strip()
         if branch!='main' or remote not in {'https://github.com/VickenMat/FantasySportsSite.git','git@github.com:VickenMat/FantasySportsSite.git'}:raise SafetyError('Push only to configured authorized main/upstream; no alternate remotes.')
+        commit=row.get('integration_commit') or row.get('associated_commit')
+        if not isinstance(commit,str) or not re.fullmatch(r'[0-9a-f]{40}',commit) or not row.get('integration_complete') or self.git('rev-parse','HEAD').decode().strip()!=commit:raise SafetyError('Exact verified integrated commit required for publication.')
         for attempt in range(3):
             self.guard(task)
-            try:self.git('-c','credential.helper=osxkeychain','push','origin','main');break
+            try:self.git('-c','credential.helper=osxkeychain','push','origin',commit+':refs/heads/main');break
             except SafetyError:
                 if attempt==2:raise
                 time.sleep(2**attempt)
@@ -562,7 +566,7 @@ class DevEngine(Engine):
                     independent=row['execution_history'][-1]
                     distinct=implementation['run_id']!=independent['run_id'] and independent['role']=='independent_reviewer' and (not implementation['session_id'] or implementation['session_id']!=independent['session_id'])
                     if not distinct:raise SafetyError('Independent reviewer identity differs from implementation required.')
-                    row['verification']={'checks':checks,'review_run_id':row['run_id'],'review_verdict':'accept','revision':revision,'output_fingerprint':pinned,'implementation_run_id':implementation['run_id'],'review_session_id':independent['session_id'],'implementation_session_id':implementation['session_id'],'reviewer_distinct':distinct}
+                    row['verification']={'file_hashes':{n:hashlib.sha256((tree/n).read_bytes()).hexdigest() for n in names},'context_hashes':{n:hashlib.sha256((tree/n).read_bytes()).hexdigest() for n in task['development']['writable_paths'] if (tree/n).is_file() and not (tree/n).is_symlink()},'checks':checks,'review_run_id':row['run_id'],'review_verdict':'accept','revision':revision,'output_fingerprint':pinned,'implementation_run_id':implementation['run_id'],'review_session_id':independent['session_id'],'implementation_session_id':implementation['session_id'],'reviewer_distinct':distinct}
                     row.update(phase='integrating');self.save(state)
                     commit=(integrator or self.integrate)(task,tree,row,state,context)
                     gated=task['id'] in {'M61-INVENTORY-002','M61-COMPLETION-003','M62-PARTICIPATION-004','M62-NHL-STATS-005','M61-ACCEPT-006','M63-BASELINE-007','M63-ACCEPT-008'}

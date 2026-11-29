@@ -1,0 +1,25 @@
+{
+  "packets": [
+    {
+      "id": "6d71140e-5f5a-08a9-aa13-3a7223e09f09",
+      "status": "pending",
+      "verified": true,
+      "url": "http://localhost:3100/"
+    },
+    {
+      "id": "03369e63-1f9a-0810-8f9e-7b184653ed39",
+      "status": "pending",
+      "verified": true,
+      "url": "http://localhost:3100/"
+    }
+  ],
+  "stalePacketRevisionsRetained": 2,
+  "paused": true,
+  "restartRequired": false,
+  "exactBacklogScopeDisplayed": true,
+  "exactTestPortDisplayed": 3101,
+  "expandedGrantMobileOverflow": false,
+  "ownerAcceptanceRecorded": false,
+  "workspaceActions": 0,
+  "modelCalls": 0
+}

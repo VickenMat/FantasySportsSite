@@ -1,0 +1,373 @@
+{
+  "version": "REPOSITORY_BASELINES_V1",
+  "requirements": [
+    {
+      "id": "M0-BASE-01",
+      "title": "Scaffolding and CI",
+      "milestone": "M0",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 3,
+        "section": "M0 original milestone"
+      },
+      "implementationCommit": "5337405",
+      "implementationFiles": [
+        "package.json",
+        ".github/workflows/ci.yml"
+      ],
+      "tests": [
+        "tests/e2e/foundation.spec.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M0-BASE-02",
+      "title": "PostgreSQL local development",
+      "milestone": "M0",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 3,
+        "section": "M0 original milestone"
+      },
+      "implementationCommit": "5337405",
+      "implementationFiles": [
+        "docker-compose.yml",
+        "prisma/schema.prisma"
+      ],
+      "tests": [
+        "tests/integration/dashboard.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M0-BASE-03",
+      "title": "Authentication, landing and dashboard",
+      "milestone": "M0",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 3,
+        "section": "M0 original milestone"
+      },
+      "implementationCommit": "5337405",
+      "implementationFiles": [
+        "src/lib/auth.ts",
+        "src/app/page.tsx",
+        "src/app/dashboard/page.tsx"
+      ],
+      "tests": [
+        "tests/e2e/foundation.spec.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M0-BASE-04",
+      "title": "Seeded demo and local checks",
+      "milestone": "M0",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 3,
+        "section": "M0 original milestone"
+      },
+      "implementationCommit": "5337405",
+      "implementationFiles": [
+        "prisma/seed.ts",
+        "README.md"
+      ],
+      "tests": [
+        "tests/integration/dashboard.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M1-BASE-01",
+      "title": "Canonical player/game and external identity",
+      "milestone": "M1",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 4,
+        "section": "M1 original milestone"
+      },
+      "implementationCommit": "433fc28",
+      "implementationFiles": [
+        "prisma/schema.prisma",
+        "src/imports/persist.ts"
+      ],
+      "tests": [
+        "tests/integration/historical-scoring.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M1-BASE-02",
+      "title": "Import validation and normalization",
+      "milestone": "M1",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 4,
+        "section": "M1 original milestone"
+      },
+      "implementationCommit": "433fc28",
+      "implementationFiles": [
+        "src/imports/normalize.ts",
+        "src/imports/csv.ts"
+      ],
+      "tests": [
+        "tests/unit/import-validation.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M1-BASE-03",
+      "title": "Four-sport deterministic scoring",
+      "milestone": "M1",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 4,
+        "section": "M1 original milestone"
+      },
+      "implementationCommit": "433fc28",
+      "implementationFiles": [
+        "src/scoring/engine.ts"
+      ],
+      "tests": [
+        "tests/unit/scoring-engine.test.ts",
+        "tests/unit/ubp-v9.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M1-BASE-04",
+      "title": "Append-only score audit and replay",
+      "milestone": "M1",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 4,
+        "section": "M1 original milestone"
+      },
+      "implementationCommit": "433fc28",
+      "implementationFiles": [
+        "src/app/api/scoring/[playerId]/ledger/route.ts",
+        "prisma/schema.prisma"
+      ],
+      "tests": [
+        "tests/integration/historical-scoring.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M2-BASE-01",
+      "title": "League creation and member configuration",
+      "milestone": "M2",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 5,
+        "section": "M2 original milestone"
+      },
+      "implementationCommit": "10d30db",
+      "implementationFiles": [
+        "src/server/league.ts",
+        "src/app/leagues/new/page.tsx"
+      ],
+      "tests": [
+        "tests/integration/league-creation.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M2-BASE-02",
+      "title": "Commissioner settings and authorization",
+      "milestone": "M2",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 5,
+        "section": "M2 original milestone"
+      },
+      "implementationCommit": "10d30db",
+      "implementationFiles": [
+        "src/server/league-administration.ts",
+        "src/app/leagues/[id]/settings/page.tsx"
+      ],
+      "tests": [
+        "tests/integration/league-administration.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M2-BASE-03",
+      "title": "Dynamic starter arrays and positions",
+      "milestone": "M2",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 5,
+        "section": "M2 original milestone"
+      },
+      "implementationCommit": "10d30db",
+      "implementationFiles": [
+        "src/server/positions.ts",
+        "prisma/schema.prisma"
+      ],
+      "tests": [
+        "tests/unit/eligibility.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M2-BASE-04",
+      "title": "Redraft/dynasty multi-sport season models",
+      "milestone": "M2",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 5,
+        "section": "M2 original milestone"
+      },
+      "implementationCommit": "10d30db",
+      "implementationFiles": [
+        "src/server/scheduling.ts",
+        "prisma/schema.prisma"
+      ],
+      "tests": [
+        "tests/integration/multi-sport-leagues.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M3-BASE-01",
+      "title": "Persistent snake draft ownership",
+      "milestone": "M3",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 6,
+        "section": "M3 original milestone"
+      },
+      "implementationCommit": "fa3d8cd",
+      "implementationFiles": [
+        "src/server/draft.ts"
+      ],
+      "tests": [
+        "tests/integration/playable-league.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M3-BASE-02",
+      "title": "Live clock queue and restart recovery",
+      "milestone": "M3",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 6,
+        "section": "M3 original milestone"
+      },
+      "implementationCommit": "fa3d8cd",
+      "implementationFiles": [
+        "src/server/draft-plans.ts",
+        "src/app/leagues/[id]/draft/page.tsx"
+      ],
+      "tests": [
+        "tests/e2e/draft-center.spec.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M3-BASE-03",
+      "title": "Bench and IR capacity",
+      "milestone": "M3",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 6,
+        "section": "M3 original milestone"
+      },
+      "implementationCommit": "fa3d8cd",
+      "implementationFiles": [
+        "src/server/rosters.ts",
+        "src/server/roster-availability.ts"
+      ],
+      "tests": [
+        "tests/unit/roster-compliance.test.ts",
+        "tests/integration/roster-waivers.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    },
+    {
+      "id": "M3-BASE-04",
+      "title": "Individual game lock and no double starts",
+      "milestone": "M3",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 6,
+        "section": "M3 original milestone"
+      },
+      "implementationCommit": "fa3d8cd",
+      "implementationFiles": [
+        "src/server/lineup-snapshots.ts"
+      ],
+      "tests": [
+        "tests/integration/lineup-snapshots.test.ts"
+      ],
+      "verificationEvidence": [
+        "README.md",
+        "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md"
+      ],
+      "acceptanceStatus": "HISTORICAL_CHECKPOINT_NOT_FRESH_INDEPENDENT_REEXECUTION"
+    }
+  ]
+}

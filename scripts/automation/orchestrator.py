@@ -46,8 +46,11 @@ try:
   if args.command=='develop':
    if not args.dry_run and (engine.runtime/'standing-activation.json').exists():
     from standing_activation import automatic_operations
-    automatic_operations(engine)
-   result=engine.develop(not args.dry_run,args.max_tasks)
+    operations=automatic_operations(engine)
+    remaining=args.max_tasks-int(operations.get('planning',{}).get('executed',0))
+   else:operations={};remaining=args.max_tasks
+   result=engine.develop(not args.dry_run,remaining) if remaining>0 else {'executed':0,'reason':'Cycle capacity used by the existing product planning stage'}
+   if operations:result['deterministic_operations']=operations
   elif args.command=='recover-development':result=engine.recover_checkpoint(args.task_id,args.worktree,args.head)
   else:
    import development_activation as activation

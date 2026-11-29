@@ -51,6 +51,12 @@ def control(repo,payload):
    except (SafetyError,OSError,ValueError,ImportError,AttributeError):plans[identifier]={'stale':True}
   return {'plans':plans}
 
+ if action=='productPublish':
+  from product_intake import publish_requirements
+  return publish_requirements(engine,payload.get('requestId'))
+ if action=='productAdmit':
+  from product_intake import admit
+  return admit(engine,payload.get('requestId'),payload.get('planFingerprint'),payload.get('parentTaskId'))
  if action=='expansion':
   from standing_activation import status
   return status(engine)

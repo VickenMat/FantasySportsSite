@@ -21,7 +21,7 @@ class StandingActivationTests(unittest.TestCase):
    p=self.root/name
    if not p.exists():p.parent.mkdir(parents=True,exist_ok=True);p.write_text('Bounded fixture')
   p=self.root/standing.POLICY;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/standing.POLICY).read_bytes())
-  for name in ['reports/historical-acquisition-catalogue.json','reports/historical-acquisition-manifests.json','reports/historical-acquisition-target-proposals.json']:
+  for name in ['docs/product/PRODUCT_OWNER_CONTINUATION_SPEC.md','reports/historical-acquisition-catalogue.json','reports/historical-acquisition-manifests.json','reports/historical-acquisition-target-proposals.json']:
    p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('[]')
   p=self.root/'src/ingestion/request-budget.ts';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('Fixture request budget')
   atomic_json(self.dev.runtime/'workspace/lifecycle.json',{'ownerPause':True,'drain':False,'previousMode':'development_autonomous'})
@@ -77,3 +77,11 @@ class StandingActivationTests(unittest.TestCase):
   with mock.patch.object(self.dev,'quota_check') as quota:
    self.assertFalse(self.dev.maybe_resume_managed_pause(self.dev.state()));quota.assert_not_called()
   self.assertTrue(read_json(self.dev.runtime/'workspace/lifecycle.json')['ownerPause'])
+
+ def test_pending_scope_extension_archives_old_review_without_changing_human_approval(self):
+  self.prepare();q=read_json(self.dev.queue_path);t=next(t for t in q['tasks'] if t['id']==standing.TASK_ID);t['authorization_scope']['actions']=standing.SCOPES[:-1];atomic_json(self.dev.queue_path,q)
+  approvals=self.dev.approvals();a=next(a for a in approvals['approvals'] if a['id']==standing.APPROVAL_ID);a['scope']=standing.SCOPES[:-1];atomic_json(self.approvals,approvals)
+  self.prepare();self.assertEqual(standing.task(self.dev)['authorization_scope']['actions'],standing.SCOPES);self.assertEqual(self.dev.approvals()['approvals'][0],self.prior);self.assertTrue(list((self.dev.runtime/'approval-history').glob('pending-scope-*.json')))
+ def test_product_planner_policy_drift_requires_review(self):
+  self.prepare();policy=read_json(self.root/standing.POLICY);policy['productManagement']['maxPlanAttemptsPerRequest']=4;atomic_json(self.root/standing.POLICY,policy)
+  with self.assertRaises(SafetyError):standing.candidate(self.dev)

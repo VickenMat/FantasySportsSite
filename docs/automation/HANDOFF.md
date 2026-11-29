@@ -24,3 +24,10 @@ Latest V2 delivery (2026-11-28): the [Control Center V2 completion report](V2_CO
 
 
 Latest standing expansion: read [the completion/review](STANDING_EXPANSION_COMPLETION_REPORT.md) and STANDING_ACTIVATION_REVIEW.md. Preserve the prior authenticated Approved DEV-ACTIVATION-001 record and installation receipts. Managed work is owner-paused; changed security sources cannot use that old target and must not downgrade to assisted. DEV-EXPANSION-001 is a separate pending exact proposal for inherited subtasks, narrow supervisor recovery and controlled evidence acquisition. Implementation is approved; runtime reactivation is not. Root policy keeps16 launches/24h, all prior attempts/reservations and worktrees. Actual acquisitions/recoveries/subtasks created during implementation are zero. Local M6 targets remain externally blocked for missing licensed facts; do not repeat AI attempts to invent them or accept cohorts from diagnostics.
+
+
+## Product continuation handoff (November 28)
+
+Start with `docs/product/COMPLETION_REPORT.md` and `docs/product/OWNER_WORKFLOW.md`. Three owner requests are preserved in `docs/product/PRODUCT_OWNER_CONTINUATION_SPEC.md`; the reconciled361-row matrix distinguishes implementation, historical checklist accounting and owner/scientific acceptance. Use Product Management for persistent requests/feedback and the existing canonical controller for exact admission. The main workspace remains owner-paused with one final pending DEV-EXPANSION-001 review; do not arm/install/resume automatically. Existing old approval/arming/install evidence and all attempts/reservations remain preserved.
+
+The actual NBA draft blocker is franchise-wide legacy NFL overflow (not an NBA14/5 roster); see `docs/product/NBA_ROSTER_DIAGNOSIS.md`. The independent optimizer defect is fixed. Do not silently cut/reassign legacy players. New backlog scopes and source-specific historical proposals remain nonadmitted/unapproved where indicated. Prioritize real application work after final owner review, not further speculative automation expansion.

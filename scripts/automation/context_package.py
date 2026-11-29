@@ -32,6 +32,10 @@ def prepare(engine,task,tree,phase,run_id,project_instructions,findings):
    if item:files.append(item)
  role='independent_reviewer' if phase=='review' else task['assigned_role']
  value={'version':2,'task_id':task['id'],'taskFingerprint':task_fingerprint(task),'role':role,'phase':phase,'applicable_project_instructions':project_instructions,'authorization_boundaries':BOUNDARIES,'requirements':task['description'],'acceptance_criteria':task['acceptance_criteria'],'permitted_outputs':task['development']['writable_paths'],'read_only_dataset_manifest':task['development']['datasets'],'checks':task['development']['checks'],'previous_findings':findings or [],'relevant_sources':files,'scope_note':'The primary orchestrator inspected project-memory indexes. Do not bulk reload unrelated unchanged documents. Inspect original authoritative sources when a task-specific decision is not covered; omission never grants authority.'}
+ if task.get('subtask'):
+  parent=next((p for p in engine.queue()['tasks'] if p['id']==task['subtask']['parent_id']),None)
+  if not parent:raise SafetyError('Inherited parent context unavailable.')
+  value['inherited_parent_requirements']={'id':parent['id'],'description':parent['description'],'acceptance_criteria':parent['acceptance_criteria'],'fingerprint':task_fingerprint(parent)}
  key=fingerprint(value)
  record={'taskId':task['id'],'phase':phase,'runId':run_id,'contextFingerprint':key,'instructionBytes':sum(len(x['instructions'].encode()) for x in project_instructions),'taskBytes':len(task['description'].encode()),'sourceFiles':[{'path':x['path'],'sha256':x['sha256'],'bytes':x['bytes'],'embedded':x['content'] is not None} for x in files],'sourceBytes':sum(x['bytes'] for x in files if x['content'] is not None),'unchangedReviewReused':False,'createdAt':stamp()}
  atomic_json(engine.runtime/'context-packages'/(run_id+'.json'),record)

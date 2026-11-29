@@ -1,0 +1,31 @@
+{
+  "version": "product-starting-baseline-1",
+  "capturedAt": "2026-11-28T23:36:35.259Z",
+  "previousCheckpoint": "25abb8a",
+  "originalAppendOnlyPrefixesPreserved": true,
+  "prefix": {
+    "ProfessionalDataDecision": {
+      "count": "57818",
+      "fingerprint": "7f7cdf4240db82439a787c1ef3e54528"
+    },
+    "ProfessionalDataObservation": {
+      "count": "57818",
+      "fingerprint": "6abd71547a9a747a980b2e1055a160a3"
+    },
+    "PlayerAvailabilityEvidence": {
+      "count": "1679",
+      "fingerprint": "ae8ef99f4d41b8a20fbe485f608e2581"
+    },
+    "RookieEligibilityEvidence": {
+      "count": "15375",
+      "fingerprint": "47eb0f10812ae8ccaaa4ee7cf0224766"
+    }
+  },
+  "authorizedRecurringActivitySinceCheckpoint": [],
+  "sessionRefreshRequiresFreshBaseline": true,
+  "protectedGameplayTablesUnchanged": true,
+  "priorCheckpointDifferences": [],
+  "priorDifferencesRequireInvestigation": false,
+  "freshBaselinePath": "data/operations/product_before_preservation.json",
+  "productionWrites": 0
+}

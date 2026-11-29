@@ -11,7 +11,7 @@ import development_activation as previous
 
 APPROVAL_ID='DEV-EXPANSION-001'
 TASK_ID='AUTO-EXPANSION-001'
-SCOPES=['enable_unattended','enable_writable_execution','enable_subtask_creation','enable_service_recovery','enable_historical_acquisition']
+SCOPES=['enable_unattended','enable_writable_execution','enable_subtask_creation','enable_service_recovery','enable_historical_acquisition','enable_product_management']
 MANIFEST='docs/automation/STANDING_ACTIVATION_MANIFEST.json'
 POLICY='docs/automation/STANDING_POLICY.json'
 
@@ -20,7 +20,7 @@ def owner():
 
 def sources(engine):
  result=previous._sources(engine)
- names={POLICY,'src/ingestion/request-budget.ts', 'reports/historical-acquisition-catalogue.json','reports/historical-acquisition-manifests.json','reports/historical-acquisition-target-proposals.json'}
+ names={POLICY,'docs/product/PRODUCT_OWNER_CONTINUATION_SPEC.md','src/ingestion/request-budget.ts', 'reports/historical-acquisition-catalogue.json','reports/historical-acquisition-manifests.json','reports/historical-acquisition-target-proposals.json'}
  for pattern in ['src/ingestion/open-data/*.ts','src/workers/historical-acquisition*.ts','docs/automation/HISTORICAL*json']:
   names.update(str(p.relative_to(engine.owner_root)) for p in engine.owner_root.glob(pattern))
  for name in sorted(names):
@@ -37,8 +37,9 @@ def task(engine):
 def candidate(engine):
  from subtasks import LIMITS
  from service_recovery import POLICY as recovery_policy
+ from product_management import POLICY as product_policy
  policy=read_json(previous._rooted(engine,POLICY))
- if policy['additionalSpendingUsd']!=0 or policy['subtasks']!=LIMITS or policy['recovery']['maxAttemptsPer24h']!=recovery_policy['attemptsPer24Hours'] or policy['recovery']['cooldownSeconds']!=recovery_policy['cooldownSeconds'] or policy['recovery']['targets']!=recovery_policy['targets']:raise SafetyError('Standing resource/policy implementation differs.')
+ if policy.get('productManagement')!=product_policy or policy['additionalSpendingUsd']!=0 or policy['subtasks']!=LIMITS or policy['recovery']['maxAttemptsPer24h']!=recovery_policy['attemptsPer24Hours'] or policy['recovery']['cooldownSeconds']!=recovery_policy['cooldownSeconds'] or policy['recovery']['targets']!=recovery_policy['targets']:raise SafetyError('Standing resource/policy implementation differs.')
  roots=[t for t in read_json(engine.queue_path)['tasks'] if t['id'] not in {TASK_ID,previous.TASK_ID}]
  # Roots + trusted inheritance algorithm are bound; runtime-derived definitions
  # are revalidated against those roots, not allowed to self-expand a grant.
@@ -77,9 +78,18 @@ def prepare(engine):
   ensure_records(engine)
   approvals=engine.approvals();a=next((a for a in approvals['approvals'] if a['id']==APPROVAL_ID),None)
   if not a or a['status']!='pending' or a.get('decision') is not None:raise SafetyError('A distinct pending undecided expanded approval is required; human decision history cannot be replaced.')
+  prior_approval=json.loads(json.dumps(a))
+  current_queue=read_json(engine.queue_path);current_task=next(t for t in current_queue['tasks'] if t['id']==TASK_ID)
+  if set(current_task['authorization_scope']['actions'])!=set(SCOPES) or set(a.get('scope',[]))!=set(SCOPES):
+   prior={'task':current_task,'approval':a,'preservedAt':stamp()}
+   atomic_json(engine.runtime/'approval-history'/('pending-scope-'+fingerprint({'task':current_task,'approval':a})+'.json'),prior)
+   current_task['authorization_scope']['actions']=SCOPES
+   a['scope']=SCOPES
+   a['exact_proposed_action']='Approve the consolidated exact standing development policy, inherited bounded subtasks, verified supervisor recovery, fixed approved-manifest acquisition and bounded Product Management analysis/intake; owner pause remains in force until explicit resume'
+   atomic_json(engine.queue_path,current_queue)
   old=read_json(engine.owner_root/MANIFEST,{})
   m=candidate(engine)
-  if old and old!=m:atomic_json(engine.runtime/'approval-history'/(fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})
+  if old and old!=m:atomic_json(engine.runtime/'approval-history'/(fingerprint(old)+'.json'),{'manifest':old,'approval':prior_approval,'preservedAt':stamp()})
   previous._atomic_bytes(engine.owner_root/m['scheduler']['path'],plistlib.dumps(previous._plist(engine),sort_keys=True))
   atomic_json(engine.owner_root/MANIFEST,m)
   q=read_json(engine.queue_path);t=next(t for t in q['tasks'] if t['id']==TASK_ID);t['authorization_scope']={'actions':SCOPES,'target_fingerprint':fingerprint(m),'approval_id':APPROVAL_ID}
@@ -164,20 +174,32 @@ def status(engine):
  except (OSError,subprocess.SubprocessError,ValueError,SafetyError,TypeError,KeyError):
   acquisition['runtime']={'available':False,'reason':'Own receipt projection unavailable; no runtime activity or quota is inferred.'}
 
- return {'active':active,'approvalId':APPROVAL_ID,'reason':why,'policy':read_json(engine.owner_root/POLICY),'subtasks':subtasks_status(engine),'recovery':recovery,'acquisition':acquisition}
+ valid=False;valid_reason='Current sources or exact approval/arming are invalid; owner review is required.'
+ try:verify_armed(engine);valid=True;valid_reason='Exact expanded approval/source/arming verified; owner pause still controls admission.'
+ except (SafetyError,OSError,ValueError):
+  try:previous.verify_armed(engine);valid=True;valid_reason='Exact prior development authority verified; expanded actions remain excluded.'
+  except (SafetyError,OSError,ValueError):pass
+ activation={'valid':valid,'reason':valid_reason,'armed':read_json(engine.runtime/'standing-activation.json',{}).get('status')=='armed' or read_json(engine.runtime/'development-activation.json',{}).get('status')=='armed','installed':read_json(engine.runtime/'standing-installation.json',{}).get('status')=='installed' or read_json(engine.runtime/'development-installation.json',{}).get('status')=='installed','scope':APPROVAL_ID if (engine.runtime/'standing-activation.json').exists() else previous.APPROVAL_ID}
+ return {'activation':activation,'active':active,'approvalId':APPROVAL_ID,'reason':why,'policy':read_json(engine.owner_root/POLICY),'subtasks':subtasks_status(engine),'recovery':recovery,'acquisition':acquisition}
 
 
 def automatic_operations(engine):
- """One deterministic eligible recovery per existing scheduler cycle, never AI."""
+ """One existing cycle, shared model budget; no secondary queue or scheduler."""
  try:runtime_guard(engine)
  except (SafetyError,OSError,ValueError):return {'performed':False,'reason':'Expanded authority or owner admission inactive'}
+ from product_intake import flush_approved
+ from product_management import plan_pending
  from service_recovery import status as recovery_status,run
+ result={'publication':flush_approved(engine)}
  snapshot=recovery_status(engine)
  for target in snapshot['eligibleTargets']:
   if target['eligible']:
-   try:return run(engine,target['serviceId'])
-   except SafetyError:return {'performed':False,'reason':'Recovery eligibility changed; review current intervention state'}
- return {'performed':False,'reason':'No supported crash requiring recovery'}
+   try:result['recovery']=run(engine,target['serviceId'])
+   except SafetyError:result['recovery']={'performed':False,'reason':'Eligibility changed; inspect intervention state'}
+   break
+ try:result['planning']=plan_pending(engine)
+ except (SafetyError,OSError,ValueError):result['planning']={'executed':0,'reason':'Product planning awaits current authority, source or capacity'}
+ return result
 
 
 def verify_evidence_handoff(engine,handoff_fingerprint,target_task):

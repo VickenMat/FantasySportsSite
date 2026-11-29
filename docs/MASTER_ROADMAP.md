@@ -15,3 +15,6 @@ Dependency order: close2023 exact inventories and completion evidence; verify ap
 
 
 Standing expansion continuation: the existing controller/dashboard now implement bounded inherited subtasks, supervisor-only crash recovery and fixed historical acquisition/review/handoff mechanisms. The previously approved job stays owner-paused; new DEV-EXPANSION-001 runtime scope remains unapproved. [Review and evidence](automation/STANDING_EXPANSION_COMPLETION_REPORT.md). These mechanisms add no historical facts or M6 acceptance; exact source/product/season permissions and scientific gates remain separate.
+
+
+Full M0–release reconciliation: [product catalogue and dependency/release review](product/RECONCILIATION.md), [machine-readable requirements](product/requirements.json), [prioritized maintenance grants](product/catalogue.json). Product Management is the persistent owner entry point. Independent routine application work is separate from externally blocked historical evidence and unauthorized M7. Proposed scopes are not admitted tasks; checks unsupported by the current offline profile require exact additional execution review. [Current delivery](product/COMPLETION_REPORT.md).

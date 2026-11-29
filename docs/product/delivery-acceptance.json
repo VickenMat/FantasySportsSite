@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "delivery": "PRODUCT_CONTINUATION_2026_11_28",
+  "automatedVerificationPassed": true,
+  "sources": [
+    {
+      "path": "control-center/product.test.ts",
+      "sha256": "362ae902575f0fda1ac5b4821db6d49af8fd6be8fb4b230b98d4b334b86dc8d2"
+    },
+    {
+      "path": "control-center/product.ts",
+      "sha256": "bc071997ddb85ed02d7f5247a2d3379bd4ebeff79bde2f89d0190b72ca878b2e"
+    },
+    {
+      "path": "control-center/server.ts",
+      "sha256": "41b21838740bdf41b45e959639fbdb823459f4f64be82767208d5e44c9ef6aa4"
+    },
+    {
+      "path": "control-center/ui/App.tsx",
+      "sha256": "9c58b66861323ca1620519258ab1aafa713ebf52da6acb7c0f7452eb0db24a9f"
+    },
+    {
+      "path": "control-center/ui/Expansion.tsx",
+      "sha256": "6d7341a0d252da673efd11e85789a45e0aadcc109c14458b90534dc0faf36031"
+    },
+    {
+      "path": "control-center/ui/ProductManagement.tsx",
+      "sha256": "20124a32723dc549ea5d36aed417961586a0985aabf4ab76ddf1e5df5a770af0"
+    },
+    {
+      "path": "control-center/ui/ProductOverview.tsx",
+      "sha256": "aa8055983a846c7756ba76fa401eb366b0cdc3ff9afa2364a88a5334a590602c"
+    },
+    {
+      "path": "control-center/ui/V2.tsx",
+      "sha256": "84ceb9808044c96e54a7cf5670ed1d57ebc897f5822dc0a25e9407a9191796da"
+    },
+    {
+      "path": "control-center/ui/expansion.types.ts",
+      "sha256": "2260ac2925178fd5d74c0300291aab91bb541a21aabaca72542fc116328de600"
+    },
+    {
+      "path": "control-center/ui/index.html",
+      "sha256": "d4a366bb9ea87f720bfe1037ebe4ce24d60b31aea0b82bf09161d1192a0b42db"
+    },
+    {
+      "path": "control-center/ui/main.tsx",
+      "sha256": "eebce707049418db21464d8b5bddfd51f326cf97c3f56ba7521dae306cfa0784"
+    },
+    {
+      "path": "control-center/ui/product.types.ts",
+      "sha256": "78d825d55f6a8dbb101d379a45d6401c1d787de1270b5ddc3df26bd28cdb45c5"
+    },
+    {
+      "path": "control-center/ui/styles.css",
+      "sha256": "3fbb164ba9587b4e371bfe8b304f3c1cfd25b8dbe198ed930295fdab999ef465"
+    },
+    {
+      "path": "control-center/ui/types.ts",
+      "sha256": "775043bce986f8c43ff36bc2491b2bc95e9a650fe4733d7cb13424cc2366c092"
+    },
+    {
+      "path": "scripts/automation/development.py",
+      "sha256": "dea1195339eba28c2f74fff0ff08e73d48324f5f1dbe23a00ae92e612c9c97f4"
+    },
+    {
+      "path": "scripts/automation/product_intake.py",
+      "sha256": "db7caebe56ac86e8de532d60f652dfc725d9aa1987b10486abb85d96ecc56321"
+    },
+    {
+      "path": "scripts/automation/product_management.py",
+      "sha256": "2d1ab4a62cae8e0e559e60aa30bef5665298f10b52022a69191a90b09314d79c"
+    },
+    {
+      "path": "src/rosters/computer-lineup.ts",
+      "sha256": "264bd8796a02af39cd36fd0f65634d997c65d770d966a4bfdd0c91e1bca718f8"
+    },
+    {
+      "path": "src/server/rosters.ts",
+      "sha256": "5886866be2257dbb86fe0a44c4d417a83ea08d9db84f25a134bb5ea4480a0c83"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "reports/product-verification.json",
+      "sha256": "a849949cf2d9ae19c63e3825e93c5761cc3df6c1f548dd2e34c0068f2f4d5a86"
+    }
+  ],
+  "packets": [
+    {
+      "key": "product-management",
+      "title": "Product Management: persistent requests and permission gates",
+      "expectedBehavior": "Requests, clarification, plan revisions and feedback persist; requirements approval remains separate from execution and owner acceptance.",
+      "fixture": "Use the local owner account on port3100. Submit a new clearly labeled verification-only request; it cannot create execution tasks. No development league or dataset changes are needed.",
+      "url": "http://localhost:3100/",
+      "steps": [
+        {
+          "action": "Open Product Management and save a verification-only minor-change request with expected behavior.",
+          "expected": "The saved request and repository-context plan appear with honest method and scope labels."
+        },
+        {
+          "action": "Add clarification, reload, reopen the request through the retained index, and inspect the revised plan.",
+          "expected": "The full retained conversation and current revision survive; older history is reachable."
+        },
+        {
+          "action": "Confirm the plan requirements, request scoped admission, and inspect the inbox while owner pause remains active.",
+          "expected": "The verification-only request remains held with no executable task or permission expansion."
+        },
+        {
+          "action": "Prepare a packet and choose Defer with a short observed result.",
+          "expected": "Feedback persists; Pass stays disabled without linked implementation evidence. This delivery packet itself remains pending until the owner decides."
+        }
+      ],
+      "screenshots": [
+        "docs/product/screenshots/product-requests-desktop.png",
+        "docs/product/screenshots/product-inbox-desktop.png"
+      ]
+    },
+    {
+      "key": "overview-confirmations",
+      "title": "Overview: clear pause, agents and safe workspace confirmations",
+      "expectedBehavior": "Overview presents actual pause/scheduler/activation/receipt facts, six logical roles, waiting reasons and inbox; every workspace operation requires confirmation.",
+      "fixture": "Use the existing local owner session. Keep development paused. Open and Cancel dialogs only; do not confirm workspace operations during this acceptance.",
+      "url": "http://localhost:3100/",
+      "steps": [
+        {
+          "action": "Open Overview and read workspace status, scheduler, activation and current tasks.",
+          "expected": "Owner pause, inactive exact authority and real dependency blockers are explicit; daemon/process presence is not presented as a running model."
+        },
+        {
+          "action": "Open each of the seven top workspace action dialogs, read its consequences, and choose Cancel.",
+          "expected": "No workspace operation executes, no pause changes and no model starts."
+        },
+        {
+          "action": "Inspect Live agent activity, owner inbox, daily/previous-visit summaries and health.",
+          "expected": "Managed stages are receipt-backed; independent sessions are unknown where appropriate; the legacy draft readiness blocker remains visible without a restart claim."
+        },
+        {
+          "action": "Use keyboard navigation and a390px viewport or200% zoom.",
+          "expected": "Labels, controls and content remain readable with no page overflow."
+        }
+      ],
+      "screenshots": [
+        "docs/product/screenshots/overview-paused-desktop.png",
+        "docs/product/screenshots/confirmation-start.png",
+        "docs/product/screenshots/overview-paused-mobile.png"
+      ]
+    }
+  ]
+}

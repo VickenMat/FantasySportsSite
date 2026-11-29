@@ -65,7 +65,9 @@
     "control-center:credentials": "node control-center/cli.mjs credentials",
     "control-center:test": "vitest run --config control-center/vitest.config.ts",
     "control-center:typecheck": "tsc --noEmit -p control-center/tsconfig.json",
-    "control-center:browser": "node control-center/browser-check.test.mjs"
+    "control-center:browser": "node control-center/product-browser-check.mjs",
+    "control-center:product-tests": "vitest run --config control-center/vitest.config.ts control-center/product.test.ts",
+    "control-center:planner-tests": "python3 -m unittest discover -s scripts/automation/tests"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "1.7.27",

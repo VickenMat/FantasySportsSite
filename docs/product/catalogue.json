@@ -1,0 +1,3582 @@
+{
+  "version": "PRODUCT_CATALOGUE_V1",
+  "generatedFromCommit": "25abb8aa9205297f34afe4c3290648090047b417",
+  "authority": "PUBLIC_READ_MODEL_NOT_RUNTIME_PERMISSION",
+  "overview": {
+    "milestones": {
+      "M4": "60/60 mechanisms",
+      "M5": "16/32 original; 21/21 engineering",
+      "M6": "19/28; 0 accepted four-sport cycles"
+    },
+    "completionPercentage": null,
+    "ownerPaused": true,
+    "pendingDataCounts": {
+      "shutoutComponents": 53,
+      "completionUtcDays": 1534,
+      "participationAssignments": 12426,
+      "totalUnresolved": 12479
+    },
+    "currentTaskWork": "Product Management, roadmap, Overview and confirmed roster/lineup corrections are implemented; final regression, owner acceptance and exact activation review remain separate.",
+    "backlog": {
+      "entries": 20,
+      "implementedTargetedVerified": 2,
+      "implementedDocumentationReviewed": 1,
+      "proposedNotAdmitted": 17
+    }
+  },
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Repository scaffolding, Docker PostgreSQL, CI, auth, seeded demo, landing/dashboard. Verify dev/build/tests.",
+      "status": "HISTORICAL_IMPLEMENTATION_VERIFIED_NOT_REAUDITED",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 3,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": null,
+      "evidence": []
+    },
+    {
+      "id": "M1",
+      "title": "Canonical player/game schema, import validators, sport scoring library, score ledger, unit tests for every scoring action and negative/stacking case.",
+      "status": "HISTORICAL_IMPLEMENTATION_VERIFIED_NOT_REAUDITED",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 4,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": null,
+      "evidence": []
+    },
+    {
+      "id": "M2",
+      "title": "League creation, commissioner settings, league membership, dynamic starter arrays, positions and dynasty/redraft season models.",
+      "status": "HISTORICAL_IMPLEMENTATION_VERIFIED_NOT_REAUDITED",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 5,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": null,
+      "evidence": []
+    },
+    {
+      "id": "M3",
+      "title": "Draft engine, live room, roster ownership, bench/IR, lineup eligibility, per-game locks and no double starts.",
+      "status": "HISTORICAL_IMPLEMENTATION_VERIFIED_NOT_REAUDITED",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 6,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": null,
+      "evidence": []
+    },
+    {
+      "id": "M4",
+      "title": "Matchups, standings, transactions, waivers/FAAB, trades, audit and correction replays.",
+      "status": "VERIFIED_MECHANISMS",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 7,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": {
+        "checked": 60
+      },
+      "evidence": [
+        "docs/M4_COMPLETION_REPORT.md",
+        "docs/M4_MASTER_CHECKLIST.md"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Four-sport import adapters, fixture ingestion, as-of data and observability; report missing columns and season completeness.",
+      "status": "PARTIAL_ORIGINAL_ACCEPTANCE",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 8,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": {
+        "checked": 16,
+        "unchecked": 16
+      },
+      "evidence": [
+        "docs/M5_MASTER_CHECKLIST.md"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Multi-season time-safe draft/waiver/daily lineup simulator, 2016\u20132025 validation, cross-sport optimizer, admin charts and reproducibility.",
+      "status": "PARTIAL_ORIGINAL_ACCEPTANCE",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 9,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": {
+        "checked": 19,
+        "unchecked": 9
+      },
+      "evidence": [
+        "docs/M6_COMPLETION_REPORT.md",
+        "docs/M6_MASTER_CHECKLIST.md"
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Security, accessibility, responsive UI, performance, recovery/backups, deployment and release notes.",
+      "status": "UNAUTHORIZED",
+      "source": {
+        "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
+        "line": 10,
+        "section": "Original milestone definition",
+        "sha256": "3690d156e626066b1d23a1eb5c87acc540ab6e5cb74282a577cf6635a1682c5d"
+      },
+      "accounting": null,
+      "evidence": []
+    }
+  ],
+  "features": [
+    {
+      "id": "FEATURE-AUTH",
+      "title": "Authentication and public landing",
+      "status": "IMPLEMENTED",
+      "implementationFiles": [
+        "src/lib/auth.ts",
+        "src/app/page.tsx",
+        "src/app/account/page.tsx"
+      ],
+      "tests": [
+        "tests/e2e/foundation.spec.ts"
+      ],
+      "acceptanceNote": "Brand returns landing without signout; SMTP reset conditional."
+    },
+    {
+      "id": "FEATURE-LEAGUES",
+      "title": "Multi-sport league configuration and invitation",
+      "status": "VERIFIED_MECHANISM",
+      "implementationFiles": [
+        "src/server/league.ts",
+        "src/server/scheduling.ts"
+      ],
+      "tests": [
+        "tests/integration/league-creation.test.ts",
+        "tests/integration/multi-sport-leagues.test.ts"
+      ],
+      "acceptanceNote": "Actual normal-league availability requires verified applicable season."
+    },
+    {
+      "id": "FEATURE-DRAFT",
+      "title": "Snake, auction, rookie and keeper draft workflows",
+      "status": "VERIFIED_MECHANISM",
+      "implementationFiles": [
+        "src/server/draft.ts",
+        "src/server/draft-plans.ts",
+        "src/server/rookie-draft-plans.ts"
+      ],
+      "tests": [
+        "tests/e2e/draft-center.spec.ts",
+        "tests/e2e/keeper-workflow.spec.ts",
+        "tests/e2e/rookie-workflow.spec.ts"
+      ],
+      "acceptanceNote": "Current legacy franchise noncompliance is distinct from missing workflow."
+    },
+    {
+      "id": "FEATURE-ROSTERS",
+      "title": "Immutable starters and roster management",
+      "status": "VERIFIED_MECHANISM",
+      "implementationFiles": [
+        "src/server/rosters.ts",
+        "src/server/lineup-snapshots.ts",
+        "src/rosters/computer-lineup.ts"
+      ],
+      "tests": [
+        "tests/integration/lineup-snapshots.test.ts",
+        "tests/unit/computer-lineup.test.ts",
+        "tests/integration/computer-lineup.test.ts"
+      ],
+      "acceptanceNote": "Immutable starter mechanism remains verified. Current compliance reason names the actual violating sport and computer lineup uses capacity-preserving matching; targeted correction tests passed per root, final milestone regression pending. Legacy14/5NFL roster remains unchanged."
+    },
+    {
+      "id": "FEATURE-TRANSACTIONS",
+      "title": "FAAB, Vickrey, trades and finance",
+      "status": "VERIFIED_MECHANISM",
+      "implementationFiles": [
+        "src/server/waivers.ts",
+        "src/server/auctions.ts",
+        "src/server/advanced-trades.ts"
+      ],
+      "tests": [
+        "tests/integration/advanced-trades.test.ts",
+        "tests/integration/salary-auctions.test.ts"
+      ],
+      "acceptanceNote": "No contract automation."
+    },
+    {
+      "id": "FEATURE-COMPETITION",
+      "title": "H2H/cumulative championships and lifecycle",
+      "status": "VERIFIED_MECHANISM",
+      "implementationFiles": [
+        "src/server/competition.ts",
+        "src/server/championships.ts",
+        "src/server/lifecycle-processor.ts"
+      ],
+      "tests": [
+        "tests/integration/h2h-finalization.test.ts"
+      ],
+      "acceptanceNote": "Controlled prelock/elapsed-time acceptance is not actual delayed-data chronology."
+    },
+    {
+      "id": "FEATURE-PROVIDERS",
+      "title": "Four-sport professional data integration",
+      "status": "PARTIAL_ORIGINAL_ACCEPTANCE",
+      "implementationFiles": [
+        "src/ingestion/open-data/sources.ts",
+        "src/ingestion/open-data/recurring-competition.ts"
+      ],
+      "tests": [
+        "tests/integration/recurring-competition.test.ts"
+      ],
+      "acceptanceNote": "M5engineering21/21; original16/32; no live60sSLA."
+    },
+    {
+      "id": "FEATURE-SCIENCE",
+      "title": "V9 historical simulator and acceptance",
+      "status": "MECHANICS_VERIFIED_SCIENCE_BLOCKED",
+      "implementationFiles": [
+        "src/simulation/engine.ts",
+        "src/simulation/methodology/acceptance.ts"
+      ],
+      "tests": [
+        "tests/unit/m61-methodology.test.ts"
+      ],
+      "acceptanceNote": "D1\u2013D6 approved;0 acceptedfour-sport cohorts; no officialbaseline."
+    },
+    {
+      "id": "FEATURE-OPERATIONS",
+      "title": "Agent Control Center and bounded controller",
+      "status": "OWNER_PAUSED",
+      "implementationFiles": [
+        "control-center/server.ts",
+        "scripts/automation/development.py"
+      ],
+      "tests": [
+        "tests/automation/test_development.py"
+      ],
+      "acceptanceNote": "Runtime authority requires exact fingerprint; proposed catalogue grants are not executable."
+    }
+  ],
+  "backlog": [
+    {
+      "id": "APP-ROSTER-001",
+      "title": "Explain franchise-wide noncompliance at the affected draft sport",
+      "priority": 0,
+      "type": "CONFIRMED_DIAGNOSTIC_UX",
+      "status": "IMPLEMENTED_TARGETED_VERIFIED",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "The actual violating NFL roster now appears in the backend franchise-wide compliance reason. Existing draft-banner instructions remain unchanged. Legacy roster ownership and data are preserved.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "src/server/rosters.ts",
+          "src/app/leagues/[id]/draft/page.tsx",
+          "tests/integration/roster-compliance.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Backend compliance reason identifies NFL14/5 while NBA draft is blocked.",
+        "Existing draft banner instructions preserved.",
+        "No forced cut, database reset, ownership change or silent capacity override."
+      ],
+      "ownerAction": "No duplicate implementation task is needed. Existing data remediation remains separately owner reviewed.",
+      "executionNeeded": false,
+      "implementationFiles": [
+        "src/rosters/compliance.ts",
+        "src/server/rosters.ts"
+      ],
+      "tests": [
+        "tests/unit/roster-compliance.test.ts",
+        "tests/integration/computer-lineup.test.ts"
+      ],
+      "verificationEvidence": [
+        "reports/product-nba-roster.json",
+        "docs/product/NBA_ROSTER_DIAGNOSIS.md"
+      ],
+      "verificationScope": "Root-reported targeted5 compliance unit cases and5 computer-lineup integration cases; final regression evidence pending.",
+      "ownerAcceptance": "NOT_ASSERTED"
+    },
+    {
+      "id": "APP-LINEUP-002",
+      "title": "Verify automatic lineup assignment fills legal maximum without blocking independent sports",
+      "priority": 0,
+      "type": "REGRESSION",
+      "status": "IMPLEMENTED_TARGETED_VERIFIED",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Capacity-preserving maximum legal matching now replaces sequential computer assignments; explicit locks, shared reserves, IR and unknown positions remain enforced.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "src/rosters/computer-lineup.ts",
+          "tests/unit/computer-lineup.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Adversarial multi-position fixture finds legal maximum matching.",
+        "Shared/IR/game-lock constraints remain authoritative."
+      ],
+      "ownerAction": "No duplicate planner implementation task is needed; include the corrected behavior in final manual acceptance.",
+      "executionNeeded": false,
+      "implementationFiles": [
+        "src/rosters/computer-lineup.ts",
+        "src/server/rosters.ts"
+      ],
+      "tests": [
+        "tests/unit/computer-lineup.test.ts",
+        "tests/integration/computer-lineup.test.ts"
+      ],
+      "verificationEvidence": [
+        "docs/product/NBA_ROSTER_DIAGNOSIS.md",
+        "reports/product-nba-roster.json"
+      ],
+      "verificationScope": "Root-reported11 unit cases including an independent exhaustive64-graph oracle and5 isolated integration cases; final full regression pending.",
+      "ownerAcceptance": "NOT_ASSERTED"
+    },
+    {
+      "id": "APP-DOC-003",
+      "title": "Reconcile stale M4 unresolved-data notes with approved M5 policies",
+      "priority": 1,
+      "type": "CONFIRMED_DOCUMENTATION_DRIFT",
+      "status": "IMPLEMENTED_DOC_REVIEWED",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Root reconciled M4 unresolved notes with specific approved M5 evidence, narrow recurring policies and remaining M6 scientific gates. No test-count claim or data rewrite.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "docs/M4_UNRESOLVED_RULES.md",
+          "docs/M4_ACCEPTANCE_GUIDE.md"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Old no-recovered-file claim replaced with retained provenance/remaining holes.",
+        "Official-time preference and approved observed clocks separated.",
+        "No historical report rewritten as contemporaneous evidence."
+      ],
+      "ownerAction": "No duplicate documentation task is needed; review the updated evidence distinctions in the delivery.",
+      "executionNeeded": false,
+      "implementationFiles": [
+        "docs/M4_UNRESOLVED_RULES.md"
+      ],
+      "verificationEvidence": [
+        "docs/M4_UNRESOLVED_RULES.md"
+      ],
+      "ownerAcceptance": "NOT_ASSERTED"
+    },
+    {
+      "id": "APP-A11Y-004",
+      "title": "Keyboard and focus regression for conditional claims and trade dialogs",
+      "priority": 1,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Existing E2 E checks modal roles and cancellation; keyboard-specific test only covers navigation. Component filename is a proposed path requiring exact-scope validation.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/e2e/ui-refinements.spec.ts",
+          "src/components/waiver-claim-form.tsx"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Tab/ShiftTab remain inside modal; Escape cancels without reservation.",
+        "Focus returns to triggering player; accessible name and error announcement verified."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/e2e/ui-refinements.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "src/components/waiver-claim-form.tsx",
+            "exists": false,
+            "trackedAtAudit": false,
+            "creationRequired": true,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/ui-refinements.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/ui-refinements.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": true,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-AUTH-005",
+      "title": "Exercise password recovery through isolated SMTP fixture",
+      "priority": 1,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Auth implements mail-conditional reset and session revocation; dedicated end-to-end reset evidence not identified in inspected tests.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/e2e/foundation.spec.ts",
+          "tests/integration/auth-recovery.test.ts",
+          "tests/unit/auth-validation.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Expired/reused token rejected; valid reset revokes prior sessions.",
+        "SMTP absent remains clear and does not leak account existence."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/e2e/foundation.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/auth-recovery.test.ts",
+            "exists": false,
+            "trackedAtAudit": false,
+            "creationRequired": true,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/unit/auth-validation.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/foundation.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/foundation.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/auth-recovery.test.ts",
+            "targetExists": false,
+            "creationRequired": true,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/auth-recovery.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-validation.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "/opt/homebrew/bin/node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/unit/auth-validation.test.ts",
+              "--config",
+              "vitest.config.mts",
+              "--configLoader",
+              "runner",
+              "--pool",
+              "forks",
+              "--no-cache",
+              "--no-fs-module-cache",
+              "--no-file-parallelism",
+              "--attachmentsDir",
+              ".agent-output/vitest-attachments"
+            ],
+            "controllerCheckDescriptor": {
+              "kind": "vitest_unit",
+              "path": "tests/unit/auth-validation.test.ts"
+            },
+            "currentControllerProfileSupports": true,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "CURRENT_OFFLINE_CONTROLLER_AFTER_EXACT_GRANT"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": true,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": true,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-COMP-006",
+      "title": "Table-driven odd-team competition/placement acceptance",
+      "priority": 1,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Existing deterministic mechanisms verified; supplement unusual configuration assertion traceability.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/integration/competition.test.ts",
+          "tests/integration/h2h-finalization.test.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "3/5/7-team byes do not fabricate games.",
+        "Same-round placement uses original seed; exact split awards sum."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/integration/competition.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/h2h-finalization.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/unit/competition.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/unit/competition-operations.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/competition.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/competition.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/h2h-finalization.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/h2h-finalization.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "/opt/homebrew/bin/node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/unit/competition.test.ts",
+              "--config",
+              "vitest.config.mts",
+              "--configLoader",
+              "runner",
+              "--pool",
+              "forks",
+              "--no-cache",
+              "--no-fs-module-cache",
+              "--no-file-parallelism",
+              "--attachmentsDir",
+              ".agent-output/vitest-attachments"
+            ],
+            "controllerCheckDescriptor": {
+              "kind": "vitest_unit",
+              "path": "tests/unit/competition.test.ts"
+            },
+            "currentControllerProfileSupports": true,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "CURRENT_OFFLINE_CONTROLLER_AFTER_EXACT_GRANT"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "/opt/homebrew/bin/node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/unit/competition-operations.test.ts",
+              "--config",
+              "vitest.config.mts",
+              "--configLoader",
+              "runner",
+              "--pool",
+              "forks",
+              "--no-cache",
+              "--no-fs-module-cache",
+              "--no-file-parallelism",
+              "--attachmentsDir",
+              ".agent-output/vitest-attachments"
+            ],
+            "controllerCheckDescriptor": {
+              "kind": "vitest_unit",
+              "path": "tests/unit/competition-operations.test.ts"
+            },
+            "currentControllerProfileSupports": true,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "CURRENT_OFFLINE_CONTROLLER_AFTER_EXACT_GRANT"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": true,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-LOCK-007",
+      "title": "Cross-period reschedule and suspended-game temporal regression",
+      "priority": 1,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Approved original-week and operational lock decisions need explicit linked regression packet.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/integration/professional-game-state.test.ts",
+          "tests/integration/lineup-snapshots.test.ts",
+          "tests/unit/operational-game-events.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Original fantasy week persists across postponement.",
+        "Observed earlier lock never unlocks; post-lock mismatch requires audited review."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/integration/professional-game-state.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/lineup-snapshots.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/unit/operational-game-events.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/professional-game-state.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/professional-game-state.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/lineup-snapshots.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/lineup-snapshots.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/operational-game-events.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "/opt/homebrew/bin/node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/unit/operational-game-events.test.ts",
+              "--config",
+              "vitest.config.mts",
+              "--configLoader",
+              "runner",
+              "--pool",
+              "forks",
+              "--no-cache",
+              "--no-fs-module-cache",
+              "--no-file-parallelism",
+              "--attachmentsDir",
+              ".agent-output/vitest-attachments"
+            ],
+            "controllerCheckDescriptor": {
+              "kind": "vitest_unit",
+              "path": "tests/unit/operational-game-events.test.ts"
+            },
+            "currentControllerProfileSupports": true,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "CURRENT_OFFLINE_CONTROLLER_AFTER_EXACT_GRANT"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": true,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-FIN-008",
+      "title": "Concurrent mixed reservation cancellation and settlement property tests",
+      "priority": 1,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Reservations span trades, Vickrey and FAAB; extend joint scenarios without altering prices/rules.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/integration/advanced-trades.test.ts",
+          "tests/integration/salary-auctions.test.ts",
+          "tests/integration/roster-waivers.test.ts",
+          "tests/unit/finance.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Two competing workflows conserve cash/assets.",
+        "Retry adds no extra ledger event; cancelled bids reveal no rival bids."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/integration/advanced-trades.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/salary-auctions.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/roster-waivers.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/unit/finance.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/advanced-trades.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/advanced-trades.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/salary-auctions.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/salary-auctions.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/roster-waivers.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/roster-waivers.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "/opt/homebrew/bin/node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/unit/finance.test.ts",
+              "--config",
+              "vitest.config.mts",
+              "--configLoader",
+              "runner",
+              "--pool",
+              "forks",
+              "--no-cache",
+              "--no-fs-module-cache",
+              "--no-file-parallelism",
+              "--attachmentsDir",
+              ".agent-output/vitest-attachments"
+            ],
+            "controllerCheckDescriptor": {
+              "kind": "vitest_unit",
+              "path": "tests/unit/finance.test.ts"
+            },
+            "currentControllerProfileSupports": true,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "CURRENT_OFFLINE_CONTROLLER_AFTER_EXACT_GRANT"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": true,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-PERF-009",
+      "title": "Preserve populated waiver-query performance guard",
+      "priority": 1,
+      "type": "PERFORMANCE_REGRESSION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Prior final populated acceptance timed out until candidate SQL/planner statistics fixes; retain measured regression.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "scripts/verify-pending-migrations.mjs",
+          "tests/integration/waiver-team-candidates.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Fresh disposable copied schema has planner statistics.",
+        "Actual EXPLAIN ANALYZE timing below unchanged10 s bound.",
+        "All historical/retracted team paths remain candidates."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "scripts/verify-pending-migrations.mjs",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/waiver-team-candidates.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/waiver-team-candidates.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/waiver-team-candidates.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-ACCESS-010",
+      "title": "Commissioner/member permission matrix across server actions",
+      "priority": 1,
+      "type": "SECURITY_REGRESSION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Existing authorization implementation is verified; make requirement-to-assertion coverage explicit, not broad new M7 audit.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/integration/commissioner-audit.test.ts",
+          "tests/integration/league-administration.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Nonmember/member/commissioner controls separately tested.",
+        "Rejected action creates no financial/ownership/audit partial state."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/integration/commissioner-audit.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/league-administration.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/commissioner-audit.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/commissioner-audit.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/league-administration.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/league-administration.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-STATE-011",
+      "title": "Verify N/A versus known zero on player, waiver and recap views",
+      "priority": 1,
+      "type": "READ_MODEL_REGRESSION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Read models distinguish unsupported/unknown; protect against future blanket acquisition ban.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/e2e/professional-data.spec.ts",
+          "tests/e2e/ui-refinements.spec.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Unknown GP/projection/position remains N/A.",
+        "Known unsupported NFL role distinct from unknown eligibility.",
+        "Bench acquisition remains permitted under approved rules."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/e2e/professional-data.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/e2e/ui-refinements.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/unit/ui-refinements.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/professional-data.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/professional-data.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          },
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/ui-refinements.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/ui-refinements.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "/opt/homebrew/bin/node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/unit/ui-refinements.test.ts",
+              "--config",
+              "vitest.config.mts",
+              "--configLoader",
+              "runner",
+              "--pool",
+              "forks",
+              "--no-cache",
+              "--no-fs-module-cache",
+              "--no-file-parallelism",
+              "--attachmentsDir",
+              ".agent-output/vitest-attachments"
+            ],
+            "controllerCheckDescriptor": {
+              "kind": "vitest_unit",
+              "path": "tests/unit/ui-refinements.test.ts"
+            },
+            "currentControllerProfileSupports": true,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "CURRENT_OFFLINE_CONTROLLER_AFTER_EXACT_GRANT"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": true,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": true,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-DRAFT-012",
+      "title": "Reconnect timer/queue and correction-generation journey",
+      "priority": 2,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Existing restart/correction tests provide evidence; add one explicit cross-feature journey if current assertions do not cover it.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/e2e/draft-center.spec.ts",
+          "tests/e2e/draft-corrections.spec.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Restart restores timer and queue order.",
+        "Undo only reversible paused snake last pick; stale timer cannot select."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/e2e/draft-center.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/e2e/draft-corrections.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/draft-center.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/draft-center.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          },
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/draft-corrections.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/draft-corrections.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": true,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-MOBILE-013",
+      "title": "Small-screen tables and zoom acceptance beyond390 px",
+      "priority": 2,
+      "type": "ACCESSIBILITY_REGRESSION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Current inspected E2E tests390px overflow, not all low-width/zoom combinations; defect not asserted.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/e2e/ui-refinements.spec.ts",
+          "src/app/globals.css"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "320 px viewport and200% zoom keep essential actions reachable.",
+        "Horizontal stat table scrolling does not hide primary buttons."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/e2e/ui-refinements.spec.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "src/app/globals.css",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_chromium_e2e",
+            "path": "tests/e2e/ui-refinements.spec.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/playwright/cli.js",
+              "test",
+              "tests/e2e/ui-refinements.spec.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": true,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW",
+            "environment": {
+              "TEST_AUTH_URL": "http://localhost:3101"
+            }
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": true,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-LEAGUE-014",
+      "title": "Creation failure rollback and duplicate-name acceptance packet",
+      "priority": 2,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Original blocker was resolved; preserve reviewable matrix instead of reintroducing expected-count changes.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/integration/league-creation.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "2/4/6/8/10/12 and supported odd counts cover all format axes.",
+        "Failed constraints leave no league/cycle/franchise orphans.",
+        "Duplicate names retain unique slugs."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/integration/league-creation.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/league-creation.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/league-creation.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-SETTINGS-015",
+      "title": "Future settings and finalized historical score visibility",
+      "priority": 2,
+      "type": "TEST_COVERAGE",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Approved immutable-result behavior needs clear manual commissioner packet.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "tests/integration/league-administration.test.ts",
+          "tests/integration/h2h-finalization.test.ts"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Future-cycle settings do not rewrite prior snapshots.",
+        "Post-final source corrections visible in stats but not finalized awards."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "tests/integration/league-administration.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "tests/integration/h2h-finalization.test.ts",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/league-administration.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/league-administration.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          },
+          {
+            "kind": "isolated_postgres_integration",
+            "path": "tests/integration/h2h-finalization.test.ts",
+            "targetExists": true,
+            "creationRequired": false,
+            "argv": [
+              "node",
+              "scripts/run-in-test-environment.mjs",
+              "--isolated-schema",
+              "--",
+              "node",
+              "node_modules/vitest/vitest.mjs",
+              "run",
+              "tests/integration/h2h-finalization.test.ts"
+            ],
+            "controllerCheckDescriptor": null,
+            "currentControllerProfileSupports": false,
+            "isolatedTestDatabaseRequired": true,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_CHECK_NOT_EXECUTED",
+            "executionOwner": "TRUSTED_OWNER_RUNNER_AFTER_SEPARATE_TEST_SCOPE_REVIEW"
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": true,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "APP-ONBOARD-016",
+      "title": "Manual onboarding and first-draft checklist for new league",
+      "priority": 2,
+      "type": "DOCUMENTATION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Manual onboarding can proceed independently of accepted scientific cohorts.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 6,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "docs/M4_ACCEPTANCE_GUIDE.md"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Two-owner public/private join journeys reproducible.",
+        "Upcoming/following labels and source-pending blockers explained.",
+        "Explicit sign-out only; logo preserves authenticated session."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "docs/M4_ACCEPTANCE_GUIDE.md",
+            "exists": true,
+            "trackedAtAudit": true,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "trusted_document_or_evidence_review",
+            "argv": [
+              "git",
+              "diff",
+              "--check",
+              "--",
+              "docs/M4_ACCEPTANCE_GUIDE.md"
+            ],
+            "currentControllerProfileSupports": false,
+            "controllerCheckDescriptor": null,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_TRUSTED_REVIEW_NOT_EXECUTED",
+            "reason": "No assertion-bearing fixed local check has yet been reviewed for this document/research scope; do not admit as an executable controller task."
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": false,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "TRACE-017",
+      "title": "Independently bind master clauses to concrete assertions",
+      "priority": 1,
+      "type": "TRACEABILITY",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Current307-row audit is line-addressed but explicitly distinguishes domain mapping from independent assertion proof.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 8,
+        "high": 20,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "docs/product/requirements.json",
+          "scripts/product_catalogue/reconcile.py"
+        ],
+        "readOnlyDatasets": [
+          {
+            "path": "data/provider_previews/objects/dcb4958917e123722f5437f21d80aea01d6f5e32ab20e604432e383a32be9342",
+            "sha256": "dcb4958917e123722f5437f21d80aea01d6f5e32ab20e604432e383a32be9342"
+          },
+          {
+            "path": "data/provider_previews/objects/0fa5abf9b462a087ecb17f3268ed7233ce9935e95d77be94ad6bac66adf8e281",
+            "sha256": "0fa5abf9b462a087ecb17f3268ed7233ce9935e95d77be94ad6bac66adf8e281"
+          },
+          {
+            "path": "data/provider_previews/objects/97873cab365dfb39286bc1de3ac772fa4b51f09cce52ae5f8317e006cc007f62",
+            "sha256": "97873cab365dfb39286bc1de3ac772fa4b51f09cce52ae5f8317e006cc007f62"
+          },
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/provider_previews/objects/b44f928855750ed16ad92548c1d9a659c263e550fa058839e7da89adec4daa5b",
+            "sha256": "b44f928855750ed16ad92548c1d9a659c263e550fa058839e7da89adec4daa5b"
+          },
+          {
+            "path": "data/provider_previews/objects/f9e48a0280cd217d100b6de1112d38a95209b08683c42bf77bf6c658b7fd8303",
+            "sha256": "f9e48a0280cd217d100b6de1112d38a95209b08683c42bf77bf6c658b7fd8303"
+          },
+          {
+            "path": "data/provider_previews/objects/1e500a538ec45ddbcb58d9789b5494f8db4f25658eafd01d90f2d09600921665",
+            "sha256": "1e500a538ec45ddbcb58d9789b5494f8db4f25658eafd01d90f2d09600921665"
+          },
+          {
+            "path": "data/provider_previews/objects/bda57bcb4f8aae57428979ac4a0f766f67c52c770d85b0e7fcf7237a333704b0",
+            "sha256": "bda57bcb4f8aae57428979ac4a0f766f67c52c770d85b0e7fcf7237a333704b0"
+          },
+          {
+            "path": "data/provider_previews/objects/b4e02a37d99b87e5f76560c78ea7e65be989705057186d686265e882330f4b97",
+            "sha256": "b4e02a37d99b87e5f76560c78ea7e65be989705057186d686265e882330f4b97"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/historical_evidence/proposals/inventory-targets.json",
+            "sha256": "91d5155584bcb7871cb2d2d2f9e09296f71881566d30691b3a29c4cb931985d5"
+          },
+          {
+            "path": "data/historical_evidence/proposals/participation-targets.json",
+            "sha256": "6d9bc0fa935e4dccac6ee52301413d0e613ed0ea7f4fc2dde80fdd9627f5bf21"
+          },
+          {
+            "path": "data/historical_evidence/proposals/shutout-targets.json",
+            "sha256": "c65579405b2d73c1ba6ce65d3c2950d4e4cb7270087244d3df37d1919224655c"
+          },
+          {
+            "path": "data/historical_evidence/proposals/unresolvedAssignments-targets.json",
+            "sha256": "ca268581b46194a9051fce028a64689b81d97c15a6354df10855b5f863279ae6"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/corrected/seed-31.json",
+            "sha256": "abcbf42a806c5af4c44b7981572d8dd48b02596cda2f87c16a7e8c8e9f01fe81"
+          }
+        ],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Each source clause gets reviewed assertion IDs or precise missing test.",
+        "Superseded original defaults link controlling later decision.",
+        "No whole-spec completion inferred from directory names."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "docs/product/requirements.json",
+            "exists": true,
+            "trackedAtAudit": false,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "scripts/product_catalogue/reconcile.py",
+            "exists": true,
+            "trackedAtAudit": false,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "trusted_document_or_evidence_review",
+            "argv": [
+              "git",
+              "diff",
+              "--check",
+              "--",
+              "docs/product/requirements.json",
+              "scripts/product_catalogue/reconcile.py"
+            ],
+            "currentControllerProfileSupports": false,
+            "controllerCheckDescriptor": null,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_TRUSTED_REVIEW_NOT_EXECUTED",
+            "reason": "No assertion-bearing fixed local check has yet been reviewed for this document/research scope; do not admit as an executable controller task."
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": false,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "research",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates.",
+          "Running the full catalogue validator additionally needs all exact listed retained-data grants and its report output path; until reviewed it is a trusted-owner verification command, not an admitted specialist check."
+        ],
+        "readOnlyDatasetsProposed": [
+          {
+            "path": "data/provider_previews/objects/dcb4958917e123722f5437f21d80aea01d6f5e32ab20e604432e383a32be9342",
+            "sha256": "dcb4958917e123722f5437f21d80aea01d6f5e32ab20e604432e383a32be9342"
+          },
+          {
+            "path": "data/provider_previews/objects/0fa5abf9b462a087ecb17f3268ed7233ce9935e95d77be94ad6bac66adf8e281",
+            "sha256": "0fa5abf9b462a087ecb17f3268ed7233ce9935e95d77be94ad6bac66adf8e281"
+          },
+          {
+            "path": "data/provider_previews/objects/97873cab365dfb39286bc1de3ac772fa4b51f09cce52ae5f8317e006cc007f62",
+            "sha256": "97873cab365dfb39286bc1de3ac772fa4b51f09cce52ae5f8317e006cc007f62"
+          },
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/provider_previews/objects/b44f928855750ed16ad92548c1d9a659c263e550fa058839e7da89adec4daa5b",
+            "sha256": "b44f928855750ed16ad92548c1d9a659c263e550fa058839e7da89adec4daa5b"
+          },
+          {
+            "path": "data/provider_previews/objects/f9e48a0280cd217d100b6de1112d38a95209b08683c42bf77bf6c658b7fd8303",
+            "sha256": "f9e48a0280cd217d100b6de1112d38a95209b08683c42bf77bf6c658b7fd8303"
+          },
+          {
+            "path": "data/provider_previews/objects/1e500a538ec45ddbcb58d9789b5494f8db4f25658eafd01d90f2d09600921665",
+            "sha256": "1e500a538ec45ddbcb58d9789b5494f8db4f25658eafd01d90f2d09600921665"
+          },
+          {
+            "path": "data/provider_previews/objects/bda57bcb4f8aae57428979ac4a0f766f67c52c770d85b0e7fcf7237a333704b0",
+            "sha256": "bda57bcb4f8aae57428979ac4a0f766f67c52c770d85b0e7fcf7237a333704b0"
+          },
+          {
+            "path": "data/provider_previews/objects/b4e02a37d99b87e5f76560c78ea7e65be989705057186d686265e882330f4b97",
+            "sha256": "b4e02a37d99b87e5f76560c78ea7e65be989705057186d686265e882330f4b97"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/historical_evidence/proposals/inventory-targets.json",
+            "sha256": "91d5155584bcb7871cb2d2d2f9e09296f71881566d30691b3a29c4cb931985d5"
+          },
+          {
+            "path": "data/historical_evidence/proposals/participation-targets.json",
+            "sha256": "6d9bc0fa935e4dccac6ee52301413d0e613ed0ea7f4fc2dde80fdd9627f5bf21"
+          },
+          {
+            "path": "data/historical_evidence/proposals/shutout-targets.json",
+            "sha256": "c65579405b2d73c1ba6ce65d3c2950d4e4cb7270087244d3df37d1919224655c"
+          },
+          {
+            "path": "data/historical_evidence/proposals/unresolvedAssignments-targets.json",
+            "sha256": "ca268581b46194a9051fce028a64689b81d97c15a6354df10855b5f863279ae6"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/corrected/seed-31.json",
+            "sha256": "abcbf42a806c5af4c44b7981572d8dd48b02596cda2f87c16a7e8c8e9f01fe81"
+          }
+        ],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "M6-TIME-018",
+      "title": "Re-review two NFL accepted completion proofs against clock dictionary",
+      "priority": 0,
+      "type": "SCIENTIFIC_INVESTIGATION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "nflreadr documents time_of_day asUTC; end_clock_time describes game time withoutUTC guarantee. Existing completion compiler uses latter.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 2,
+        "high": 5,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "docs/product/historical-source-review.md",
+          "reports/product-nfl-clock-review.json"
+        ],
+        "readOnlyDatasets": [
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          }
+        ],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Read retained values for two supported final plays.",
+        "Verify UTC semantic proof; ambiguous end_clock_time never mislabeledUTC.",
+        "Propose independent overlay only; preserve accepted original reports."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "docs/product/historical-source-review.md",
+            "exists": true,
+            "trackedAtAudit": false,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          },
+          {
+            "path": "reports/product-nfl-clock-review.json",
+            "exists": false,
+            "trackedAtAudit": false,
+            "creationRequired": true,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "trusted_document_or_evidence_review",
+            "argv": [
+              "git",
+              "diff",
+              "--check",
+              "--",
+              "docs/product/historical-source-review.md",
+              "reports/product-nfl-clock-review.json"
+            ],
+            "currentControllerProfileSupports": false,
+            "controllerCheckDescriptor": null,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_TRUSTED_REVIEW_NOT_EXECUTED",
+            "reason": "No assertion-bearing fixed local check has yet been reviewed for this document/research scope; do not admit as an executable controller task."
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": false,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "research",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates.",
+          "The retained dataset fingerprints are exact proposals only; current parent grants do not automatically include them."
+        ],
+        "readOnlyDatasetsProposed": [
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          }
+        ],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "M6-SOURCE-019",
+      "title": "Bind Retrosheet 2023 independent inventory and appearance proposal",
+      "priority": 1,
+      "type": "METADATA_INVESTIGATION",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "A specific independently published artifact may advance D6/participation but current GitHub/CCBY-only operator cannot fetch it.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 3,
+        "high": 8,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "docs/product/historical-source-proposals.json"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Resolve exact2023 asset links and attribution terms.",
+        "Specify non-name canonical crosswalk source before sampling.",
+        "No UTC-day claim from local completion date."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "docs/product/historical-source-proposals.json",
+            "exists": true,
+            "trackedAtAudit": false,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "trusted_document_or_evidence_review",
+            "argv": [
+              "git",
+              "diff",
+              "--check",
+              "--",
+              "docs/product/historical-source-proposals.json"
+            ],
+            "currentControllerProfileSupports": false,
+            "controllerCheckDescriptor": null,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_TRUSTED_REVIEW_NOT_EXECUTED",
+            "reason": "No assertion-bearing fixed local check has yet been reviewed for this document/research scope; do not admit as an executable controller task."
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": false,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "research",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    },
+    {
+      "id": "RELEASE-020",
+      "title": "Assemble existing-application manual acceptance evidence packet",
+      "priority": 2,
+      "type": "ACCEPTANCE_REVIEW",
+      "status": "PROPOSED_NOT_EXECUTABLE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Existing M4 complete mechanisms do not automatically establish initial public release readiness.",
+      "dependencies": [],
+      "effortHours": {
+        "low": 3,
+        "high": 8,
+        "confidence": "SCOPED_ESTIMATE_NOT_SCHEDULE"
+      },
+      "proposedGrant": {
+        "writablePaths": [
+          "docs/product/manual-acceptance.md"
+        ],
+        "readOnlyDatasets": [],
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "activation": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Fresh isolated normal league, historical league, role access, financial and correction journeys.",
+        "Per-step expected state and reset-free disposable fixture instructions.",
+        "User signoff separate from fixture result."
+      ],
+      "ownerAction": "Review exact candidate grant before unattended admission; ordinary authorized manual maintenance may proceed within existing scope.",
+      "executionReview": {
+        "version": "PROPOSED_EXECUTION_REVIEW_V1",
+        "status": "NOT_ADMITTED_NO_RUNTIME_AUTHORITY",
+        "exactParentTaskId": null,
+        "ownerGrantFingerprint": null,
+        "newExactGrantRequired": true,
+        "writableEntries": [
+          {
+            "path": "docs/product/manual-acceptance.md",
+            "exists": true,
+            "trackedAtAudit": false,
+            "creationRequired": false,
+            "reviewRequiredBeforeAdmission": true,
+            "currentControllerOutputPathSupported": true
+          }
+        ],
+        "checks": [
+          {
+            "kind": "trusted_document_or_evidence_review",
+            "argv": [
+              "git",
+              "diff",
+              "--check",
+              "--",
+              "docs/product/manual-acceptance.md"
+            ],
+            "currentControllerProfileSupports": false,
+            "controllerCheckDescriptor": null,
+            "isolatedTestDatabaseRequired": false,
+            "developmentDatabaseAccessAllowed": false,
+            "browserRequired": false,
+            "networkAllowed": false,
+            "status": "PROPOSED_TRUSTED_REVIEW_NOT_EXECUTED",
+            "reason": "No assertion-bearing fixed local check has yet been reviewed for this document/research scope; do not admit as an executable controller task."
+          }
+        ],
+        "currentControllerProfileSupports": false,
+        "offlinePartialChecksSupported": false,
+        "isolatedTestDatabaseRequired": false,
+        "browserAcceptanceRequired": false,
+        "profileConstraints": {
+          "allowedCurrentCheckKinds": [
+            "python_unittest",
+            "python_script",
+            "node_test",
+            "vitest_unit"
+          ],
+          "databaseCredentialsAvailableToSpecialist": false,
+          "e2eSupportedByCurrentProfile": false,
+          "arbitraryShellAllowed": false,
+          "networkAllowed": false,
+          "developmentDataWritesAllowed": false,
+          "migrationsAllowed": false,
+          "writableScratchOnlyDuringChecks": ".agent-output"
+        },
+        "proposedBudget": {
+          "budgetKind": "implementation",
+          "modelSeconds": 900,
+          "localCheckSeconds": 300,
+          "additionalSpendingUsd": 0,
+          "launchReservations": "Use unchanged shared rolling16-launch ceiling; no new reservation pool or reset."
+        },
+        "acceptanceBoundary": "Offline unit assertions may be a separate bounded phase; they do not satisfy the required database/browser/manual acceptance. No executable task is fabricated from a proposed path/check.",
+        "requiredOwnerReview": [
+          "Confirm exact changed files and explicit file-creation entries.",
+          "Bind an exact approved parent/file/data/check/budget grant before admission.",
+          "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
+          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+        ],
+        "readOnlyDatasetsProposed": [],
+        "currentControllerOutputPathsSupported": true
+      }
+    }
+  ],
+  "investigations": [
+    {
+      "id": "INV-SRC-RETRO-2023",
+      "title": "Retrosheet 2023 regular-season game logs and event records",
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "sourceProposalId": "SRC-RETRO-2023",
+      "dependencies": [],
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified."
+    },
+    {
+      "id": "INV-SRC-NHL-SO-2024",
+      "title": "NHL 2023\u201324 explicit credited-shutout product inspection",
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "sourceProposalId": "SRC-NHL-SO-2024",
+      "dependencies": [],
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified."
+    },
+    {
+      "id": "INV-SRC-NHL-END-2024",
+      "title": "NHL official static game-summary metadata/rights review",
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "sourceProposalId": "SRC-NHL-END-2024",
+      "dependencies": [],
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified."
+    },
+    {
+      "id": "INV-SRC-NFL-CLOCK-2023",
+      "title": "nflverse retained PBP clock semantics review",
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "sourceProposalId": "SRC-NFL-CLOCK-2023",
+      "dependencies": [],
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified."
+    },
+    {
+      "id": "INV-SRC-NBA-TERMINAL-2024",
+      "title": "NBA final missing clock and roster exceptions",
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "sourceProposalId": "SRC-NBA-TERMINAL-2024",
+      "dependencies": [],
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified."
+    },
+    {
+      "id": "INV-TRACE",
+      "title": "Clause-to-assertion independent traceability",
+      "status": "OPEN_INTERNAL_REVIEW",
+      "dependencies": [],
+      "ownerAction": null
+    },
+    {
+      "id": "INV-NBA-ROSTER",
+      "title": "Franchise-wide NFL14/5 blocksNBApick11; preserve legacy data",
+      "status": "DIAGNOSED_INTERNAL",
+      "dependencies": [],
+      "ownerAction": "No destructive repair inferred; root verifies optimizer/diagnostic fixes."
+    },
+    {
+      "id": "INV-SRC-NHL-INVENTORY-2024",
+      "title": "Hockey-Reference 2023\u201324 regular-season game-log metadata review",
+      "status": "METADATA_ACCESS_DENIED_NO_DATA_RETRIEVAL",
+      "sourceProposalId": "SRC-NHL-INVENTORY-2024",
+      "dependencies": [],
+      "ownerAction": "Provide publisher permission or accessible primary documentation; continue unrelated application work."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-V9",
+      "title": "All 56 V9 weights fixed",
+      "status": "APPROVED",
+      "reference": "docs/M4_MASTER_SPECIFICATION.md",
+      "ownerAction": "None; preserve."
+    },
+    {
+      "id": "DEC-D1-D6",
+      "title": "Frozen historical approximation policies",
+      "status": "APPROVED",
+      "reference": "docs/M6_APPROVED_METHODOLOGY.md",
+      "ownerAction": "Do not request repeat policy approval."
+    },
+    {
+      "id": "DEC-WEEK",
+      "title": "Postponements retain original fantasy week",
+      "status": "APPROVED",
+      "reference": "docs/M4_MASTER_SPECIFICATION.md",
+      "ownerAction": "None."
+    },
+    {
+      "id": "DEC-SCIENCE",
+      "title": "Accept comparable historical cohort evidence",
+      "status": "PENDING",
+      "reference": "docs/M6_MASTER_CHECKLIST.md",
+      "ownerAction": "Review new facts and independent acceptance only after verification."
+    },
+    {
+      "id": "DEC-SOURCE",
+      "title": "Approve exact new source/product/season/purpose",
+      "status": "PENDING_EXACT_PROPOSAL",
+      "reference": "docs/product/historical-source-proposals.json",
+      "ownerAction": "Metadata review is current research authority; acquisition requires exact whitelist."
+    },
+    {
+      "id": "DEC-ACTIVATE",
+      "title": "Final controller activation",
+      "status": "NOT_AUTHORIZED_THIS_TASK",
+      "reference": "docs/automation/HANDOFF.md",
+      "ownerAction": "Root prepares one consolidated unchanged-fingerprint proposal after final verification."
+    },
+    {
+      "id": "DEC-LATER",
+      "title": "V10/contracts/M7",
+      "status": "UNAUTHORIZED",
+      "reference": "docs/MASTER_ROADMAP.md",
+      "ownerAction": "Separate explicit scope required."
+    }
+  ],
+  "releases": [
+    {
+      "id": "RELEASE-MANUAL",
+      "title": "Existing application candidate/manual QA",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLIC_RELEASE",
+      "dependencies": [
+        "APP-ROSTER-001",
+        "APP-LINEUP-002"
+      ],
+      "criteria": [
+        "REL-01",
+        "REL-02",
+        "REL-03",
+        "REL-04",
+        "REL-05",
+        "REL-06"
+      ]
+    },
+    {
+      "id": "M7-ORIGINAL",
+      "title": "Original M7 production hardening/deployment",
+      "status": "UNAUTHORIZED",
+      "dependencies": [],
+      "criteria": []
+    }
+  ],
+  "releaseCriteria": [
+    {
+      "id": "REL-01",
+      "title": "Existing gameplay regression",
+      "status": "LATEST_CHECKPOINT_VERIFIED",
+      "requiredEvidence": [
+        "docs/M4_COMPLETION_REPORT.md",
+        "docs/M5_ENGINEERING_CLOSURE_COMPLETION_REPORT.md"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "id": "REL-02",
+      "title": "Exact production-like fixture and performance packet",
+      "status": "REVALIDATE_AT_CANDIDATE",
+      "requiredEvidence": [
+        "Normal/shuffled isolatedDB,standard/restart/four-sport populated browser reports; actual timings"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "id": "REL-03",
+      "title": "Permission and source coverage disclosure",
+      "status": "PARTIAL",
+      "requiredEvidence": [
+        "Provider/product/season rights; freshness unknowns and operationalclock labels"
+      ],
+      "ownerDecisionRequired": false
+    },
+    {
+      "id": "REL-04",
+      "title": "Independent user manual acceptance",
+      "status": "NOT_ASSERTED",
+      "requiredEvidence": [
+        "Owner walkthrough signoff with issues and retest receipt"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "id": "REL-05",
+      "title": "Scientific baseline claims",
+      "status": "BLOCKED_IF_CLAIMED",
+      "requiredEvidence": [
+        "AcceptedD6inventory,D1UTCcompletion,participation/categorycoverage,cohortacceptance,seeduncertainty"
+      ],
+      "ownerDecisionRequired": true
+    },
+    {
+      "id": "REL-06",
+      "title": "M7 deployment and release",
+      "status": "UNAUTHORIZED",
+      "requiredEvidence": [
+        "Separately approved originalM7scope,security/accessibility/performance/recovery/deployment gates"
+      ],
+      "ownerDecisionRequired": true
+    }
+  ],
+  "dependencyEdges": [
+    {
+      "from": "HIST-INVENTORY-2023",
+      "to": "COHORT-ACCEPTANCE",
+      "reason": "D6 independent regular membership"
+    },
+    {
+      "from": "HIST-COMPLETION-2023",
+      "to": "COHORT-ACCEPTANCE",
+      "reason": "D1 modeled knowledge floor"
+    },
+    {
+      "from": "HIST-PARTICIPATION-2023",
+      "to": "COHORT-ACCEPTANCE",
+      "reason": "Explicit terminal participation"
+    },
+    {
+      "from": "HIST-NHL-SHUTOUT-2023",
+      "to": "COHORT-ACCEPTANCE",
+      "reason": "Complete V9 goalie vector"
+    },
+    {
+      "from": "COHORT-ACCEPTANCE",
+      "to": "M63-01",
+      "reason": "Run unchanged V9 only after accepted cohort"
+    },
+    {
+      "from": "M63-01",
+      "to": "M63-02",
+      "reason": "Measured seed uncertainty before balance claim"
+    },
+    {
+      "from": "APP-ROSTER-001",
+      "to": "RELEASE-MANUAL",
+      "reason": "Explain actual manual blocker"
+    },
+    {
+      "from": "APP-LINEUP-002",
+      "to": "RELEASE-MANUAL",
+      "reason": "Verify correct lineup optimizer"
+    }
+  ],
+  "sourceProposals": [
+    {
+      "id": "SRC-RETRO-2023",
+      "title": "Retrosheet 2023 regular-season game logs and event records",
+      "provider": "Retrosheet",
+      "season": 2023,
+      "purpose": [
+        "INVENTORY",
+        "PARTICIPATION",
+        "LOCAL_RESUMPTION_DATE"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://www.retrosheet.org/gamelogs/index.html",
+        "https://www.retrosheet.org/gamelogs/glfields.txt",
+        "https://www.retrosheet.org/game.htm",
+        "https://www.retrosheet.org/eventfile.htm",
+        "https://www.retrosheet.org/notice.txt"
+      ],
+      "verifiedDocumentationFields": [
+        "game date, doubleheader number, home/away teams, scores",
+        "field14 resumed-game completion date/local date semantics",
+        "start/sub player IDs and positions; field161 acquisition completeness"
+      ],
+      "rights": {
+        "status": "PRIMARY_NOTICE_VERIFIED_ATTRIBUTION_REQUIRED",
+        "license": "Retrosheet notice; not CC BY assumption",
+        "notice": "https://www.retrosheet.org/notice.txt"
+      },
+      "lineage": "Independent Retrosheet publication; compare underlying source/account provenance before accepting D6 independence.",
+      "expectedCoverage": "Candidate2430 MLBinventory keys and subset7565 MLBassignments; no quantified successful match yet.",
+      "remainingUnknowns": [
+        "Exact2023 asset URL/hash/size not inspected",
+        "Retrosheet\u2194MLBAM ID bridge not verified",
+        "Complete game coverage and zero-appearance category proof unknown",
+        "Local dates do not resolve MLB3 missingUTCdays alone"
+      ],
+      "permissionNeeded": [
+        "New domain and attribution-license adapter not in existing GitHub/CCBYoperator",
+        "No download authorization in this proposal",
+        "Metadata5pages max512KiB/page,10HTTP including redirects, no annualZIP fetch"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NHL-SO-2024",
+      "title": "NHL 2023\u201324 explicit credited-shutout product inspection",
+      "provider": "SportsDataverse",
+      "season": 2023,
+      "purpose": [
+        "SHUTOUT_CREDIT"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_goalie_boxscores",
+        "https://raw.githubusercontent.com/sportsdataverse/sportsdataverse-data/main/README.md"
+      ],
+      "verifiedDocumentationFields": [
+        "Product family is documented; exact2024 asset field/credit semantics NOT yet verified"
+      ],
+      "rights": {
+        "status": "README_DATA_BADGE_CC_BY_4_0_VERIFIED",
+        "scope": "New season/purpose still unapproved; publisher data claim not a direct league API license"
+      },
+      "lineage": "NHL upstream via SD; same-upstream cannot close independent inventory just by new artifact.",
+      "expectedCoverage": "53correctedcomponents targeted, distinct native goalie/game keys must be deduplicated before acquisition budget.",
+      "remainingUnknowns": [
+        "Does2024 retained/release schema expose explicit official shutout credit?",
+        "Distinguish player game credit from cumulative season shutouts/teamGA0",
+        "Asset ID/hash/size and source revision semantics"
+      ],
+      "permissionNeeded": [
+        "Only release metadata/schema-documentation inspection;8HTTP,max2MiB total, GitHub/raw doc hosts only",
+        "No data download or NHL API activation"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NHL-END-2024",
+      "title": "NHL official static game-summary metadata/rights review",
+      "provider": "NHL",
+      "season": 2023,
+      "purpose": [
+        "COMPLETION_UTC_DAY",
+        "SHUTOUT_CREDIT"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://www.nhl.com/scores/htmlreports/20232024/GS020001.HTM"
+      ],
+      "verifiedDocumentationFields": [
+        "Retained52summaries already prove explicit date/end timezone with unique clock interpretation",
+        "Sole-goalie context is not explicit credited-shutout field"
+      ],
+      "rights": {
+        "status": "AUTOMATED_RETRIEVAL_PERMISSION_UNRESOLVED",
+        "license": null
+      },
+      "lineage": "Official NHL published report; direct publisher does not establish machine-use authorization.",
+      "expectedCoverage": "1260 missing NHL completion days; projected closure unknown;53 SO remains distinct.",
+      "remainingUnknowns": [
+        "Automation/retention permission",
+        "53 SO exact credit evidence absent",
+        "Cancellation/resumption and ambiguous12h clocks require per-game validation"
+      ],
+      "permissionNeeded": [
+        "Research permission/terms metadata only; no bulk1260report crawl",
+        "No restricted API; separately approved exact report subset required"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NFL-CLOCK-2023",
+      "title": "nflverse retained PBP clock semantics review",
+      "provider": "nflverse",
+      "season": 2023,
+      "purpose": [
+        "COMPLETION_UTC_DAY",
+        "PARTICIPATION"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+        "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md"
+      ],
+      "verifiedDocumentationFields": [
+        "time_of_day UTC HH:MM:SS",
+        "end_clock_time game time at end of play (UTC not asserted)",
+        "game_id,season_type,player actors"
+      ],
+      "rights": {
+        "status": "CC_BY_4_0_PRIMARY_LICENSE_VERIFIED",
+        "scope": "Retained2023 object read only; no additional asset retrieval"
+      },
+      "lineage": "NFL source via nflverse; games already matched independent official record-book inventory.",
+      "expectedCoverage": "627 NFL unresolved assignments and270 missing completion days; do not manufacturezero-snapDNP.",
+      "remainingUnknowns": [
+        "Terminal event UTCdate for untimed/sparse games",
+        "Whether end_clock_time values support accepted2 proofs",
+        "Player actor absence not category-completeDNP"
+      ],
+      "permissionNeeded": [
+        "Existing retainedbytes only; no new access required for read-only investigation"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NBA-TERMINAL-2024",
+      "title": "NBA final missing clock and roster exceptions",
+      "provider": "SportsDataverse",
+      "season": 2023,
+      "purpose": [
+        "COMPLETION_UTC_DAY",
+        "PARTICIPATION"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_pbp",
+        "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_game_rosters"
+      ],
+      "verifiedDocumentationFields": [
+        "Retained PBP wallclock/type/score, roster actors, explicit box minutes/DNP where present"
+      ],
+      "rights": {
+        "status": "RETAINED_CC_BY_4_0_SCOPE_ONLY"
+      },
+      "lineage": "ESPN-derived game rows, canonical NBA Stats inventory independently compared to ESPN V5.",
+      "expectedCoverage": "1 missinggame401585363;2501 unresolvedNBA assignments; terminalPDF95\u2013118 has no endclock.",
+      "remainingUnknowns": [
+        "Truly terminal wallclock absent for exceptional game",
+        "Crosswalk ambiguity/retraction and category completeness"
+      ],
+      "permissionNeeded": [
+        "Read retainedobjects; new product/schema acquisition only separately approved"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NHL-INVENTORY-2024",
+      "title": "Hockey-Reference 2023\u201324 regular-season game-log metadata review",
+      "provider": "Sports Reference / Hockey-Reference",
+      "season": 2023,
+      "purpose": [
+        "INDEPENDENT_INVENTORY"
+      ],
+      "status": "METADATA_ACCESS_DENIED_NO_DATA_RETRIEVAL",
+      "urls": [
+        "https://www.hockey-reference.com/leagues/NHL_2024_games.html",
+        "https://www.hockey-reference.com/about/",
+        "https://www.sports-reference.com/data_use.html"
+      ],
+      "verifiedDocumentationFields": [],
+      "rights": {
+        "status": "UNVERIFIED_403_NO_BYPASS",
+        "license": null
+      },
+      "lineage": "Candidate independent publication; upstream provenance and whether it satisfies approved D6 remain unverified.",
+      "expectedCoverage": "Potential comparison for 1,312 NHL canonical regular-season games; zero successful comparisons claimed.",
+      "remainingUnknowns": [
+        "Current terms returned403 to documentation browser",
+        "Exact fields/phase exclusions/source attribution/export permission",
+        "Native game IDs versus date/team crosswalk and postponement handling"
+      ],
+      "permissionNeeded": [
+        "Obtain accessible primary terms or written publisher permission first.",
+        "Do not bypass403, scrape the season page or activate restricted endpoints.",
+        "Exact product/season/purpose manifest only after permitted schema sample and rights review."
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Provide publisher permission or accessible primary documentation; continue unrelated application work.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_ACCESS_DENIED",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    }
+  ],
+  "limitations": [
+    "Requirements matrix is361 line-addressed rows, not307 independently accepted features.",
+    "Historical source proposals have zero new data requests and no executable manifests.",
+    "Effort ranges are provisional scope estimates; external licensing/time unknown.",
+    "Original185 M4 acceptance scenarios not recovered verbatim.",
+    "Public catalogue stores repo-relative paths/source metadata only; no raw conversations/auth/DBcredentials."
+  ],
+  "currentOwnerSpecification": "docs/product/PRODUCT_OWNER_CONTINUATION_SPEC.md",
+  "currentOwnerSections": 38
+}

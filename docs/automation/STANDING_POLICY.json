@@ -56,5 +56,13 @@
   ],
   "approvedEvidenceHandoffFingerprints": [],
   "maxAuthorizationSeconds": 604800,
-  "approvedEvidenceHandoffBindings": []
+  "approvedEvidenceHandoffBindings": [],
+  "productManagement": {
+    "maxPlannerStagesPerCycle": 1,
+    "maxPlanAttemptsPerRequest": 3,
+    "plannerTimeoutSeconds": 180,
+    "maxSourceBytes": 131072,
+    "metadataPollingUsesInference": false,
+    "plannerCanGrantAuthority": false
+  }
 }

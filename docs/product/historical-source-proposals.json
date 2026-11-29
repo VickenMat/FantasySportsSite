@@ -1,0 +1,287 @@
+{
+  "version": "PRODUCT_SOURCE_PROPOSALS_V1",
+  "executableManifests": [],
+  "proposals": [
+    {
+      "id": "SRC-RETRO-2023",
+      "title": "Retrosheet 2023 regular-season game logs and event records",
+      "provider": "Retrosheet",
+      "season": 2023,
+      "purpose": [
+        "INVENTORY",
+        "PARTICIPATION",
+        "LOCAL_RESUMPTION_DATE"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://www.retrosheet.org/gamelogs/index.html",
+        "https://www.retrosheet.org/gamelogs/glfields.txt",
+        "https://www.retrosheet.org/game.htm",
+        "https://www.retrosheet.org/eventfile.htm",
+        "https://www.retrosheet.org/notice.txt"
+      ],
+      "verifiedDocumentationFields": [
+        "game date, doubleheader number, home/away teams, scores",
+        "field14 resumed-game completion date/local date semantics",
+        "start/sub player IDs and positions; field161 acquisition completeness"
+      ],
+      "rights": {
+        "status": "PRIMARY_NOTICE_VERIFIED_ATTRIBUTION_REQUIRED",
+        "license": "Retrosheet notice; not CC BY assumption",
+        "notice": "https://www.retrosheet.org/notice.txt"
+      },
+      "lineage": "Independent Retrosheet publication; compare underlying source/account provenance before accepting D6 independence.",
+      "expectedCoverage": "Candidate2430 MLBinventory keys and subset7565 MLBassignments; no quantified successful match yet.",
+      "remainingUnknowns": [
+        "Exact2023 asset URL/hash/size not inspected",
+        "Retrosheet\u2194MLBAM ID bridge not verified",
+        "Complete game coverage and zero-appearance category proof unknown",
+        "Local dates do not resolve MLB3 missingUTCdays alone"
+      ],
+      "permissionNeeded": [
+        "New domain and attribution-license adapter not in existing GitHub/CCBYoperator",
+        "No download authorization in this proposal",
+        "Metadata5pages max512KiB/page,10HTTP including redirects, no annualZIP fetch"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NHL-SO-2024",
+      "title": "NHL 2023\u201324 explicit credited-shutout product inspection",
+      "provider": "SportsDataverse",
+      "season": 2023,
+      "purpose": [
+        "SHUTOUT_CREDIT"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/nhl_goalie_boxscores",
+        "https://raw.githubusercontent.com/sportsdataverse/sportsdataverse-data/main/README.md"
+      ],
+      "verifiedDocumentationFields": [
+        "Product family is documented; exact2024 asset field/credit semantics NOT yet verified"
+      ],
+      "rights": {
+        "status": "README_DATA_BADGE_CC_BY_4_0_VERIFIED",
+        "scope": "New season/purpose still unapproved; publisher data claim not a direct league API license"
+      },
+      "lineage": "NHL upstream via SD; same-upstream cannot close independent inventory just by new artifact.",
+      "expectedCoverage": "53correctedcomponents targeted, distinct native goalie/game keys must be deduplicated before acquisition budget.",
+      "remainingUnknowns": [
+        "Does2024 retained/release schema expose explicit official shutout credit?",
+        "Distinguish player game credit from cumulative season shutouts/teamGA0",
+        "Asset ID/hash/size and source revision semantics"
+      ],
+      "permissionNeeded": [
+        "Only release metadata/schema-documentation inspection;8HTTP,max2MiB total, GitHub/raw doc hosts only",
+        "No data download or NHL API activation"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NHL-END-2024",
+      "title": "NHL official static game-summary metadata/rights review",
+      "provider": "NHL",
+      "season": 2023,
+      "purpose": [
+        "COMPLETION_UTC_DAY",
+        "SHUTOUT_CREDIT"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://www.nhl.com/scores/htmlreports/20232024/GS020001.HTM"
+      ],
+      "verifiedDocumentationFields": [
+        "Retained52summaries already prove explicit date/end timezone with unique clock interpretation",
+        "Sole-goalie context is not explicit credited-shutout field"
+      ],
+      "rights": {
+        "status": "AUTOMATED_RETRIEVAL_PERMISSION_UNRESOLVED",
+        "license": null
+      },
+      "lineage": "Official NHL published report; direct publisher does not establish machine-use authorization.",
+      "expectedCoverage": "1260 missing NHL completion days; projected closure unknown;53 SO remains distinct.",
+      "remainingUnknowns": [
+        "Automation/retention permission",
+        "53 SO exact credit evidence absent",
+        "Cancellation/resumption and ambiguous12h clocks require per-game validation"
+      ],
+      "permissionNeeded": [
+        "Research permission/terms metadata only; no bulk1260report crawl",
+        "No restricted API; separately approved exact report subset required"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NFL-CLOCK-2023",
+      "title": "nflverse retained PBP clock semantics review",
+      "provider": "nflverse",
+      "season": 2023,
+      "purpose": [
+        "COMPLETION_UTC_DAY",
+        "PARTICIPATION"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+        "https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md"
+      ],
+      "verifiedDocumentationFields": [
+        "time_of_day UTC HH:MM:SS",
+        "end_clock_time game time at end of play (UTC not asserted)",
+        "game_id,season_type,player actors"
+      ],
+      "rights": {
+        "status": "CC_BY_4_0_PRIMARY_LICENSE_VERIFIED",
+        "scope": "Retained2023 object read only; no additional asset retrieval"
+      },
+      "lineage": "NFL source via nflverse; games already matched independent official record-book inventory.",
+      "expectedCoverage": "627 NFL unresolved assignments and270 missing completion days; do not manufacturezero-snapDNP.",
+      "remainingUnknowns": [
+        "Terminal event UTCdate for untimed/sparse games",
+        "Whether end_clock_time values support accepted2 proofs",
+        "Player actor absence not category-completeDNP"
+      ],
+      "permissionNeeded": [
+        "Existing retainedbytes only; no new access required for read-only investigation"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NBA-TERMINAL-2024",
+      "title": "NBA final missing clock and roster exceptions",
+      "provider": "SportsDataverse",
+      "season": 2023,
+      "purpose": [
+        "COMPLETION_UTC_DAY",
+        "PARTICIPATION"
+      ],
+      "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
+      "urls": [
+        "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_pbp",
+        "https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_nba_game_rosters"
+      ],
+      "verifiedDocumentationFields": [
+        "Retained PBP wallclock/type/score, roster actors, explicit box minutes/DNP where present"
+      ],
+      "rights": {
+        "status": "RETAINED_CC_BY_4_0_SCOPE_ONLY"
+      },
+      "lineage": "ESPN-derived game rows, canonical NBA Stats inventory independently compared to ESPN V5.",
+      "expectedCoverage": "1 missinggame401585363;2501 unresolvedNBA assignments; terminalPDF95\u2013118 has no endclock.",
+      "remainingUnknowns": [
+        "Truly terminal wallclock absent for exceptional game",
+        "Crosswalk ambiguity/retraction and category completeness"
+      ],
+      "permissionNeeded": [
+        "Read retainedobjects; new product/schema acquisition only separately approved"
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Review bounded metadata/schema/crosswalk plan; approve a separate exact retrieval manifest only after source/license/field semantics are verified.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_REVIEWED_PARTIAL_FIELDS",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    },
+    {
+      "id": "SRC-NHL-INVENTORY-2024",
+      "title": "Hockey-Reference 2023\u201324 regular-season game-log metadata review",
+      "provider": "Sports Reference / Hockey-Reference",
+      "season": 2023,
+      "purpose": [
+        "INDEPENDENT_INVENTORY"
+      ],
+      "status": "METADATA_ACCESS_DENIED_NO_DATA_RETRIEVAL",
+      "urls": [
+        "https://www.hockey-reference.com/leagues/NHL_2024_games.html",
+        "https://www.hockey-reference.com/about/",
+        "https://www.sports-reference.com/data_use.html"
+      ],
+      "verifiedDocumentationFields": [],
+      "rights": {
+        "status": "UNVERIFIED_403_NO_BYPASS",
+        "license": null
+      },
+      "lineage": "Candidate independent publication; upstream provenance and whether it satisfies approved D6 remain unverified.",
+      "expectedCoverage": "Potential comparison for 1,312 NHL canonical regular-season games; zero successful comparisons claimed.",
+      "remainingUnknowns": [
+        "Current terms returned403 to documentation browser",
+        "Exact fields/phase exclusions/source attribution/export permission",
+        "Native game IDs versus date/team crosswalk and postponement handling"
+      ],
+      "permissionNeeded": [
+        "Obtain accessible primary terms or written publisher permission first.",
+        "Do not bypass403, scrape the season page or activate restricted endpoints.",
+        "Exact product/season/purpose manifest only after permitted schema sample and rights review."
+      ],
+      "executableManifest": null,
+      "networkDatasetRequests": 0,
+      "ownerAction": "Provide publisher permission or accessible primary documentation; continue unrelated application work.",
+      "metadataReviewedOn": "2026-11-28",
+      "reviewStage": "PRIMARY_METADATA_ACCESS_DENIED",
+      "acquisitionAuthority": {
+        "executable": false,
+        "exactManifestFingerprint": null,
+        "standingWhitelistApproved": false,
+        "newDatasetRequests": 0,
+        "currentOfflineSpecialistNetworking": false,
+        "reason": "Reviewed documentation/retained evidence is not an executable download schema, product permission or controller dataset handoff."
+      }
+    }
+  ]
+}

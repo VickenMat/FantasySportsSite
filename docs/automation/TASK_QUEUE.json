@@ -629,9 +629,10 @@
           "enable_writable_execution",
           "enable_subtask_creation",
           "enable_service_recovery",
-          "enable_historical_acquisition"
+          "enable_historical_acquisition",
+          "enable_product_management"
         ],
-        "target_fingerprint": "4f9789b28418be5a4cf9e84d8b6a712c060c0a9ef576472a727dcb9c362776b6",
+        "target_fingerprint": "c1aacb7cbcb0435c10822f1cce02d470116eaa6c234d69ac9e6720dc0392d4ad",
         "approval_id": "DEV-EXPANSION-001"
       },
       "execution_kind": "implementation_handoff",

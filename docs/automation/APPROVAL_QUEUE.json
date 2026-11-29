@@ -58,7 +58,7 @@
     },
     {
       "id": "DEV-EXPANSION-001",
-      "exact_proposed_action": "Approve the exact expanded standing development policy, inherited bounded subtasks, verified supervisor recovery and fixed approved-manifest acquisition operator",
+      "exact_proposed_action": "Approve the consolidated exact standing development policy, inherited bounded subtasks, verified supervisor recovery, fixed approved-manifest acquisition and bounded Product Management analysis/intake; owner pause remains in force until explicit resume",
       "why_approval_required": "Implementation is approved; expanded runtime security authority remains separately gated",
       "alternatives": [
         "Keep owner pause and existing records",
@@ -73,14 +73,15 @@
         "Shared provider request budget and immutable evidence storage",
         "Existing development launchd label"
       ],
-      "target_fingerprint": "4f9789b28418be5a4cf9e84d8b6a712c060c0a9ef576472a727dcb9c362776b6",
-      "task_fingerprint": "b82d47a4e34e6f1143d68416eb7b00687b52753dfcbe2a5eb5080d25895e0497",
+      "target_fingerprint": "c1aacb7cbcb0435c10822f1cce02d470116eaa6c234d69ac9e6720dc0392d4ad",
+      "task_fingerprint": "e2496d08a53a2ba763b74e4482024dd57a3234ac80b835b115fd2887b76d8618",
       "scope": [
         "enable_unattended",
         "enable_writable_execution",
         "enable_subtask_creation",
         "enable_service_recovery",
-        "enable_historical_acquisition"
+        "enable_historical_acquisition",
+        "enable_product_management"
       ],
       "expires_at": null,
       "status": "pending",

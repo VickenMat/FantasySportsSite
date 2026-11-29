@@ -33,7 +33,11 @@ export function assessRosterCompliance(entries: readonly ComplianceEntry[], limi
   for (const [rosterId, limit] of limits.sportBenchSlots) {
     const count = entries.filter((entry) => entry.rosterId === rosterId && entry.slot === "BENCH").length;
     violationCount += Math.max(0, count - limit);
-    if (count > limit) reasons.push(`Sport roster ${rosterId} uses ${count}/${limit} bench slots.`);
+    if (count > limit) {
+      const sports = [...new Set(entries.filter(entry => entry.rosterId === rosterId).map(entry => entry.sport))];
+      const label = sports.length === 1 ? sports[0] : "mixed sport";
+      reasons.push(`Sport roster ${label} (${rosterId}) uses ${count}/${limit} bench slots.`);
+    }
   }
 
   let state: RosterComplianceState = "COMPLIANT";

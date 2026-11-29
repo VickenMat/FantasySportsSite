@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-29T00:30:04.329156+00:00",
+  "ownerPaused": true,
+  "controlPreserved": true,
+  "lifecyclePreserved": true,
+  "stateExactlyPreserved": true,
+  "reservationsPreserved": true,
+  "reservationTimestampsRetained": 16,
+  "taskRecordsPreserved": true,
+  "taskCount": 9,
+  "priorHumanApprovalPreserved": true,
+  "expandedArmed": false,
+  "priorArmedReceiptPreserved": true,
+  "priorInstallationReceiptPreserved": true,
+  "frozenArtifactsVerified": 66,
+  "frozenArtifactsUnchanged": true,
+  "worktreesRetained": 6,
+  "finalPendingReview": {
+    "id": "DEV-EXPANSION-001",
+    "targetFingerprint": "c1aacb7cbcb0435c10822f1cce02d470116eaa6c234d69ac9e6720dc0392d4ad",
+    "taskFingerprint": "e2496d08a53a2ba763b74e4482024dd57a3234ac80b835b115fd2887b76d8618",
+    "scopes": [
+      "enable_unattended",
+      "enable_writable_execution",
+      "enable_subtask_creation",
+      "enable_service_recovery",
+      "enable_historical_acquisition",
+      "enable_product_management"
+    ],
+    "status": "pending",
+    "humanDecision": null,
+    "expiresAt": null
+  },
+  "priorPendingTargetsArchived": true,
+  "activeManagedTaskRecords": 0
+}

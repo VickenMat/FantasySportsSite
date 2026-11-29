@@ -82,24 +82,29 @@ def authorize_child(engine,task):
  return task['development']
 
 def create(engine,parent_id,spec):
+ from standing_activation import owner
+ owner()
+ with engine.lock():return _create_locked(engine,parent_id,spec)
+
+def _create_locked(engine,parent_id,spec,product_binding=None):
  from standing_activation import verify_subtasks,owner
  owner()
- with engine.lock():
-  grant=verify_subtasks(engine);state=engine.state();parent=next((t for t in engine.queue()['tasks'] if t['id']==parent_id),None)
-  if not parent:raise SafetyError('Unknown parent.')
-  task=validate_child(engine,parent,spec,authorization_fingerprint=grant['target_fingerprint']);existing=state.get('derived_tasks',{}).get(task['id'])
-  if existing:
-   if existing['subtask']['semantic_fingerprint']!=task['subtask']['semantic_fingerprint']:raise SafetyError('Deterministic identifier collision; no task replaced.')
-   return {'task':existing,'deduplicated':True,'modelCalled':False}
-  assert_admission(engine,parent,state)
-  if len(children(engine,parent_id))>=LIMITS['maxChildrenPerParent'] or len(engine.queue()['tasks'])>=LIMITS['maxQueueTasks']:raise SafetyError('Lifetime derived count/queue ceiling reached.')
-  if any(state['tasks'].get(t['id'],t).get('status') in {'failed','blocked','interrupted'} for t in children(engine,parent_id)):raise SafetyError('Failed child evidence requires review; no replacement task.')
-  candidate=copy.deepcopy(engine.queue());candidate['tasks'].append(task);validate_queue(candidate)
-  state.setdefault('family_local_baselines',{}).setdefault(parent_id,sum(state['tasks'].get(t['id'],t).get('attempt_count',0) for t in [parent,*children(engine,parent_id)])*2*parent['development']['test_seconds'])
-  task['status']='ready';state.setdefault('derived_tasks',{})[task['id']]=task
-  state.setdefault('subtask_events',[]).extend([{'at':stamp(),'event':event,'taskId':task['id'],'parentId':parent_id,'authorizationFingerprint':grant['target_fingerprint']} for event in ('proposed','validated','ready')]);engine.save(state)
-  engine.event('subtask_created',task_id=task['id'],parent_id=parent_id,definition_fingerprint=task['subtask']['definition_fingerprint'])
-  return {'task':task,'deduplicated':False,'modelCalled':False}
+ grant=verify_subtasks(engine);state=engine.state();parent=next((t for t in engine.queue()['tasks'] if t['id']==parent_id),None)
+ if not parent:raise SafetyError('Unknown parent.')
+ task=validate_child(engine,parent,spec,authorization_fingerprint=grant['target_fingerprint']);existing=state.get('derived_tasks',{}).get(task['id'])
+ if existing:
+  if existing['subtask']['semantic_fingerprint']!=task['subtask']['semantic_fingerprint']:raise SafetyError('Deterministic identifier collision; no task replaced.')
+  return {'task':existing,'deduplicated':True,'modelCalled':False}
+ assert_admission(engine,parent,state)
+ if len(children(engine,parent_id))>=LIMITS['maxChildrenPerParent'] or len(engine.queue()['tasks'])>=LIMITS['maxQueueTasks']:raise SafetyError('Lifetime derived count/queue ceiling reached.')
+ if any(state['tasks'].get(t['id'],t).get('status') in {'failed','blocked','interrupted'} for t in children(engine,parent_id)):raise SafetyError('Failed child evidence requires review; no replacement task.')
+ candidate=copy.deepcopy(engine.queue());candidate['tasks'].append(task);validate_queue(candidate)
+ state.setdefault('family_local_baselines',{}).setdefault(parent_id,sum(state['tasks'].get(t['id'],t).get('attempt_count',0) for t in [parent,*children(engine,parent_id)])*2*parent['development']['test_seconds'])
+ task['status']='ready';state.setdefault('derived_tasks',{})[task['id']]=task
+ if product_binding is not None:state.setdefault('product_task_bindings',{})[task['id']]=product_binding
+ state.setdefault('subtask_events',[]).extend([{'at':stamp(),'event':event,'taskId':task['id'],'parentId':parent_id,'authorizationFingerprint':grant['target_fingerprint']} for event in ('proposed','validated','ready')]);engine.save(state)
+ engine.event('subtask_created',task_id=task['id'],parent_id=parent_id,definition_fingerprint=task['subtask']['definition_fingerprint'])
+ return {'task':task,'deduplicated':False,'modelCalled':False}
 
 def reserve_resources(engine,task,state,kind,run_id):
  p=family(engine,task)

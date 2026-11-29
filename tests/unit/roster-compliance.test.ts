@@ -32,6 +32,16 @@ describe("M4.3 roster compliance", () => {
     expect(firstOpenSlot(new Set([1, 2]), 2)).toBeNull();
   });
 
+  it("identifies the actual violating sport when another sport's draft checks the franchise", () => {
+    const nfl = Array.from({ length: 14 }, (_, index) => entry({ id: `nfl-${index}`, playerId: `p-${index}`, slotIndex: index + 1 }));
+    const nba = entry({ id: "nba", playerId: "nba-player", sport: "NBA", rosterId: "nba-roster" });
+    const result = assessRosterCompliance([...nfl, nba], { universalBenchSlots: 5, universalIrSlots: 5,
+      sportBenchSlots: new Map([["nfl-roster", 5], ["nba-roster", 5]]) });
+    expect(result.reasons).toEqual(["Sport roster NFL (nfl-roster) uses 14/5 bench slots."]);
+    expect(result.state).toBe("OVER_CAPACITY");
+    expect(result.violationCount).toBe(9);
+  });
+
   it("measures incremental overflow correction even when the number of reasons stays constant", () => {
     const limits = { universalBenchSlots: 5, universalIrSlots: 5, sportBenchSlots: new Map([["nfl-roster", 5]]) };
     const entries = Array.from({ length: 14 }, (_, index) => entry({ id: `b${index}`, playerId: `p${index}`, slotIndex: index + 1 }));

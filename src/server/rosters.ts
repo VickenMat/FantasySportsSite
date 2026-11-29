@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 import { Prisma, type Sport } from "@/generated/prisma/client";
 import { getDatabase } from "@/lib/db";
 import { assessRosterCompliance, firstOpenSlot, type ComplianceEntry } from "@/rosters/compliance";
-import { fitsSlot, slotRule } from "@/simulation/config";
+import { fitsSlot } from "@/simulation/config";
+import { planComputerLineup } from "@/rosters/computer-lineup";
+import { GameplayBlockedError } from "./background-jobs";
 import { resolveLeagueSport } from "./league";
 import { captureDueGameLineups } from "./lineup-snapshots";
 import { getEligiblePositions, legacyPositionFallback } from "./positions";
@@ -30,7 +32,7 @@ function hash(value: unknown) {
 export async function currentCompliance(tx: Prisma.TransactionClient, teamId: string, at: Date) {
   const team = await tx.fantasyTeam.findUniqueOrThrow({
     where: { id: teamId },
-    include: { league: true, sportRosters: { include: { leagueSport: true, entries: { where: { releasedAt: null } } } } },
+    include: { league: true, sportRosters: { include: { leagueSport: { include: { season: true } }, entries: { where: { releasedAt: null } } } } },
   });
   const active = team.sportRosters.flatMap(({ entries }) => entries);
   const irPlayers = active.filter(({ slot }) => slot === "IR" || slot === "UNIVERSAL_IR").map(({ playerId }) => playerId);
@@ -229,42 +231,49 @@ export async function setComputerLineups(leagueId: string, requestedSport?: Spor
     ? await database.scoringPeriod.findUnique({ where: { leagueId_sport_number: { leagueId, sport: leagueSport.sport, number: Math.max(1, league.currentPeriod) } } })
     : await database.scoringPeriod.findFirst({ where: { leagueId, sport: leagueSport.sport, startsAt: { lte: at }, endsAt: { gte: at } } });
   const decisionAt = league.isHistorical ? period?.startsAt ?? at : at;
-  const rosters = await database.fantasyRoster.findMany({ where: { leagueId, sport: leagueSport.sport, team: { isComputer: true } }, include: {
-    entries: { where: { releasedAt: null, lockedAt: null }, orderBy: { player: { displayName: "asc" } }, include: { player: { include: { gameStats: { where: { observedPositions: { isEmpty: false }, recordedAt: { lte: decisionAt } }, orderBy: { recordedAt: "desc" }, take: 1 } } } } },
-  } });
+  const rosters = await database.fantasyRoster.findMany({ where: { leagueId, sport: leagueSport.sport, team: { isComputer: true } }, select: { id: true, teamId: true } });
   let updated = 0;
-  for (const roster of rosters) {
-    const available = [] as { id: string; positions: Set<string> }[];
-    for (const entry of roster.entries) {
-      const trusted = await getEligiblePositions({ playerId: entry.playerId, sport: leagueSport.sport, seasonYear: leagueSport.season?.startYear ?? league.seasonYear, asOf: decisionAt });
-      const positions = trusted.available ? trusted.positions : league.isHistorical ? [] : legacyPositionFallback(entry.player.gameStats[0]);
-      available.push({ id: entry.id, positions: new Set(positions) });
-    }
-    const assignments = new Map<string, { slot: string; slotIndex: number }>();
-    const slotCounts = new Map<string, number>();
-    const orderedSlots = leagueSport.rosterSlots.map((slot, index) => ({ slot, index, breadth: slotRule(leagueSport.sport, slot).positions.length })).sort((a, b) => a.breadth - b.breadth || a.index - b.index);
-    for (const { slot } of orderedSlots) {
-      const index = available.findIndex((entry) => fitsSlot(leagueSport.sport, slot, entry.positions));
-      if (index >= 0) {
-        const slotIndex = (slotCounts.get(slot) ?? 0) + 1; slotCounts.set(slot, slotIndex);
-        assignments.set(available.splice(index, 1)[0].id, { slot, slotIndex });
+  for (const selected of rosters) {
+    updated += await database.$transaction(async (tx) => {
+      // Read every current franchise occupant inside the mutation transaction.
+      const team = await tx.fantasyTeam.findUniqueOrThrow({ where: { id: selected.teamId }, include: {
+        league: true, sportRosters: { include: { leagueSport: { include: { season: true } }, entries: { where: { releasedAt: null }, orderBy: [{ player: { displayName: "asc" } }, { id: "asc" }],
+          include: { player: { include: { gameStats: { where: { observedPositions: { isEmpty: false }, recordedAt: { lte: decisionAt } }, orderBy: { recordedAt: "desc" }, take: 1 } } } } } } },
+      } });
+      if (!team.isComputer) return 0;
+      const roster = team.sportRosters.find(item => item.id === selected.id);
+      if (!roster) return 0;
+      const before = await currentCompliance(tx, team.id, at);
+      if (before.state !== "COMPLIANT") throw new GameplayBlockedError(`Computer lineup requires an existing compliant roster: ${before.reasons.join(" ")} Commissioner review is required; no players were changed.`);
+      const entries = [];
+      for (const sourceRoster of team.sportRosters) for (const entry of sourceRoster.entries) {
+        let positions: string[] = [];
+        if (sourceRoster.id === roster.id && !entry.lockedAt && (roster.leagueSport.rosterSlots.includes(entry.slot) || ["BENCH", "UNIVERSAL_BENCH"].includes(entry.slot))) {
+          const trusted = await getEligiblePositions({ playerId: entry.playerId, sport: leagueSport.sport, seasonYear: roster.leagueSport.season?.startYear ?? league.seasonYear, asOf: decisionAt }, tx);
+          positions = trusted.available ? trusted.positions : league.isHistorical ? [] : legacyPositionFallback(entry.player.gameStats[0]);
+        }
+        entries.push({ id: entry.id, rosterId: sourceRoster.id, slot: entry.slot, slotIndex: entry.slotIndex, locked: Boolean(entry.lockedAt), positions: new Set(positions) });
       }
-    }
-    let benchIndex = 0; const changedAt = new Date();
-    await database.$transaction(async (tx) => {
-      const changes = roster.entries.map((entry) => {
-        const assigned = assignments.get(entry.id);
-        return { entry, toSlot: assigned?.slot ?? "BENCH", toSlotIndex: assigned?.slotIndex ?? ++benchIndex };
-      }).filter(({ entry, toSlot, toSlotIndex }) => entry.slot !== toSlot || entry.slotIndex !== toSlotIndex);
+      const assignments = planComputerLineup({ sport: leagueSport.sport, rosterId: roster.id, starters: roster.leagueSport.rosterSlots,
+        bench: roster.leagueSport.benchSlots, universalBench: team.league.universalBenchSlots, entries });
+      if (!assignments) throw new GameplayBlockedError("No capacity-preserving computer lineup is supported by current eligibility. Existing assignments were preserved; commissioner review is required.");
+      const byId = new Map(assignments.map(item => [item.id, item]));
+      const changes = roster.entries.flatMap(entry => {
+        const assigned = byId.get(entry.id);
+        return assigned && (entry.slot !== assigned.slot || entry.slotIndex !== assigned.slotIndex) ? [{ entry, assigned }] : [];
+      });
+      const changedAt = new Date();
+      if (!team.league.isHistorical) for (const {entry} of changes) await assertOperationalPlayerUnlocked(tx, leagueId, entry.playerId, changedAt);
       for (const { entry } of changes) await tx.rosterEntry.update({ where: { id: entry.id }, data: { slot: `__MOVE__${entry.id}`, slotIndex: 1 } });
-      for (const { entry, toSlot, toSlotIndex } of changes) {
-        await tx.rosterEntry.update({ where: { id: entry.id }, data: { slot: toSlot, slotIndex: toSlotIndex } });
+      for (const { entry, assigned } of changes) {
+        await tx.rosterEntry.update({ where: { id: entry.id }, data: { slot: assigned.slot, slotIndex: assigned.slotIndex } });
         await recordMove(tx, { entryId: entry.id, leagueId, teamId: entry.teamId, fromSlot: entry.slot, fromSlotIndex: entry.slotIndex,
-          toSlot, toSlotIndex, effectiveAt: changedAt, reason: "Computer lineup optimization", key: `computer:${entry.id}:${changedAt.toISOString()}` });
+          toSlot: assigned.slot, toSlotIndex: assigned.slotIndex, effectiveAt: changedAt, reason: "Computer lineup optimization", key: `computer:${entry.id}:${changedAt.toISOString()}` });
       }
-      await currentCompliance(tx, roster.teamId, changedAt);
+      const after = await currentCompliance(tx, team.id, changedAt);
+      if (after.state !== "COMPLIANT") throw new GameplayBlockedError("Computer lineup would violate roster or salary capacity; all proposed moves were rolled back.");
+      return assignments.filter(item => roster.leagueSport.rosterSlots.includes(item.slot)).length;
     }, { isolationLevel: "Serializable" });
-    updated += assignments.size;
   }
   return updated;
 }

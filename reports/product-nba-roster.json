@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "observation": "READ_ONLY_PROVENANCE_AND_ISOLATED_FIXTURES",
+  "observedAt": "2026-11-28T23:37:39.682Z",
+  "actualBlocker": {
+    "draftSport": "NBA",
+    "currentPick": 11,
+    "violatingRosterSport": "NFL",
+    "benchUsed": 14,
+    "benchAllowed": 5,
+    "franchiseWideCompliance": "EXPECTED_ENFORCEMENT",
+    "nba14BenchClaim": "NOT_SUPPORTED_CORRECTED"
+  },
+  "legacyRosters": [
+    {
+      "sport": "NFL",
+      "format": "DYNASTY",
+      "isHistorical": false,
+      "isComputer": false,
+      "seasonYear": 2026,
+      "bench": 14,
+      "owned": 14,
+      "benchSlots": 5,
+      "universalBenchSlots": 5,
+      "syntheticOwned": 13,
+      "earliestAcquiredAt": "2026-11-24T02:32:52.212Z",
+      "latestAcquiredAt": "2026-11-24T02:40:55.014Z",
+      "auditReasons": [
+        {
+          "reason": "Draft selection",
+          "fromSlot": null,
+          "toSlot": "BENCH",
+          "count": 3,
+          "first": "2026-11-25T08:51:18.736Z",
+          "last": "2026-11-25T17:18:43.898Z"
+        },
+        {
+          "reason": "M4.3 migration baseline",
+          "fromSlot": null,
+          "toSlot": "BENCH",
+          "count": 16,
+          "first": "2026-11-24T02:32:52.212Z",
+          "last": "2026-11-24T23:00:52.312Z"
+        }
+      ],
+      "immutableLineupSnapshots": 0,
+      "stateFingerprint": "58b6bdb3c1416f22c4985bf27e2f909d8058ec5554fd966ed4088964f0fc29c2",
+      "drafts": [
+        {
+          "status": "COMPLETE",
+          "currentPick": 28,
+          "rounds": 14,
+          "createdAt": "2026-11-24T02:32:30.969Z"
+        }
+      ]
+    },
+    {
+      "sport": "NFL",
+      "format": "DYNASTY",
+      "isHistorical": false,
+      "isComputer": false,
+      "seasonYear": 2026,
+      "bench": 10,
+      "owned": 13,
+      "benchSlots": 5,
+      "universalBenchSlots": 5,
+      "syntheticOwned": 12,
+      "earliestAcquiredAt": "2026-11-24T02:35:22.796Z",
+      "latestAcquiredAt": "2026-11-24T02:48:27.566Z",
+      "auditReasons": [
+        {
+          "reason": "Player release",
+          "fromSlot": "BENCH",
+          "toSlot": "RELEASED",
+          "count": 1,
+          "first": "2026-11-25T19:01:13.901Z",
+          "last": "2026-11-25T19:01:13.901Z"
+        },
+        {
+          "reason": "Draft selection",
+          "fromSlot": null,
+          "toSlot": "BENCH",
+          "count": 4,
+          "first": "2026-11-25T08:48:18.440Z",
+          "last": "2026-11-25T17:17:13.800Z"
+        },
+        {
+          "reason": "M4.3 migration baseline",
+          "fromSlot": null,
+          "toSlot": "BENCH",
+          "count": 13,
+          "first": "2026-11-24T02:32:45.057Z",
+          "last": "2026-11-24T17:22:39.298Z"
+        },
+        {
+          "reason": "M4.3 migration baseline",
+          "fromSlot": null,
+          "toSlot": "FLEX",
+          "count": 2,
+          "first": "2026-11-24T02:40:19.738Z",
+          "last": "2026-11-24T02:40:56.306Z"
+        },
+        {
+          "reason": "M4.3 migration baseline",
+          "fromSlot": null,
+          "toSlot": "TE",
+          "count": 1,
+          "first": "2026-11-24T02:35:22.796Z",
+          "last": "2026-11-24T02:35:22.796Z"
+        }
+      ],
+      "immutableLineupSnapshots": 0,
+      "stateFingerprint": "d0d6500db0fde7641b9d15cbddc3e25ffc551b306dd2123969c2e3547f7e0176",
+      "drafts": [
+        {
+          "status": "COMPLETE",
+          "currentPick": 28,
+          "rounds": 14,
+          "createdAt": "2026-11-24T02:32:30.969Z"
+        }
+      ]
+    }
+  ],
+  "legacyCauseEvidence": {
+    "oldDraftCommit": "1f0107f",
+    "oldDraftBehavior": "Each draft acquisition assigned BENCH before bounded slot enforcement",
+    "migrationCommit": "ba7bb36",
+    "migration": "20261125073335_lineup_roster_foundation_m4_3",
+    "migrationBehavior": "Preserved existing ownership/slots; assigned deterministic indices; appended baseline events",
+    "computerEventsInObservedLegacyRosterAudit": 0
+  },
+  "separateCurrentDefect": {
+    "function": "setComputerLineups",
+    "introducedByCommit": "ba7bb36",
+    "legacyObservedCause": false,
+    "issue": "Unknown positions could send all unmatched players to unbounded BENCH; locked/shared occupancy omitted; compliance result ignored",
+    "fix": "Bounded matching and shared capacity; transaction-fresh complete occupancy; accepted as-of positions; pre/post compliance; immutable locked/IR/overflow/other-sport assignments; atomic audits"
+  },
+  "verification": {
+    "unit": {
+      "passed": 11,
+      "scope": "Four sports, custom capacities, unknown eligibility, matching, locked/shared reservations"
+    },
+    "integration": {
+      "passed": 5,
+      "database": "fantasy_evolution_test",
+      "isolation": "Fresh disposable schema via existing guarded wrapper",
+      "scope": "Redraft/dynasty unknown positions, source-backed swaps with locked/shared preservation, unchanged legacy overflow, NFL overflow blocks NBA pick atomically"
+    },
+    "typecheck": "PASSED",
+    "scopedEslint": "PASSED",
+    "wholeProjectRegression": "PARENT_VERIFICATION_PENDING",
+    "complianceUnit": {
+      "passed": 5,
+      "scope": "Unchanged capacity semantics and explicit NFL14/5 franchise-wide reason"
+    }
+  },
+  "remediation": {
+    "status": "OWNER_DECISION_REQUIRED_NO_DATA_CHANGE",
+    "targetFingerprint": "5fbd8218b5cb33048bb2fe813b730570206195177998a95ab756771183613406",
+    "proposedWrites": 0,
+    "chosenReleases": 0,
+    "chosenSlotMoves": 0,
+    "requirements": [
+      "Fresh unchanged-state verification",
+      "Current accepted position evidence before any starting-slot move",
+      "Owner identifies exact permitted entries/actions; unknown players are not arbitrarily reassigned",
+      "Preserve original draft picks, immutable snapshots and source history; append audited prospective corrections only",
+      "Separate explicit approval before any development data application"
+    ],
+    "remainingExcessSportBenchSlots": 14
+  },
+  "preservation": {
+    "developmentRosterWrites": 0,
+    "playerReleases": 0,
+    "draftReset": false,
+    "migrations": false,
+    "datasetChanges": false,
+    "v9Changes": false,
+    "ownerPauseChanged": false
+  },
+  "diagnosticUx": {
+    "status": "IMPLEMENTED_TESTED",
+    "example": "Sport roster NFL (roster-id) uses 14/5 bench slots.",
+    "renderedBy": "Existing draft BLOCKED banner and commissioner roster correction link",
+    "limitsChanged": false
+  },
+  "matchingVerification": {
+    "exhaustiveTinyGraphs": 64,
+    "positions": [
+      "PG",
+      "SG"
+    ],
+    "players": 3,
+    "oracle": "Independent exhaustive legal assignment enumeration",
+    "maximumCardinalityAgrees": true,
+    "uniqueOwnershipAndSlots": true,
+    "independentSportComplianceBypass": false
+  }
+}
