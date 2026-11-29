@@ -60,7 +60,7 @@ def finish_once(engine,receipt):
 
 def status(engine):
  a=active_approval(engine)
- if not a:return {'active':False,'status':'not_authorized','sourceValid':False,'reason':'No standing authorization is armed.'}
+ if not a:return {'active':False,'status':'not_authorized','sourceValid':False,'activationStatus':'not_armed','installationStatus':'not_recorded','reason':'No standing authorization is armed.'}
  from approval_duration import approval_current
  valid=False;source_valid=False
  try:
@@ -74,7 +74,12 @@ def status(engine):
  installed=read_json(engine.runtime/'standing-installation.json',{})
  active=valid and approval_current(a) and installed.get('status')=='installed' and installed.get('target_fingerprint')==a.get('target_fingerprint')
  consumed=a.get('duration')=='one_time' and use_record(engine,a).get('status')=='consumed'
- return {'approvalId':a['id'],'status':'completed' if consumed else a['status'],'active':active,'duration':a.get('duration','temporary'),'expiresAt':a.get('expires_at'),'sourceValid':source_valid,'reason':'Exact standing authorization is active; owner pause, emergency stop and capacity still govern execution.' if active else 'Authorization has been revoked; development remains paused.' if a['status']=='revoked' else 'Authorization is consumed.' if consumed else 'Standing authorization is expired, not installed or requires a fresh source review.','targetFingerprint':a.get('target_fingerprint'),'taskFingerprint':a.get('task_fingerprint')}
+ try:expired=bool(a.get('status')=='approved' and a.get('expires_at') and parse_time(a['expires_at'])<=now())
+ except (SafetyError,ValueError,TypeError):expired=True
+ receipt=read_json(engine.runtime/'standing-activation.json',{})
+ armed=receipt.get('status')=='armed' and receipt.get('approval_id')==a['id'] and receipt.get('target_fingerprint')==a.get('target_fingerprint')
+ installation=installed.get('status')=='installed' and installed.get('target_fingerprint')==a.get('target_fingerprint')
+ return {'approvalId':a['id'],'status':'revoked' if a['status']=='revoked' else 'completed' if consumed else 'expired' if expired else a['status'],'active':active,'duration':a.get('duration','temporary'),'expiresAt':a.get('expires_at'),'sourceValid':source_valid,'activationStatus':'current' if valid and approval_current(a) else 'historical' if armed else 'not_armed','installationStatus':'recorded_for_target' if installation else 'not_recorded','reason':'Exact standing authorization is active; owner pause, emergency stop and capacity still govern execution.' if active else 'Authorization has been revoked; development remains paused.' if a['status']=='revoked' else 'Authorization is consumed.' if consumed else 'Authorization has expired.' if expired else 'Standing authorization is not installed or requires a fresh source review.','targetFingerprint':a.get('target_fingerprint'),'taskFingerprint':a.get('task_fingerprint')}
 
 def revoke(engine,payload):
  if payload.get('confirmed') is not True:raise SafetyError('Confirm revoking this exact authorization.')
@@ -118,24 +123,32 @@ def prepare_reauthorization(engine,payload):
 
 def resume_development(engine,payload):
  if payload.get('confirmed') is not True:raise SafetyError('Explicit Resume Development confirmation required.')
- from maintenance_activation import activate,plan,persistent
+ from maintenance_activation import activate,install,plan,persistent
  from standing_activation import previous
  from workspace import Workspace
  a=next((a for a in engine.approvals()['approvals'] if a['id']==payload.get('approvalId')),None)
  if not a or not persistent(a['id']) or a['status']!='approved':raise SafetyError('A new exact standing grant is required.')
  if a['target_fingerprint']!=payload.get('targetFingerprint') or a['task_fingerprint']!=payload.get('taskFingerprint'):raise SafetyError('The exact grant changed.')
+ with engine.lock():
+  if engine.control()['mode']!='paused' or not read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Persisted owner pause is required before resuming development.')
+  if read_json(engine.run_path,{}):raise SafetyError('An existing execution must be inspected before resuming development.')
  p=plan(engine,True,a['id']);installed=read_json(engine.runtime/'standing-installation.json',{})
  destination=previous._destination()
  if installed.get('status')!='installed' or installed.get('label')!=previous.LABEL or installed.get('destination')!=str(destination) or destination.is_symlink() or not destination.is_file():raise SafetyError('The existing owned scheduler installation must be verified; no new scheduler was created.')
  import hashlib
  digest=hashlib.sha256(destination.read_bytes()).hexdigest()
  if digest!=installed.get('sha256') or digest!=p['manifest']['scheduler']['sha256']:raise SafetyError('Installed scheduler differs from the reviewed scheduler.')
+ loaded=previous._job_loaded()
  activate(engine,a['id'])
- with engine.lock('authorization',True):
-  current=next((row for row in engine.approvals()['approvals'] if row['id']==a['id']),None)
-  assert_duration_current(engine,current)
-  atomic_json(engine.runtime/'standing-installation.json',{**installed,'target_fingerprint':p['target_fingerprint'],'reauthorized_at':stamp()})
-  armed=read_json(engine.runtime/'standing-activation.json');armed['scheduler_installed']=True;atomic_json(engine.runtime/'standing-activation.json',armed)
+ if loaded:
+  with engine.lock('authorization',True):
+   current=next((row for row in engine.approvals()['approvals'] if row['id']==a['id']),None)
+   assert_duration_current(engine,current)
+   atomic_json(engine.runtime/'standing-installation.json',{**installed,'target_fingerprint':p['target_fingerprint'],'reauthorized_at':stamp()})
+   armed=read_json(engine.runtime/'standing-activation.json');armed['scheduler_installed']=True;atomic_json(engine.runtime/'standing-activation.json',armed)
+ else:
+  install(engine,a['id'])
+  if previous._job_loaded() is not True:raise SafetyError('The owned scheduler could not be verified after installation; development remains paused.')
  result=Workspace(engine.owner_root).action('resume',{'confirmed':True,'acknowledgeStop':payload.get('acknowledgeStop') is True})
  engine.event('standing_reauthorization_resumed',approval_id=a['id'],scheduler_reused=True)
- return {'approvalId':a['id'],'authorization':'approved','schedulerReused':True,**result}
+ return {'approvalId':a['id'],'authorization':'approved','schedulerReused':loaded,'schedulerInstalled':True,**result}
