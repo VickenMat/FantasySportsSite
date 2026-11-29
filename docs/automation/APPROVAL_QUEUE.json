@@ -220,8 +220,13 @@
         "enable_product_management"
       ],
       "expires_at": null,
-      "status": "pending",
-      "decision": null,
+      "status": "approved",
+      "decision": {
+        "actor_kind": "human",
+        "actor": "project_owner",
+        "recorded_at": "2026-11-29T04:02:57.710144Z",
+        "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
+      },
       "duration": "until_revoked"
     }
   ]
