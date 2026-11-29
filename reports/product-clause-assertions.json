@@ -1,0 +1,2476 @@
+{
+  "version": 1,
+  "developmentDatabaseWrites": false,
+  "ownerAcceptance": "PENDING",
+  "scientificAcceptanceGranted": false,
+  "additionalSpendingUsd": 0,
+  "requirementsSha256": "213e0f4a947babb5732c532e39ef46452d090c1c28ba3d797135f5cafca6e95f",
+  "scope": "Offline source inspection. Mapped assertions cover the behavior described in each rationale. Remaining checks are explicit. Citing test source records no execution or acceptance result.",
+  "clauses": [
+    {
+      "requirementId": "M4-SPEC-ac3f7be-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 3,
+        "section": "Fantasy Evolution | M4 Master Specification",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 135,
+          "name": "uses only reverse finalized placement, rejects revoked ordering paths and supports unconsumed pick transfers",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        },
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 255,
+          "name": "permits a standalone universal current-cycle cap trade after sport deadlines while rejecting mixed player assets",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures reject lottery and manual rookie order and settle a standalone current-cycle cap transfer after sport deadlines.",
+      "missingTest": "Verify repeated releases only lower the player floor, same-round eliminated teams follow original seed, and historical lottery audits are preserved."
+    },
+    {
+      "requirementId": "M4-SPEC-ac3f7be-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 5,
+        "section": "Fantasy Evolution | M4 Master Specification",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Authenticate the reconstruction against the November 25 approval record. A gameplay test cannot establish the original prompt's wording.",
+      "missingTest": "Authenticate the reconstruction against the November 25 approval record. A gameplay test cannot establish the original prompt's wording."
+    },
+    {
+      "requirementId": "M4-SPEC-69b3a84-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 9,
+        "section": "1. Authority and scope",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Reconcile each retained source against the later confirmed decisions. The unavailable original 185 scenarios prevent a complete provenance comparison.",
+      "missingTest": "Reconcile each retained source against the later confirmed decisions. The unavailable original 185 scenarios prevent a complete provenance comparison."
+    },
+    {
+      "requirementId": "M4-SPEC-69b3a84-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 11,
+        "section": "1. Authority and scope",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify the end-to-end milestone boundary and preserve inactive V10 and deployment behavior. V9 fixture vectors cannot establish real cross-sport balance.",
+      "missingTest": "Verify the end-to-end milestone boundary and preserve inactive V10 and deployment behavior. V9 fixture vectors cannot establish real cross-sport balance."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 15,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/league-creation.test.ts",
+          "line": 31,
+          "name": "creates $maxTeams-team $format $competitionType league (historical=$historical, sports=$sports)",
+          "sha256": "f3d9c2f41ba33e97a74d3fd6820d43a659fbcd5faaec5043fc20682ea13ec993"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The league creation matrix persists both competition types and both league formats alongside sport selections.",
+      "missingTest": "Verify legal combinations of initial draft and acquisition modes and reject incompatible combinations."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 16,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 9,
+          "name": "uses starting-pitcher priority, otherwise batting, irrespective of realized score",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 10,
+          "name": "retains missing starter evidence and conflicting duplicate roles rather than selecting the larger score",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 19,
+          "name": "reconciles explicit zero batting placeholders without treating GP1 as evidence of batting or inventing DNP",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Historical preparation fixtures check starter priority, batting for a nonstarter, unresolved participation and exclusive pitching with a batting placeholder.",
+      "missingTest": "Verify the same cases with reviewed operational source inputs."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-03",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 17,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify uniqueness and append-only revisions across canonical games, identities, ownership, balances and results under concurrent writes.",
+      "missingTest": "Verify uniqueness and append-only revisions across canonical games, identities, ownership, balances and results under concurrent writes."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-04",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 18,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 43,
+          "name": "splits identical PF awards with exact rational precision",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        },
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 36,
+          "name": "awards the default 12-team champion with highest PF exactly 21 points",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures check exact rational PF splits and the 12-team award extrema.",
+      "missingTest": "Verify integer balances and one-decimal score rendering alongside exact split awards across the full persistence and display path."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-05",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 19,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise a concurrent multi-asset failure and retry with unchanged balances, ownership and audit state, including unauthorized requests.",
+      "missingTest": "Exercise a concurrent multi-asset failure and retry with unchanged balances, ownership and audit state, including unauthorized requests."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-06",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 20,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify UTC persistence and explicit timezone rendering at DST boundaries while missing eligibility and event values remain pending.",
+      "missingTest": "Verify UTC persistence and explicit timezone rendering at DST boundaries while missing eligibility and event values remain pending."
+    },
+    {
+      "requirementId": "M4-SPEC-2a41f0e-07",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 21,
+        "section": "2. Architecture and invariants",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Compare preserved league overrides and finalized outcomes against a reviewed pre-change populated snapshot.",
+      "missingTest": "Compare preserved league overrides and finalized outcomes against a reviewed pre-change populated snapshot."
+    },
+    {
+      "requirementId": "M4-SPEC-d3daa76-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 25,
+        "section": "3. Scheduling and championship cycles",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/scheduling.test.ts",
+          "line": 11,
+          "name": "applies the following-season offset independently and preserves selected labels when one sport's dates are pending",
+          "sha256": "a29fe346e1fa2d75fea1ca7ebcebffa163f04bb9e9f8dc420e8d536d3c0e06a9"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The schedule fixture checks independent offsets and a preserved pending season label.",
+      "missingTest": "Exercise overlapping championship cycles, unique game attribution, rescheduled fantasy weeks and actual-start locking in the same lifecycle."
+    },
+    {
+      "requirementId": "M4-SPEC-d3daa76-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 27,
+        "section": "3. Scheduling and championship cycles",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify each preview field against its source and independently corroborate accepted V5 inventory and unresolved IDs.",
+      "missingTest": "Verify each preview field against its source and independently corroborate accepted V5 inventory and unresolved IDs."
+    },
+    {
+      "requirementId": "M4-SPEC-cb3ee34-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 31,
+        "section": "4. Competition modes",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/competition.test.ts",
+          "line": 48,
+          "name": "includes NFL Week 18 for cumulative competition and creates no matchups or playoffs",
+          "sha256": "4d242d34be1e7d0de5639ae23fedc5b4928d89fabc5e0ae5bba8fad7da14dd03"
+        },
+        {
+          "path": "tests/integration/competition.test.ts",
+          "line": 133,
+          "name": "ranks sport and combined cumulative standings from captured starters and current ledger revisions",
+          "sha256": "4d242d34be1e7d0de5639ae23fedc5b4928d89fabc5e0ae5bba8fad7da14dd03"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Cumulative fixtures check NFL Week 18, absence of playoffs and ranking from captured starters and current revisions.",
+      "missingTest": "Exercise the complete H2H and cumulative split across overlapping sport seasons, including inactive periods and the absence of a combined H2H bracket."
+    },
+    {
+      "requirementId": "M4-SPEC-cb3ee34-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 33,
+        "section": "4. Competition modes",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/competition.test.ts",
+          "line": 19,
+          "name": "provisions independent NFL H2H periods through Week 17 and preserves an immutable config",
+          "sha256": "4d242d34be1e7d0de5639ae23fedc5b4928d89fabc5e0ae5bba8fad7da14dd03"
+        },
+        {
+          "path": "tests/integration/competition.test.ts",
+          "line": 48,
+          "name": "includes NFL Week 18 for cumulative competition and creates no matchups or playoffs",
+          "sha256": "4d242d34be1e7d0de5639ae23fedc5b4928d89fabc5e0ae5bba8fad7da14dd03"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "NFL fixtures check H2H periods through Week 17 and cumulative Week 18 inclusion.",
+      "missingTest": "Assert the other-sport schedule fallback and configurable matchup duration without reusing the professional playoff start as a fantasy trade deadline."
+    },
+    {
+      "requirementId": "M4-SPEC-54c1ff6-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 37,
+        "section": "5. H2H playoffs and placement",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 29,
+          "name": "builds the fixed six-team bracket, byes, third-place and meaningful placement games",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The bracket fixture checks 3 vs 6, the seed-one semifinal path and consolation and placement games.",
+      "missingTest": "Verify original-seed placement of same-round losers when consolation is disabled, plus configurable odd-sized bracket progression."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 41,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 43,
+          "name": "splits identical PF awards with exact rational precision",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        },
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 36,
+          "name": "awards the default 12-team champion with highest PF exactly 21 points",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures check exact rational PF splits and the 12-team award extrema.",
+      "missingTest": "Exercise persisted award components and exact four-sport extrema under the documented tie and single-sport championship rules."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 43,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise configured overrides for all four ranking chains and preserve the selected configuration across a cycle.",
+      "missingTest": "Exercise configured overrides for all four ranking chains and preserve the selected configuration across a cycle."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-03",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 45,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 13,
+          "name": "ranks independent H2H standings using the approved hierarchy",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        },
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 23,
+          "name": "requires an auditable draw instead of hidden database ordering",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "A tied standings fixture requires a recorded draw and consumes its recorded ordering.",
+      "missingTest": "Independently vary PF, head-to-head, PA and recorded draw in fixtures that isolate each boundary of the standings hierarchy."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-04",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 46,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise each playoff tiebreak independently with tied matchup points, regular-season series and regular-season PF.",
+      "missingTest": "Exercise each playoff tiebreak independently with tied matchup points, regular-season series and regular-season PF."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-05",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 47,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise tied championship points and each later H2H tie stage through the persisted recorded draw.",
+      "missingTest": "Exercise tied championship points and each later H2H tie stage through the persisted recorded draw."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-06",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 48,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise tied combined UBP and successive cumulative sport finish counts through the recorded draw.",
+      "missingTest": "Exercise tied combined UBP and successive cumulative sport finish counts through the recorded draw."
+    },
+    {
+      "requirementId": "M4-SPEC-9b6536d-07",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 50,
+        "section": "6. Championship points and tiebreakers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Persist a draw, retry and reload the ranking, and verify draw identity and combined UBP scope for cross-cycle configurations.",
+      "missingTest": "Persist a draw, retry and reload the ranking, and verify draw identity and combined UBP scope for cross-cycle configurations."
+    },
+    {
+      "requirementId": "M4-SPEC-66adb8b-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 54,
+        "section": "7. Scoring and corrections",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/observed-box-clock.test.ts",
+          "line": 109,
+          "name": "scores actual immutable starters through the observed anchor, accepts in-window corrections and blocks missing snapshots or invalid evidence",
+          "sha256": "c578de449fa865bc1b74c235b843972c8cfa7ef3f5340870e1b93099fbf66fae"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The scoring fixture exercises immutable starter inputs, in-window correction and blocking on absent snapshots.",
+      "missingTest": "Verify the full production evidence path through lock, starter scoring, cutoff enforcement and audited post-final corrections. Apply the M5 observed-box fallback when eligible.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M4-SPEC-65194d6-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 58,
+        "section": "8. Rosters and eligibility",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "This is a table heading. The individual sport rows carry the testable roster definitions.",
+      "missingTest": "This is a table heading. The individual sport rows carry the testable roster definitions."
+    },
+    {
+      "requirementId": "M4-SPEC-65194d6-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 60,
+        "section": "8. Rosters and eligibility",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/league-creation.test.ts",
+          "line": 31,
+          "name": "creates $maxTeams-team $format $competitionType league (historical=$historical, sports=$sports)",
+          "sha256": "f3d9c2f41ba33e97a74d3fd6820d43a659fbcd5faaec5043fc20682ea13ec993"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The league creation fixture compares the stored NFL starters in order, including FLEX and SUPERFLEX."
+    },
+    {
+      "requirementId": "M4-SPEC-65194d6-03",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 61,
+        "section": "8. Rosters and eligibility",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Assert the exact nine MLB defaults in order, including both SP seats and the two UTIL slots.",
+      "missingTest": "Assert the exact nine MLB defaults in order, including both SP seats and the two UTIL slots."
+    },
+    {
+      "requirementId": "M4-SPEC-65194d6-04",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 62,
+        "section": "8. Rosters and eligibility",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Assert both center seats and the exact nine NBA defaults at new league creation.",
+      "missingTest": "Assert both center seats and the exact nine NBA defaults at new league creation."
+    },
+    {
+      "requirementId": "M4-SPEC-65194d6-05",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 63,
+        "section": "8. Rosters and eligibility",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Assert the exact nine NHL defaults, including four forwards and two UTIL slots with the approved F/D eligibility rule.",
+      "missingTest": "Assert the exact nine NHL defaults, including four forwards and two UTIL slots with the approved F/D eligibility rule."
+    },
+    {
+      "requirementId": "M4-SPEC-65194d6-06",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 65,
+        "section": "8. Rosters and eligibility",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/roster-compliance.test.ts",
+          "line": 9,
+          "name": "enforces sport and universal capacities independently",
+          "sha256": "837a7169e01bebb4a43241cf0afd52b5c5a2bc7a832bbcbe204dbb697411a375"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 202,
+          "name": "moves and swaps exact shared slot indexes without changing either player's sport roster",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 158,
+          "name": "uses the latest verified IR designation and blocks acquisition until the roster is corrected",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures exercise independent sport and shared capacity, shared slot moves and the verified IR gate.",
+      "missingTest": "Verify each sport's slot eligibility and both directions of a locked swap alongside capacity and MLB 10/20 carryover."
+    },
+    {
+      "requirementId": "M4-SPEC-6118b76-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 69,
+        "section": "9. Lineup locks and IR",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 158,
+          "name": "uses the latest verified IR designation and blocks acquisition until the roster is corrected",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The IR fixture rejects an unsupported IR assignment and blocks acquisitions after verified eligibility is lost until the roster is corrected.",
+      "missingTest": "Exercise the no-retroactive-substitution rule, verified designation transitions, offseason exclusion and corrective trade exceptions together."
+    },
+    {
+      "requirementId": "M4-SPEC-91fc5e6-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 73,
+        "section": "10. Traditional waivers and free agency",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 33,
+          "name": "holds released players for 24 hours and reserves sealed bids without allowing concurrent overspend",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 128,
+          "name": "retains a sealed bid while completion is unknown, then uses the exact completion hold before awarding",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Waiver fixtures test release holds and pending bids that settle only after a verified completion hold.",
+      "missingTest": "Exercise playoff claims, reverse or random initial priority, equal bids, zero bids and offseason/rookie gates alongside the independent hold clocks."
+    },
+    {
+      "requirementId": "M4-SPEC-9406b03-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 77,
+        "section": "11. FAAB accounting",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 33,
+          "name": "holds released players for 24 hours and reserves sealed bids without allowing concurrent overspend",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 68,
+          "name": "shares a universal cycle account across sports and keeps rolling priority independent by sport",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Waiver fixtures cover sealed maximum reservations, concurrent overspend rejection and a shared universal-cycle budget.",
+      "missingTest": "Verify trade conservation, expired reservations and exact resets across overlapping cycles."
+    },
+    {
+      "requirementId": "M4-SPEC-dde17c2-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 81,
+        "section": "12. Dynasty and rookie drafts",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 51,
+          "name": "extends configured rookie rounds beyond four without resetting transferred original entitlements",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Expanding configured rounds preserves original transferred pick entitlements in the fixture.",
+      "missingTest": "Verify four-round UI defaults, revisioned negotiation and source-gated rollover alongside preserved extended-round entitlements."
+    },
+    {
+      "requirementId": "M4-SPEC-dde17c2-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 83,
+        "section": "12. Dynasty and rookie drafts",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 135,
+          "name": "uses only reverse finalized placement, rejects revoked ordering paths and supports unconsumed pick transfers",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        },
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 74,
+          "name": "executes linear rookie entitlements with traded ownership, immutable consumption and correctable overflow",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Rookie fixtures check reverse finalized placement, rejected ordering modes, and immutable consumption with traded picks and overflow.",
+      "missingTest": "Verify source-backed rookie eligibility, offseason timing and undrafted/salary candidate paths alongside linear order and immutable ownership consumption."
+    },
+    {
+      "requirementId": "M4-SPEC-15c1ec8-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 87,
+        "section": "13. Future picks",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise three-season generation on rollover retry and verify redraft and salary-dynasty denial at both service and storage boundaries.",
+      "missingTest": "Exercise three-season generation on rollover retry and verify redraft and salary-dynasty denial at both service and storage boundaries."
+    },
+    {
+      "requirementId": "M4-SPEC-9e0e976-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 91,
+        "section": "14. Redraft keepers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise season-by-season escalation, trades and reacquisition, short drafts and earlier-round collision exhaustion in one persisted history.",
+      "missingTest": "Exercise season-by-season escalation, trades and reacquisition, short drafts and earlier-round collision exhaustion in one persisted history."
+    },
+    {
+      "requirementId": "M4-SPEC-e88d87e-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 95,
+        "section": "15. Salary cap accounts",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 129,
+          "name": "rolls one salary sport independently, adds two once, expires its dead cap/floors/transfers and preserves overlapping accounts",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The salary fixture checks an independent rollover that applies the $2 increase once and preserves overlapping accounts.",
+      "missingTest": "Check initial auction-only creation, salary following trades, overlapping universal obligations and inactive contracts alongside per-sport salary increases."
+    },
+    {
+      "requirementId": "M4-SPEC-85758b1-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 99,
+        "section": "16. Vickrey acquisition",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 32,
+          "name": "settles 19 versus 7 at 8, releases reservations, preserves salary history and enforces release floors/cooldown",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        },
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 234,
+          "name": "prevents two concurrent sealed maximum bids from spending the same unreserved cap",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures check $19 and $7 settling at $8 with released reservations and reject simultaneous bids that exceed unreserved cap.",
+      "missingTest": "Add coverage for sole bidder minimum, pre-standings random tie priority and the sealed closing boundary alongside the second-price settlement."
+    },
+    {
+      "requirementId": "M4-SPEC-605affc-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 103,
+        "section": "17. Dead cap and corrective actions",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 32,
+          "name": "settles 19 versus 7 at 8, releases reservations, preserves salary history and enforces release floors/cooldown",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        },
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 58,
+          "name": "credits only the reacquiring franchise's own dead cap exactly once after seven days",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The release and reacquisition fixtures exercise penalty floors, cooldown and crediting the franchise-specific dead cap once.",
+      "missingTest": "Verify a subsequent higher penalty cannot raise the shared player floor and never stacks the same franchise's obligations after repeated cuts."
+    },
+    {
+      "requirementId": "M4-SPEC-48e90c7-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 107,
+        "section": "18. Cap transfers",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 255,
+          "name": "permits a standalone universal current-cycle cap trade after sport deadlines while rejecting mixed player assets",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The standalone current-cycle cap trade settles after sport deadlines, conserves adjustments and rejects an accompanying late player asset.",
+      "missingTest": "Exercise cross-scope and future-cycle rejection and exact expiry across overlapping accounts alongside conservation and the current-cycle exception."
+    },
+    {
+      "requirementId": "M4-SPEC-77d3ecb-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 111,
+        "section": "19. Advanced trades",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise a three-participant revised offer with conflicting ownership and rollback, verifying all acceptances reset and no financial or player asset transfers partially.",
+      "missingTest": "Exercise a three-participant revised offer with conflicting ownership and rollback, verifying all acceptances reset and no financial or player asset transfers partially."
+    },
+    {
+      "requirementId": "M4-SPEC-02c630e-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 115,
+        "section": "20. Trade deadlines",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise each asset at proposal and execution around the H2H and cumulative 14-day boundaries, including unresolved dates and offseason formats.",
+      "missingTest": "Exercise each asset at proposal and execution around the H2H and cumulative 14-day boundaries, including unresolved dates and offseason formats."
+    },
+    {
+      "requirementId": "M4-SPEC-965a6df-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 119,
+        "section": "21. Independent lifecycle",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 129,
+          "name": "rolls one salary sport independently, adds two once, expires its dead cap/floors/transfers and preserves overlapping accounts",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The salary fixture checks an independent rollover that applies the $2 increase once and preserves overlapping accounts.",
+      "missingTest": "Verify keeper release, retired ownership and pending championships alongside the independently retried financial rollover."
+    },
+    {
+      "requirementId": "M4-SPEC-1cf4aac-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 123,
+        "section": "22. Commissioner administration",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise rejected locked draft undo, offseason franchise removal with outstanding obligations and score adjustments that preserve original source snapshots.",
+      "missingTest": "Exercise rejected locked draft undo, offseason franchise removal with outstanding obligations and score adjustments that preserve original source snapshots."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 127,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "This is a table heading. The following dependency rows define the separately testable safe behaviors.",
+      "missingTest": "This is a table heading. The following dependency rows define the separately testable safe behaviors."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 129,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Assert an unverified rookie assessment remains PENDING_DATA without deriving status from age, draft year or missing statistics.",
+      "missingTest": "Assert an unverified rookie assessment remains PENDING_DATA without deriving status from age, draft year or missing statistics."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-03",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 130,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 158,
+          "name": "uses the latest verified IR designation and blocks acquisition until the roster is corrected",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The IR fixture rejects an unsupported IR assignment and blocks acquisitions after verified eligibility is lost until the roster is corrected.",
+      "missingTest": "Verify designation provenance and applicability for each supported sport in an isolated eligibility fixture."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-04",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 131,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify the roster retains a source-confirmed retired player across rollover and treats absence of statistics as unknown.",
+      "missingTest": "Verify the roster retains a source-confirmed retired player across rollover and treats absence of statistics as unknown."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-05",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 132,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify missing future starts stay pending and the exact accepted V5 inventory remains unchanged on reconciliation.",
+      "missingTest": "Verify missing future starts stay pending and the exact accepted V5 inventory remains unchanged on reconciliation."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-06",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 133,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise provisional outcomes when both official publication and a valid first complete final box are unavailable. Follow the later M5 operational policy for eligible boxes.",
+      "missingTest": "Exercise provisional outcomes when both official publication and a valid first complete final box are unavailable. Follow the later M5 operational policy for eligible boxes.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-07",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 134,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 33,
+          "name": "holds released players for 24 hours and reserves sealed bids without allowing concurrent overspend",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 128,
+          "name": "retains a sealed bid while completion is unknown, then uses the exact completion hold before awarding",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Waiver fixtures test release holds and pending bids that settle only after a verified completion hold.",
+      "missingTest": "Exercise both waiver clock paths while actual completion is unknown. Include the later M5 trustworthy first-final fallback.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-08",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 135,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Assert independently that differing schedule lengths do not scale H2H or cumulative totals and that normalization has no enabled configuration path.",
+      "missingTest": "Assert independently that differing schedule lengths do not scale H2H or cumulative totals and that normalization has no enabled configuration path."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-09",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 136,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 135,
+          "name": "uses only reverse finalized placement, rejects revoked ordering paths and supports unconsumed pick transfers",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The rookie fixture checks reverse placement and rejects lottery and manual order inputs.",
+      "missingTest": "The fixture covers finalized NBA placement. An independent cumulative fixture is needed to verify the rule under that competition format."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-10",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 137,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise salary-dynasty rollover and verify that inactive expiry, tag and restricted free-agency paths cannot change ownership.",
+      "missingTest": "Exercise salary-dynasty rollover and verify that inactive expiry, tag and restricted free-agency paths cannot change ownership."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-11",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 138,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Compare ordinary and explicitly classified payroll-reducing offers from an ineligible franchise against the same resulting roster and payroll.",
+      "missingTest": "Compare ordinary and explicitly classified payroll-reducing offers from an ineligible franchise against the same resulting roster and payroll."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-12",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 139,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 255,
+          "name": "permits a standalone universal current-cycle cap trade after sport deadlines while rejecting mixed player assets",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The standalone current-cycle cap trade settles after sport deadlines, conserves adjustments and rejects an accompanying late player asset.",
+      "missingTest": "Exercise rejection of a future-cycle universal transfer at the boundary of overlapping cycles."
+    },
+    {
+      "requirementId": "M4-SPEC-fee646d-13",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 141,
+        "section": "23. Data and decision gates",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify the test environment enforces disposable schemas and synthetic provenance at the write boundary. A fixture's existence cannot establish repository-wide compliance.",
+      "missingTest": "Verify the test environment enforces disposable schemas and synthetic provenance at the write boundary. A fixture's existence cannot establish repository-wide compliance."
+    },
+    {
+      "requirementId": "M4-SPEC-cfa20ce-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 145,
+        "section": "24. Engineering and delivery",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise worker retry and service uniqueness together with accessible pending states, persistent queues and pause/resume behavior in the room.",
+      "missingTest": "Exercise worker retry and service uniqueness together with accessible pending states, persistent queues and pause/resume behavior in the room."
+    },
+    {
+      "requirementId": "M4-SPEC-cfa20ce-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 147,
+        "section": "24. Engineering and delivery",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify the recorded migration history, fixture classification and exact preservation with reviewed populated-copy fingerprints. Current fixture suites cannot audit the historical application.",
+      "missingTest": "Verify the recorded migration history, fixture classification and exact preservation with reviewed populated-copy fingerprints. Current fixture suites cannot audit the historical application."
+    },
+    {
+      "requirementId": "M4-SPEC-6bba434-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 151,
+        "section": "Final draft and website requirements",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/draft-plans.test.ts",
+          "line": 11,
+          "name": "opens preparation exactly one hour before a persisted UTC start and atomically starts once with queue-first selection",
+          "sha256": "2eed25594db98b4f55b502cc84f4011ebd7e36b94a51df9941deb2ebe03899ae"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The draft fixture checks the one-hour preparation boundary, atomic activation and queue-first selection.",
+      "missingTest": "Verify mobile navigation, invitations, season offsets and preserved old provenance across the browser-to-worker flow."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 155,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify each reconstructed scenario independently, including its negative and concurrent branches. The original scenario list remains unavailable.",
+      "missingTest": "Verify each reconstructed scenario independently, including its negative and concurrent branches. The original scenario list remains unavailable."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-02",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 157,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "This is an acceptance matrix heading. The area rows specify the tests or evidence required.",
+      "missingTest": "This is an acceptance matrix heading. The area rows specify the tests or evidence required."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-03",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 159,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/scheduling.test.ts",
+          "line": 11,
+          "name": "applies the following-season offset independently and preserves selected labels when one sport's dates are pending",
+          "sha256": "a29fe346e1fa2d75fea1ca7ebcebffa163f04bb9e9f8dc420e8d536d3c0e06a9"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The schedule fixture checks independent offsets and a preserved pending season label.",
+      "missingTest": "Verify cross-cycle duplicate attribution, unmatched NBA preservation and pending placeholder locks alongside offset selection."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-04",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 160,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/competition.test.ts",
+          "line": 48,
+          "name": "includes NFL Week 18 for cumulative competition and creates no matchups or playoffs",
+          "sha256": "4d242d34be1e7d0de5639ae23fedc5b4928d89fabc5e0ae5bba8fad7da14dd03"
+        },
+        {
+          "path": "tests/integration/competition.test.ts",
+          "line": 133,
+          "name": "ranks sport and combined cumulative standings from captured starters and current ledger revisions",
+          "sha256": "4d242d34be1e7d0de5639ae23fedc5b4928d89fabc5e0ae5bba8fad7da14dd03"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Cumulative fixtures check NFL Week 18, absence of playoffs and ranking from captured starters and current revisions.",
+      "missingTest": "Verify no inactive-period match, no normalization and persisted bracket progression alongside schedule and standings fixtures."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-05",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 161,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 43,
+          "name": "splits identical PF awards with exact rational precision",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        },
+        {
+          "path": "tests/unit/competition.test.ts",
+          "line": 36,
+          "name": "awards the default 12-team champion with highest PF exactly 21 points",
+          "sha256": "382e1cda2f8ca64ee8ddf77de90c0fa364464510ea02d457f28fd1ffa7e12ed6"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures check exact rational PF splits and the 12-team award extrema.",
+      "missingTest": "Isolate every tiebreak stage, draw retry and overall aggregation alongside exact PF splits and league extrema."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-06",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 162,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/observed-box-clock.test.ts",
+          "line": 109,
+          "name": "scores actual immutable starters through the observed anchor, accepts in-window corrections and blocks missing snapshots or invalid evidence",
+          "sha256": "c578de449fa865bc1b74c235b843972c8cfa7ef3f5340870e1b93099fbf66fae"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The scoring fixture exercises immutable starter inputs, in-window correction and blocking on absent snapshots.",
+      "missingTest": "Verify every correction branch, including a post-final audited commissioner correction with unchanged original snapshots.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-07",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 163,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/roster-compliance.test.ts",
+          "line": 9,
+          "name": "enforces sport and universal capacities independently",
+          "sha256": "837a7169e01bebb4a43241cf0afd52b5c5a2bc7a832bbcbe204dbb697411a375"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 202,
+          "name": "moves and swaps exact shared slot indexes without changing either player's sport roster",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 158,
+          "name": "uses the latest verified IR designation and blocks acquisition until the roster is corrected",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures exercise independent sport and shared capacity, shared slot moves and the verified IR gate.",
+      "missingTest": "Verify all default slot sets, eligibility boundaries and atomic locked swaps alongside existing shared slot and IR cases."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-08",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 164,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 33,
+          "name": "holds released players for 24 hours and reserves sealed bids without allowing concurrent overspend",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 128,
+          "name": "retains a sealed bid while completion is unknown, then uses the exact completion hold before awarding",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Waiver fixtures test release holds and pending bids that settle only after a verified completion hold.",
+      "missingTest": "Verify equal and zero FAAB bids, season/cycle resets, no carryover and offseason/fixture priority boundaries alongside existing hold tests."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-09",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 165,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 135,
+          "name": "uses only reverse finalized placement, rejects revoked ordering paths and supports unconsumed pick transfers",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        },
+        {
+          "path": "tests/integration/rookie-draft.test.ts",
+          "line": 74,
+          "name": "executes linear rookie entitlements with traded ownership, immutable consumption and correctable overflow",
+          "sha256": "1c5065c6e4db064ca4003ac313cb90777e90336e09ee6da932c03ecb74b93a1b"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Rookie fixtures check reverse finalized placement, rejected ordering modes, and immutable consumption with traded picks and overflow.",
+      "missingTest": "Verify undrafted acquisition and redraft pick rejection alongside overflow, linear ordering and transferred consumption."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-10",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 166,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify keeper defaults and full cross-season cost history, including waiver round floor and impossible earlier-round collisions.",
+      "missingTest": "Verify keeper defaults and full cross-season cost history, including waiver round floor and impossible earlier-round collisions."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-11",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 167,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 129,
+          "name": "rolls one salary sport independently, adds two once, expires its dead cap/floors/transfers and preserves overlapping accounts",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The salary fixture checks an independent rollover that applies the $2 increase once and preserves overlapping accounts.",
+      "missingTest": "Verify injured-player payroll, trade salary movement and inactive contract expiry alongside rollover and reservations."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-12",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 168,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 32,
+          "name": "settles 19 versus 7 at 8, releases reservations, preserves salary history and enforces release floors/cooldown",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        },
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 234,
+          "name": "prevents two concurrent sealed maximum bids from spending the same unreserved cap",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures check $19 and $7 settling at $8 with released reservations and reject simultaneous bids that exceed unreserved cap.",
+      "missingTest": "Verify sole bidder, minimum floor, tied priority and visibility alongside concurrent bids and second-price settlement."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-13",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 169,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 32,
+          "name": "settles 19 versus 7 at 8, releases reservations, preserves salary history and enforces release floors/cooldown",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        },
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 58,
+          "name": "credits only the reacquiring franchise's own dead cap exactly once after seven days",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The release and reacquisition fixtures exercise penalty floors, cooldown and crediting the franchise-specific dead cap once.",
+      "missingTest": "Verify an intervening owner erases the prior penalty and repeated release replaces the obligation without increasing the player floor."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-14",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 170,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 255,
+          "name": "permits a standalone universal current-cycle cap trade after sport deadlines while rejecting mixed player assets",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The standalone current-cycle cap trade settles after sport deadlines, conserves adjustments and rejects an accompanying late player asset.",
+      "missingTest": "Verify actual expiry and future-cycle and cross-sport rejection, preserving the later standalone universal deadline exception."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-15",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 171,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify revision invalidation, three-party acceptance, veto and worker retry under conflicting ownership and deadline changes.",
+      "missingTest": "Verify revision invalidation, three-party acceptance, veto and worker retry under conflicting ownership and deadline changes."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-16",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 172,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/salary-auctions.test.ts",
+          "line": 129,
+          "name": "rolls one salary sport independently, adds two once, expires its dead cap/floors/transfers and preserves overlapping accounts",
+          "sha256": "e8df437eaedf3177b1c1f701ef6aa61a935562cf2bbb392ee1267c0395b1b382"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The salary fixture checks an independent rollover that applies the $2 increase once and preserves overlapping accounts.",
+      "missingTest": "Verify ownership transfer and offseason removal with retained history alongside overlapping-cycle budget and salary rollover."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-17",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 173,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise denied routes, browser accessibility and responsive layout, pending reasons and secret handling as distinct verification targets.",
+      "missingTest": "Exercise denied routes, browser accessibility and responsive layout, pending reasons and secret handling as distinct verification targets."
+    },
+    {
+      "requirementId": "M4-SPEC-2137235-18",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 174,
+        "section": "25. Reconstructed acceptance matrix",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires separate actual build, browser, audit and populated-copy fingerprint evidence. A source assertion cannot prove a completed integrity run.",
+      "missingTest": "Requires separate actual build, browser, audit and populated-copy fingerprint evidence. A source assertion cannot prove a completed integrity run."
+    },
+    {
+      "requirementId": "M4-SPEC-63ccf23-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 178,
+        "section": "26. Completion protocol",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires reviewed delivery artifacts and manual acceptance instructions for each phase. A named behavior test cannot attest to the delivery protocol.",
+      "missingTest": "Requires reviewed delivery artifacts and manual acceptance instructions for each phase. A named behavior test cannot attest to the delivery protocol."
+    },
+    {
+      "requirementId": "M4-SPEC-effc772-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 182,
+        "section": "UI refinement clarification, November 26, 2026",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/roster-waivers.test.ts",
+          "line": 224,
+          "name": "validates conditional cuts before reservation and never releases them for cancelled or losing claims",
+          "sha256": "cea789bdf312a0a8b04586337fd1ceeeb1824366102d3341d9d429e5e94ed341"
+        },
+        {
+          "path": "tests/e2e/ui-refinements.spec.ts",
+          "line": 11,
+          "name": "compact league screens preserve navigation, draft scheduling, sport scoring and responsive settings",
+          "sha256": "3effc34b3a60e672c898b51115e737ba944b59c2cc0c4d7ff6fe17bd187671da"
+        },
+        {
+          "path": "tests/e2e/ui-refinements.spec.ts",
+          "line": 28,
+          "name": "FAAB preview is private and write-free; conditional cut is reserved only on final submission and cancelled safely",
+          "sha256": "3effc34b3a60e672c898b51115e737ba944b59c2cc0c4d7ff6fe17bd187671da"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The browser draft scenario checks the 60-second and America/New_York defaults, separate date and quarter-hour time controls, DST disambiguation, and preservation of the chosen UTC instant across a timer edit. The browser FAAB scenario checks that preview creates neither a claim nor a ledger entry and that final submission stores the conditional cut and reserves the bid. The waiver integration scenario checks that canceled, losing, and rejected claims retain the designated player and that a winning claim releases the player.",
+      "missingTest": "Verify that a saved non-default timer remains authoritative on reload or a schedule-only edit, and that a failed final submission rolls back both the reservation and the conditional-cut claim."
+    },
+    {
+      "requirementId": "M4-SPEC-06fac46-01",
+      "source": {
+        "path": "docs/M4_MASTER_SPECIFICATION.md",
+        "line": 186,
+        "section": "Confirmed M5 evidence-policy integration",
+        "sha256": "7d689e80f87d39823863c2eddab6dbfba4b363ff137cf41a810bcc2becaa713b"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/nba-position-policy.test.ts",
+          "line": 15,
+          "name": "prefers compatible granular in the applicable period, never broadens it or arbitrarily unions conflicts",
+          "sha256": "c09fc3f4af721831abce7a1cd624ffa212cdd0d47ee37d7849f06f662a34b7ae"
+        },
+        {
+          "path": "tests/integration/observed-box-clock.test.ts",
+          "line": 55,
+          "name": "starts only at the first complete validated box and preserves one shared deadline through replay, corrections and failover",
+          "sha256": "c578de449fa865bc1b74c235b843972c8cfa7ef3f5340870e1b93099fbf66fae"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures exercise NBA family precedence and complete-box anchoring under the later operational authority.",
+      "missingTest": "Exercise the independent season and fantasy-week preservation paths and position flexibility alongside the operational adapters.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M5-SPEC-71b1712-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 3,
+        "section": "M5 authoritative professional data specification",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify actual provider-to-website coverage and the restricted-adapter boundary separately from historical authority text and isolated fixtures.",
+      "missingTest": "Verify actual provider-to-website coverage and the restricted-adapter boundary separately from historical authority text and isolated fixtures."
+    },
+    {
+      "requirementId": "M5-SPEC-5de0e97-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 7,
+        "section": "Invariants",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify populated-copy invariance for archive/V5 fingerprints and canonical competitive ledgers alongside all 56 V9 actions and withheld unknowns.",
+      "missingTest": "Verify populated-copy invariance for archive/V5 fingerprints and canonical competitive ledgers alongside all 56 V9 actions and withheld unknowns."
+    },
+    {
+      "requirementId": "M5-SPEC-5de0e97-02",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 9,
+        "section": "Invariants",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise contradictory crosswalk IDs and threshold/carryover evidence together while ensuring historical roles cannot grant positions.",
+      "missingTest": "Exercise contradictory crosswalk IDs and threshold/carryover evidence together while ensuring historical roles cannot grant positions."
+    },
+    {
+      "requirementId": "M5-SPEC-5de0e97-03",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 11,
+        "section": "Invariants",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 9,
+          "name": "uses starting-pitcher priority, otherwise batting, irrespective of realized score",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 10,
+          "name": "retains missing starter evidence and conflicting duplicate roles rather than selecting the larger score",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 19,
+          "name": "reconciles explicit zero batting placeholders without treating GP1 as evidence of batting or inventing DNP",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Historical preparation fixtures check starter priority, batting for a nonstarter, unresolved participation and exclusive pitching with a batting placeholder.",
+      "missingTest": "Verify the same cases with reviewed operational source inputs."
+    },
+    {
+      "requirementId": "M5-SPEC-5de0e97-04",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 13,
+        "section": "Invariants",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify all clock fields remain distinct in real provider evidence and post-final corrections leave competition unchanged. Apply the later approved complete-box exception.",
+      "missingTest": "Verify all clock fields remain distinct in real provider evidence and post-final corrections leave competition unchanged. Apply the later approved complete-box exception.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M5-SPEC-cbae2bd-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 17,
+        "section": "Approved free-first strategy",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires verified source terms and usage rights plus a bounded hybrid adapter coverage review. An accessible endpoint establishes neither.",
+      "missingTest": "Requires verified source terms and usage rights plus a bounded hybrid adapter coverage review. An accessible endpoint establishes neither."
+    },
+    {
+      "requirementId": "M5-SPEC-cbae2bd-02",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 19,
+        "section": "Approved free-first strategy",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Measure actual publication-to-display delay by stage and verify central polling and rolling quota over distinct games and providers.",
+      "missingTest": "Measure actual publication-to-display delay by stage and verify central polling and rolling quota over distinct games and providers."
+    },
+    {
+      "requirementId": "M5-SPEC-cbae2bd-03",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 21,
+        "section": "Approved free-first strategy",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Reconcile immutable recovered bytes and verify independent multi-team fielding starts without summing overlapping totals.",
+      "missingTest": "Reconcile immutable recovered bytes and verify independent multi-team fielding starts without summing overlapping totals."
+    },
+    {
+      "requirementId": "M5-SPEC-cd74053-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 25,
+        "section": "Architecture",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Trace an authorized real observation through canonical decisions, the existing V9 ledger and score display; fixture coverage alone leaves provenance open.",
+      "missingTest": "Trace an authorized real observation through canonical decisions, the existing V9 ledger and score display; fixture coverage alone leaves provenance open."
+    },
+    {
+      "requirementId": "M5-SPEC-cd74053-02",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 27,
+        "section": "Architecture",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise same-revision contradictory payloads, older replays and unordered changed content across a persisted observation and decision history.",
+      "missingTest": "Exercise same-revision contradictory payloads, older replays and unordered changed content across a persisted observation and decision history."
+    },
+    {
+      "requirementId": "M5-SPEC-cd74053-03",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 29,
+        "section": "Architecture",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise lease expiry, failed owner release, page rollback and Retry-After with a single persisted budget across streams.",
+      "missingTest": "Exercise lease expiry, failed owner release, page rollback and Retry-After with a single persisted budget across streams."
+    },
+    {
+      "requirementId": "M5-SPEC-cd74053-04",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 31,
+        "section": "Architecture",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify authoritative publication and role metadata from permitted real sources through promotion while preserving unknowns, historical positions and canonical fielding starts.",
+      "missingTest": "Verify authoritative publication and role metadata from permitted real sources through promotion while preserving unknowns, historical positions and canonical fielding starts."
+    },
+    {
+      "requirementId": "M5-SPEC-cd74053-05",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 33,
+        "section": "Architecture",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "SUPERSEDED",
+      "rationale": "The blanket development promotion restriction reflects the original rollout. Later exact approvals enable narrow recurring policies while remaining restrictions still apply.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 62,
+        "section": "Engineering closure and exact promotion approval",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "missingTest": "Verify surviving decoder, restricted-provider and shared quota boundaries under the current exact promotion authority at lines 62–64 and 76."
+    },
+    {
+      "requirementId": "M5-SPEC-39c33dc-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 37,
+        "section": "Milestones",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify each provider-to-website milestone separately, including authoritative data, failure recovery and source rights.",
+      "missingTest": "Verify each provider-to-website milestone separately, including authoritative data, failure recovery and source rights."
+    },
+    {
+      "requirementId": "M5-SPEC-224b6bc-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 41,
+        "section": "Safety and rollout",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires exact target approval and independently reviewed rights, fingerprints, backups and rollback plan for a specific application.",
+      "missingTest": "Requires exact target approval and independently reviewed rights, fingerprints, backups and rollback plan for a specific application."
+    },
+    {
+      "requirementId": "M5-SPEC-224b6bc-02",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 43,
+        "section": "Safety and rollout",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify historical corrections and a reviewed provider switch converge on the same canonical ledger, fixed role and unchanged finalized outcome.",
+      "missingTest": "Verify historical corrections and a reviewed provider switch converge on the same canonical ledger, fixed role and unchanged finalized outcome."
+    },
+    {
+      "requirementId": "M5-SPEC-224b6bc-03",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 45,
+        "section": "Safety and rollout",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify actual provider field semantics and historical publication preservation against reviewed retained evidence, with an explicit reviewed source switch.",
+      "missingTest": "Verify actual provider field semantics and historical publication preservation against reviewed retained evidence, with an explicit reviewed source switch."
+    },
+    {
+      "requirementId": "M5-SPEC-224b6bc-04",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 47,
+        "section": "Safety and rollout",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise cross-period postponement and cancelled-only periods with the current conservative lock policy, and independently resolve playoff implications.",
+      "missingTest": "Exercise cross-period postponement and cancelled-only periods with the current conservative lock policy, and independently resolve playoff implications.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M5-SPEC-224b6bc-05",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 50,
+        "section": "Safety and rollout",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires retained source rights and application fingerprints for the exact NHL and MLB materializations plus real official-clock evidence where unavailable.",
+      "missingTest": "Requires retained source rights and application fingerprints for the exact NHL and MLB materializations plus real official-clock evidence where unavailable."
+    },
+    {
+      "requirementId": "M5-SPEC-310d3f1-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 54,
+        "section": "Confirmed operational evidence decisions — November 26, 2026",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/nba-position-policy.test.ts",
+          "line": 11,
+          "name": "maps every approved family and explicit category without unsupported expansion",
+          "sha256": "c09fc3f4af721831abce7a1cd624ffa212cdd0d47ee37d7849f06f662a34b7ae"
+        },
+        {
+          "path": "tests/unit/nba-position-policy.test.ts",
+          "line": 15,
+          "name": "prefers compatible granular in the applicable period, never broadens it or arbitrarily unions conflicts",
+          "sha256": "c09fc3f4af721831abce7a1cd624ffa212cdd0d47ee37d7849f06f662a34b7ae"
+        },
+        {
+          "path": "tests/unit/nba-position-policy.test.ts",
+          "line": 21,
+          "name": "lets a newer applicable family supersede stale granular and retains historical revision/retraction queries",
+          "sha256": "c09fc3f4af721831abce7a1cd624ffa212cdd0d47ee37d7849f06f662a34b7ae"
+        },
+        {
+          "path": "tests/unit/nba-position-policy.test.ts",
+          "line": 32,
+          "name": "fails closed before prospective observation/decision or after expiry without inventing effective/publication times",
+          "sha256": "c09fc3f4af721831abce7a1cd624ffa212cdd0d47ee37d7849f06f662a34b7ae"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Unit fixtures exercise the approved family mappings, precedence, conflict behavior and applicability.",
+      "missingTest": "The fixtures cover position mapping and conflict rules. Verify actual provider evidence and the complete NBA lineup slot behavior separately."
+    },
+    {
+      "requirementId": "M5-SPEC-310d3f1-02",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions — November 26, 2026",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [
+        {
+          "path": "tests/integration/observed-box-clock.test.ts",
+          "line": 55,
+          "name": "starts only at the first complete validated box and preserves one shared deadline through replay, corrections and failover",
+          "sha256": "c578de449fa865bc1b74c235b843972c8cfa7ef3f5340870e1b93099fbf66fae"
+        },
+        {
+          "path": "tests/integration/observed-box-clock.test.ts",
+          "line": 81,
+          "name": "requires audited replacement after invalidation and never shortens an already communicated deadline",
+          "sha256": "c578de449fa865bc1b74c235b843972c8cfa7ef3f5340870e1b93099fbf66fae"
+        },
+        {
+          "path": "tests/integration/observed-box-clock.test.ts",
+          "line": 109,
+          "name": "scores actual immutable starters through the observed anchor, accepts in-window corrections and blocks missing snapshots or invalid evidence",
+          "sha256": "c578de449fa865bc1b74c235b843972c8cfa7ef3f5340870e1b93099fbf66fae"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Complete-box fixtures exercise first valid anchor, replay and failover stability, and an audited replacement that cannot shorten the deadline.",
+      "missingTest": "Verify actual game start and first-final source semantics plus waiver clock and conservative start behavior separately from complete-box fixture tests.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 56,
+        "section": "Confirmed operational evidence decisions",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M5-SPEC-310d3f1-03",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 58,
+        "section": "Confirmed operational evidence decisions — November 26, 2026",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify positive provenance and missing-data behavior for each lifecycle category, and inspect authorization evidence for the exact A/B application.",
+      "missingTest": "Verify positive provenance and missing-data behavior for each lifecycle category, and inspect authorization evidence for the exact A/B application."
+    },
+    {
+      "requirementId": "M5-SPEC-1039415-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 62,
+        "section": "Engineering closure authority — November 26, 2026 Pacific",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires independent application receipts for the two exact reviewed targets and current policy state. Fixture tests cannot prove an applied target.",
+      "missingTest": "Requires independent application receipts for the two exact reviewed targets and current policy state. Fixture tests cannot prove an applied target."
+    },
+    {
+      "requirementId": "M5-SPEC-1039415-02",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 64,
+        "section": "Engineering closure authority — November 26, 2026 Pacific",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise both cutover clocks, old-body replay, semantic per-game deduplication and excluded domains, with independent evidence for real authorization scope.",
+      "missingTest": "Exercise both cutover clocks, old-body replay, semantic per-game deduplication and excluded domains, with independent evidence for real authorization scope."
+    },
+    {
+      "requirementId": "M5-SPEC-1039415-03",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 66,
+        "section": "Engineering closure authority — November 26, 2026 Pacific",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires independent inventory reconciliation that distinguishes observed and physical clocks and separates the two sets of 40 NHL targets.",
+      "missingTest": "Requires independent inventory reconciliation that distinguishes observed and physical clocks and separates the two sets of 40 NHL targets."
+    },
+    {
+      "requirementId": "M5-SPEC-1039415-04",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 68,
+        "section": "Engineering closure authority — November 26, 2026 Pacific",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "SUPERSEDED",
+      "rationale": "The pending application statement has been superseded by the exact approval and application recorded at line 76.",
+      "controllingDecision": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 76,
+        "section": "Final M5 eligibility application",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      }
+    },
+    {
+      "requirementId": "M5-SPEC-1039415-05",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 70,
+        "section": "Engineering closure authority — November 26, 2026 Pacific",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Independently corroborate remaining historical field gaps and operational latency. The 16/32 checklist count does not establish either.",
+      "missingTest": "Independently corroborate remaining historical field gaps and operational latency. The 16/32 checklist count does not establish either."
+    },
+    {
+      "requirementId": "M5-SPEC-1039415-06",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 72,
+        "section": "Engineering closure authority — November 26, 2026 Pacific",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires reviewed inventory, masks, chronology and original/derived fingerprints for all 44 cohorts and each quarantined vector.",
+      "missingTest": "Requires reviewed inventory, masks, chronology and original/derived fingerprints for all 44 cohorts and each quarantined vector."
+    },
+    {
+      "requirementId": "M5-SPEC-373cdb6-01",
+      "source": {
+        "path": "docs/M5_MASTER_SPECIFICATION.md",
+        "line": 76,
+        "section": "Exact final eligibility application — November 27, 2026",
+        "sha256": "74b55727339667e02bd5ca91985d524efc417f6e19552ad6e8699ff45fabca54"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires independent review of the exact 18-observation/18-decision application, 90 original fingerprints, expiry, backup and empty replay.",
+      "missingTest": "Requires independent review of the exact 18-observation/18-decision application, 90 original fingerprints, expiry, backup and empty replay."
+    },
+    {
+      "requirementId": "M6-SPEC-920353b-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 3,
+        "section": "M6.0 historical simulation dataset specification",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify the recorded authorization and preservation of all 56 active rules with acceptance artifacts appropriate to the offline phase.",
+      "missingTest": "Verify the recorded authorization and preservation of all 56 active rules with acceptance artifacts appropriate to the offline phase."
+    },
+    {
+      "requirementId": "M6-SPEC-93a48c5-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 7,
+        "section": "Source and storage contract",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires hashes and independent physical row counts for each retained archive and a verified separation from operational storage.",
+      "missingTest": "Requires hashes and independent physical row counts for each retained archive and a verified separation from operational storage."
+    },
+    {
+      "requirementId": "M6-SPEC-93a48c5-02",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 9,
+        "section": "Source and storage contract",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Exercise replay with fixed bytes/configuration and varying runtime timestamps, comparing all manifest counts, provenance and semantic hashes.",
+      "missingTest": "Exercise replay with fixed bytes/configuration and varying runtime timestamps, comparing all manifest counts, provenance and semantic hashes."
+    },
+    {
+      "requirementId": "M6-SPEC-93a48c5-03",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 11,
+        "section": "Source and storage contract",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/m62-outcome-settlement.test.ts",
+          "line": 13,
+          "name": "settles explicit goalie DNP but keeps a genuinely absent row unknown",
+          "sha256": "b0a667fe014e28e496c7aba82c636e1fbfd3064cd4385afda3895c8bceb25889"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The outcome fixture leaves a missing row unscored and settles an explicit goalie nonparticipation separately.",
+      "missingTest": "Reconcile each population denominator separately on retained cohorts. Missingness and nonparticipation fixtures cannot establish archive totals."
+    },
+    {
+      "requirementId": "M6-SPEC-597dcae-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 15,
+        "section": "Evidence and chronological safety",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 12,
+          "name": "quarantines missing canonical NFL identities and preserves explicit DNP versus unknown",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The NFL preparation fixture quarantines a missing source player ID and prevents role selection.",
+      "missingTest": "Verify explicit ID conflicts and exclusion of a historical-only key from operational UUID resolution."
+    },
+    {
+      "requirementId": "M6-SPEC-597dcae-02",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 17,
+        "section": "Evidence and chronological safety",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 13,
+          "name": "requires known-at and effective-at by the simulated decision and never promotes retrospective estimates",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "A fixture rejects missing and future known-at values for simulated decisions while allowing applicable prior-season evidence.",
+      "missingTest": "Verify distinct scheduled, actual, completed and published clocks against reviewed source records."
+    },
+    {
+      "requirementId": "M6-SPEC-597dcae-03",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 19,
+        "section": "Evidence and chronological safety",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 9,
+          "name": "uses starting-pitcher priority, otherwise batting, irrespective of realized score",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 10,
+          "name": "retains missing starter evidence and conflicting duplicate roles rather than selecting the larger score",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 19,
+          "name": "reconciles explicit zero batting placeholders without treating GP1 as evidence of batting or inventing DNP",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Historical preparation fixtures check starter priority, batting for a nonstarter, unresolved participation and exclusive pitching with a batting placeholder.",
+      "missingTest": "Verify independent multi-team fielding counts, carryover and leakage thresholds on historical evidence."
+    },
+    {
+      "requirementId": "M6-SPEC-597dcae-04",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 21,
+        "section": "Evidence and chronological safety",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 11,
+          "name": "distinguishes historical estimated NBA positions from approved family/granular mapping",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 13,
+          "name": "requires known-at and effective-at by the simulated decision and never promotes retrospective estimates",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures distinguish granular, family-derived, estimated and unknown positions and reject retrospective estimates for decisions.",
+      "missingTest": "Verify the same strict exclusion and applicable dates in an independently reviewed historical cohort."
+    },
+    {
+      "requirementId": "M6-SPEC-597dcae-05",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 23,
+        "section": "Evidence and chronological safety",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/simulation-foundation.test.ts",
+          "line": 35,
+          "name": "preserves independent one-decimal V9 boundary vectors and never infers a goalie shutout",
+          "sha256": "b22aa0ee36662680a349640fda6a0ce524ebb9cf27fceaca9e623b09799eed97"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "A V9 boundary fixture checks that zero goals against does not create shutout evidence.",
+      "missingTest": "Independently verify actor/credit completeness, goalie decisions and conflicting NHL counts using reviewed retained evidence."
+    },
+    {
+      "requirementId": "M6-SPEC-3e7e617-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 27,
+        "section": "Readiness and later interfaces",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Reconcile each completeness denominator and leave expected counts and season boundaries unknown where no independent evidence closes them.",
+      "missingTest": "Reconcile each completeness denominator and leave expected counts and season boundaries unknown where no independent evidence closes them."
+    },
+    {
+      "requirementId": "M6-SPEC-3e7e617-02",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 29,
+        "section": "Readiness and later interfaces",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify each readiness class and separately quantify every bias/exclusion on reviewed populations without designating a V10 baseline.",
+      "missingTest": "Verify each readiness class and separately quantify every bias/exclusion on reviewed populations without designating a V10 baseline."
+    },
+    {
+      "requirementId": "M6-SPEC-3e7e617-03",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 31,
+        "section": "Readiness and later interfaces",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 8,
+          "name": "reuses the exact active V9 score/missing-mask evaluator without filling unknown statistics with zero",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        },
+        {
+          "path": "tests/unit/historical-preparation.test.ts",
+          "line": 14,
+          "name": "preserves production V9 parity for all six roles, including TE bonus and unknown TE classification",
+          "sha256": "1d3bda949d629d0d1b0d5bf4dfbfc208bec64fed8f438fe5a787e8bbb0f82abe"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Historical preparation fixtures compare all six roles to the production scoring engine and preserve a missing stat without zero imputation.",
+      "missingTest": "Exercise the combined historical interfaces and verify exact results on an independently accepted cohort."
+    },
+    {
+      "requirementId": "M6-SPEC-3e7e617-04",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 33,
+        "section": "Readiness and later interfaces",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify configurable sensitivity interfaces and independent results if authorized. The 0.5 percent objective remains an unverified target.",
+      "missingTest": "Verify configurable sensitivity interfaces and independent results if authorized. The 0.5 percent objective remains an unverified target."
+    },
+    {
+      "requirementId": "M6-SPEC-56b6086-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 37,
+        "section": "Exit evidence",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires independent cohort, chronology and fingerprint verification over the complete M6.0 evidence package.",
+      "missingTest": "Requires independent cohort, chronology and fingerprint verification over the complete M6.0 evidence package."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 41,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires exact approval and application receipts, backup and table fingerprints. A fixture cannot establish operational application.",
+      "missingTest": "Requires exact approval and application receipts, backup and table fingerprints. A fixture cannot establish operational application."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-02",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 43,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Verify the separate phase authorization and gate statuses. Configurable interfaces alone cannot establish phase acceptance.",
+      "missingTest": "Verify the separate phase authorization and gate statuses. Configurable interfaces alone cannot establish phase acceptance."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-03",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 45,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/simulation-foundation.test.ts",
+          "line": 30,
+          "name": "can acquire directly into shared IR with evidence while respecting total66 capacity",
+          "sha256": "b22aa0ee36662680a349640fda6a0ce524ebb9cf27fceaca9e623b09799eed97"
+        },
+        {
+          "path": "tests/unit/simulation-foundation.test.ts",
+          "line": 31,
+          "name": "supports a generic P bench candidate without granting SP or inventing a starter slot",
+          "sha256": "b22aa0ee36662680a349640fda6a0ce524ebb9cf27fceaca9e623b09799eed97"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Simulation fixtures exercise shared 66-seat capacity and generic P without SP or a new starting slot.",
+      "missingTest": "Verify every sport's exact slot vector, twelve-franchise baseline and persisted league overrides alongside shared capacity and generic P cases."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-04",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 47,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/simulation-foundation.test.ts",
+          "line": 28,
+          "name": "uses the previously specified sport-median spread formula and leaves a zero denominator unknown",
+          "sha256": "b22aa0ee36662680a349640fda6a0ce524ebb9cf27fceaca9e623b09799eed97"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The metric fixture checks the four-median spread formula and leaves a zero denominator unknown.",
+      "missingTest": "Formula coverage leaves separate mean reporting, real cross-sport balance and the absence of any downstream scaling to verify."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-05",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 49,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Independently reconcile all eleven frozen partitions and analytical predicates over 44 cohorts without promoting the frozen eligibility flags.",
+      "missingTest": "Independently reconcile all eleven frozen partitions and analytical predicates over 44 cohorts without promoting the frozen eligibility flags."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-06",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 51,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [],
+      "status": "MISSING_ASSERTION",
+      "rationale": "Requires independent terminal actor comparison for all 441 contradictions with retained lineage, original fingerprints and unfilled shutout/chronology fields.",
+      "missingTest": "Requires independent terminal actor comparison for all 441 contradictions with retained lineage, original fingerprints and unfilled shutout/chronology fields."
+    },
+    {
+      "requirementId": "M6-SPEC-f5a811d-07",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 53,
+        "section": "November 27, 2026 authority: M6.0–M6.3",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/simulation-foundation.test.ts",
+          "line": 19,
+          "name": "allows a later-game lineup update while retaining an earlier locked assignment",
+          "sha256": "b22aa0ee36662680a349640fda6a0ce524ebb9cf27fceaca9e623b09799eed97"
+        },
+        {
+          "path": "tests/unit/simulation-foundation.test.ts",
+          "line": 27,
+          "name": "withholds incomplete outcomes from scoring and ranking, including negative known complete scores",
+          "sha256": "b22aa0ee36662680a349640fda6a0ce524ebb9cf27fceaca9e623b09799eed97"
+        },
+        {
+          "path": "tests/unit/m62-outcome-settlement.test.ts",
+          "line": 26,
+          "name": "does not let future terminal participation affect earlier draft or lineup decisions",
+          "sha256": "b0a667fe014e28e496c7aba82c636e1fbfd3064cd4385afda3895c8bceb25889"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "Fixtures retain an earlier locked assignment, withhold incomplete outcomes from rankings and reject hindsight from terminal participation.",
+      "missingTest": "Verify roster ownership, capacity, expected-point decisions and selected-role scoring on independently accepted historical evidence before official baseline acceptance."
+    },
+    {
+      "requirementId": "M6-SPEC-705f0c5-01",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 57,
+        "section": "November 27, 2026: approved D1–D6 execution authority",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/m61-methodology.test.ts",
+          "line": 5,
+          "name": "preregisters sixty seeds and balances every group without outcome inputs",
+          "sha256": "4bf7083903304d2dd8638524518566dffc1394b41ca85cb0c1ba00de891f9988"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The methodology fixture checks sixty seeds and balances the extra shared bench seat across each group.",
+      "missingTest": "The seed and allocation checks leave all six choices to verify together against the frozen approved policy and independently closed season inventories."
+    },
+    {
+      "requirementId": "M6-SPEC-705f0c5-02",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 59,
+        "section": "November 27, 2026: approved D1–D6 execution authority",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/m61-methodology.test.ts",
+          "line": 23,
+          "name": "does not let an approved policy substitute for accepted cohorts",
+          "sha256": "4bf7083903304d2dd8638524518566dffc1394b41ca85cb0c1ba00de891f9988"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "A fixture checks the accepted-cohort guard rejects an invalid acceptance package even with a policy fingerprint.",
+      "missingTest": "Requires independent completion days, closed inventory, participation and NHL statistics before accepting any strict cohort."
+    },
+    {
+      "requirementId": "M6-SPEC-705f0c5-03",
+      "source": {
+        "path": "docs/M6_MASTER_SPECIFICATION.md",
+        "line": 61,
+        "section": "November 27, 2026: approved D1–D6 execution authority",
+        "sha256": "414d6783163e9687201f7cd59dad0c39e68bedfef134ee1ab480852ec1661900"
+      },
+      "assertions": [
+        {
+          "path": "tests/unit/m61-methodology.test.ts",
+          "line": 10,
+          "name": "protects both exposed-season holdout designation and reserved seeds",
+          "sha256": "4bf7083903304d2dd8638524518566dffc1394b41ca85cb0c1ba00de891f9988"
+        }
+      ],
+      "status": "MAPPED_ASSERTIONS",
+      "rationale": "The holdout guard rejects a 2025 campaign and a reserved seed while permitting a reviewed validation seed in the fixture.",
+      "missingTest": "Verify the full runner guards for every reserved seed and 2025 campaign, and independently review published exposure history."
+    }
+  ]
+}

@@ -5061,7 +5061,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-ac3f7be-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-ac3f7be-02",
@@ -5093,7 +5098,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-ac3f7be-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-69b3a84-01",
@@ -5129,7 +5139,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-69b3a84-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-69b3a84-02",
@@ -5184,7 +5199,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-69b3a84-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-01",
@@ -5252,7 +5272,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-02",
@@ -5289,7 +5314,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-03",
@@ -5331,7 +5361,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-04",
@@ -5376,7 +5411,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-04",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-05",
@@ -5412,7 +5452,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-06",
@@ -5451,7 +5496,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-06",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2a41f0e-07",
@@ -5490,7 +5540,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2a41f0e-07",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-d3daa76-01",
@@ -5566,7 +5621,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-d3daa76-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-d3daa76-02",
@@ -5640,7 +5700,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-d3daa76-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-cb3ee34-01",
@@ -5693,7 +5758,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-cb3ee34-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-cb3ee34-02",
@@ -5751,7 +5821,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-cb3ee34-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-54c1ff6-01",
@@ -5809,7 +5884,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-54c1ff6-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-01",
@@ -5857,7 +5937,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-02",
@@ -5904,7 +5989,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-03",
@@ -5946,7 +6036,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-04",
@@ -5999,7 +6094,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-05",
@@ -6041,7 +6141,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-06",
@@ -6083,7 +6188,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-06",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-9b6536d-07",
@@ -6133,7 +6243,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9b6536d-07",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-66adb8b-01",
@@ -6200,7 +6315,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-66adb8b-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-65194d6-01",
@@ -6245,7 +6365,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-65194d6-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-65194d6-02",
@@ -6290,7 +6415,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-65194d6-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-65194d6-03",
@@ -6335,7 +6465,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-65194d6-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-65194d6-04",
@@ -6380,7 +6515,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-65194d6-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-65194d6-05",
@@ -6425,7 +6565,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-65194d6-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-65194d6-06",
@@ -6472,7 +6617,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-65194d6-06",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-6118b76-01",
@@ -6532,7 +6682,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-6118b76-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-91fc5e6-01",
@@ -6617,7 +6772,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-91fc5e6-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-9406b03-01",
@@ -6685,7 +6845,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9406b03-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-dde17c2-01",
@@ -6743,7 +6908,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-dde17c2-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-dde17c2-02",
@@ -6838,7 +7008,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-dde17c2-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-15c1ec8-01",
@@ -6906,7 +7081,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-15c1ec8-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-9e0e976-01",
@@ -6981,7 +7161,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-9e0e976-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-e88d87e-01",
@@ -7058,7 +7243,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-e88d87e-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-85758b1-01",
@@ -7117,7 +7307,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-85758b1-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-605affc-01",
@@ -7189,7 +7384,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-605affc-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-48e90c7-01",
@@ -7251,7 +7451,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-48e90c7-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-77d3ecb-01",
@@ -7317,7 +7522,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-77d3ecb-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-02c630e-01",
@@ -7399,7 +7609,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-02c630e-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-965a6df-01",
@@ -7478,7 +7693,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-965a6df-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-1cf4aac-01",
@@ -7560,7 +7780,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-1cf4aac-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-01",
@@ -7592,7 +7817,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-02",
@@ -7639,7 +7869,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-03",
@@ -7671,7 +7906,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-04",
@@ -7703,7 +7943,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-05",
@@ -7743,7 +7988,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-06",
@@ -7783,7 +8033,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-06",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-07",
@@ -7823,7 +8078,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-07",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-08",
@@ -7863,7 +8123,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-08",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-09",
@@ -7913,7 +8178,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-09",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-10",
@@ -7945,7 +8215,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-10",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-11",
@@ -7982,7 +8257,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-11",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-12",
@@ -8021,7 +8301,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-12",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-fee646d-13",
@@ -8053,7 +8338,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-fee646d-13",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-cfa20ce-01",
@@ -8132,7 +8422,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-cfa20ce-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-cfa20ce-02",
@@ -8181,7 +8476,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-cfa20ce-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-6bba434-01",
@@ -8267,7 +8567,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-6bba434-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-01",
@@ -8299,7 +8604,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2137235-02",
@@ -8331,7 +8641,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2137235-03",
@@ -8383,7 +8698,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-04",
@@ -8431,7 +8751,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-04",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-05",
@@ -8473,7 +8798,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-05",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-06",
@@ -8518,7 +8848,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-06",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-07",
@@ -8569,7 +8904,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-07",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-08",
@@ -8634,7 +8974,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-08",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-09",
@@ -8692,7 +9037,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-09",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-10",
@@ -8750,7 +9100,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-10",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2137235-11",
@@ -8810,7 +9165,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-11",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-12",
@@ -8869,7 +9229,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-12",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-13",
@@ -8920,7 +9285,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-13",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-14",
@@ -8959,7 +9329,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-14",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-15",
@@ -9008,7 +9383,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-15",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2137235-16",
@@ -9074,7 +9454,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-16",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-2137235-17",
@@ -9128,7 +9513,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-17",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-2137235-18",
@@ -9167,7 +9557,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-2137235-18",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-63ccf23-01",
@@ -9199,7 +9594,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-63ccf23-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M4-SPEC-effc772-01",
@@ -9254,7 +9654,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-effc772-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M4-SPEC-06fac46-01",
@@ -9308,7 +9713,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M4-SPEC-06fac46-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M5-SPEC-71b1712-01",
@@ -9343,7 +9753,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-71b1712-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-5de0e97-01",
@@ -9407,7 +9822,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-5de0e97-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-5de0e97-02",
@@ -9458,7 +9878,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-5de0e97-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-5de0e97-03",
@@ -9489,7 +9914,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-5de0e97-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M5-SPEC-5de0e97-04",
@@ -9540,7 +9970,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-5de0e97-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cbae2bd-01",
@@ -9579,7 +10014,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cbae2bd-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cbae2bd-02",
@@ -9626,7 +10066,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cbae2bd-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cbae2bd-03",
@@ -9669,7 +10114,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cbae2bd-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cd74053-01",
@@ -9715,7 +10165,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cd74053-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cd74053-02",
@@ -9756,7 +10211,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cd74053-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cd74053-03",
@@ -9800,7 +10260,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cd74053-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cd74053-04",
@@ -9860,7 +10325,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cd74053-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-cd74053-05",
@@ -9910,7 +10380,12 @@
       "ownerAction": null,
       "authority": "LEGACY_SUPERSEDED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-cd74053-05",
+        "status": "SUPERSEDED"
+      }
     },
     {
       "id": "M5-SPEC-39c33dc-01",
@@ -9971,7 +10446,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-39c33dc-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-224b6bc-01",
@@ -10014,7 +10494,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-224b6bc-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-224b6bc-02",
@@ -10073,7 +10558,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-224b6bc-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-224b6bc-03",
@@ -10131,7 +10621,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-224b6bc-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-224b6bc-04",
@@ -10188,7 +10683,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-224b6bc-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-224b6bc-05",
@@ -10239,7 +10739,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-224b6bc-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-310d3f1-01",
@@ -10277,7 +10782,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-310d3f1-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M5-SPEC-310d3f1-02",
@@ -10333,7 +10843,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-310d3f1-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M5-SPEC-310d3f1-03",
@@ -10389,7 +10904,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-310d3f1-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-1039415-01",
@@ -10432,7 +10952,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-1039415-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-1039415-02",
@@ -10496,7 +11021,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-1039415-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-1039415-03",
@@ -10547,7 +11077,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-1039415-03",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-1039415-04",
@@ -10596,7 +11131,12 @@
       "ownerAction": null,
       "authority": "LEGACY_SUPERSEDED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-1039415-04",
+        "status": "SUPERSEDED"
+      }
     },
     {
       "id": "M5-SPEC-1039415-05",
@@ -10639,7 +11179,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-1039415-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-1039415-06",
@@ -10687,7 +11232,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-1039415-06",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M5-SPEC-373cdb6-01",
@@ -10727,7 +11277,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M5-SPEC-373cdb6-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-920353b-01",
@@ -10768,7 +11323,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-920353b-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-93a48c5-01",
@@ -10819,7 +11379,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-93a48c5-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-93a48c5-02",
@@ -10861,7 +11426,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-93a48c5-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-93a48c5-03",
@@ -10912,7 +11482,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-93a48c5-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-597dcae-01",
@@ -10959,7 +11534,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-597dcae-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-597dcae-02",
@@ -11018,7 +11598,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-597dcae-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-597dcae-03",
@@ -11068,7 +11653,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-597dcae-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-597dcae-04",
@@ -11120,7 +11710,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-597dcae-04",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-597dcae-05",
@@ -11168,7 +11763,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-597dcae-05",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-3e7e617-01",
@@ -11215,7 +11815,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-3e7e617-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-3e7e617-02",
@@ -11265,7 +11870,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-3e7e617-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-3e7e617-03",
@@ -11331,7 +11941,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-3e7e617-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-3e7e617-04",
@@ -11402,7 +12017,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-3e7e617-04",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-56b6086-01",
@@ -11459,7 +12079,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-56b6086-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-01",
@@ -11505,7 +12130,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-01",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-02",
@@ -11554,7 +12184,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-02",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-03",
@@ -11601,7 +12236,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-04",
@@ -11640,7 +12280,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-04",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-05",
@@ -11703,7 +12348,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-05",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-06",
@@ -11749,7 +12399,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-06",
+        "status": "MISSING_ASSERTION"
+      }
     },
     {
       "id": "M6-SPEC-f5a811d-07",
@@ -11804,7 +12459,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-f5a811d-07",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-705f0c5-01",
@@ -11862,7 +12522,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-705f0c5-01",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-705f0c5-02",
@@ -11915,7 +12580,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-705f0c5-02",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M6-SPEC-705f0c5-03",
@@ -11961,7 +12631,12 @@
       "ownerAction": null,
       "authority": "CONFIRMED",
       "traceabilityConfidence": "DOMAIN_PATHS_VERIFIED_NOT_ASSERTION_LEVEL",
-      "checklistChecked": null
+      "checklistChecked": null,
+      "assertionAudit": {
+        "report": "reports/product-clause-assertions.json",
+        "requirementId": "M6-SPEC-705f0c5-03",
+        "status": "MAPPED_ASSERTIONS"
+      }
     },
     {
       "id": "M0-ORIGINAL",
@@ -16440,5 +17115,6 @@
         "control-center/product.test.ts"
       ]
     }
-  ]
+  ],
+  "assertionAuditReport": "reports/product-clause-assertions.json"
 }

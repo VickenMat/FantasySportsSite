@@ -1,14 +1,37 @@
 """Read-only repository reconciliation; emits public product documentation, not task grants.
-Run python3 scripts/product_catalogue/reconcile.py [--check]. No database or network.
+Run python3 scripts/product_catalogue/reconcile.py [--check] [--baseline-revision SHA].
+No database or network.
 """
 from pathlib import Path
-import collections,hashlib,json,re,subprocess,sys
+import argparse,collections,hashlib,json,re
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'docs/product'
 ORIG='fantasy_evolution_codex_v9_website_md'
+# Synchronized product baseline recorded in docs/product/COMPLETION_REPORT.md.
+BASELINE_REVISION = '25abb8aa9205297f34afe4c3290648090047b417'
+# Reviewed navigation links whose paths may be inaccessible in restricted worktrees.
+RESTRICTED_DOMAIN_PATHS = {
+ 'scripts/automation/product_intake.py',
+ 'scripts/automation/product_management.py',
+}
 def read(p):return (ROOT/p).read_text()
 def digest(p):return hashlib.sha256((ROOT/p).read_bytes()).hexdigest()
-def existing(paths):return [p for p in paths if (ROOT/p).exists()]
+
+
+def existing(paths):
+ found = []
+ for path in paths:
+  try:
+   present = (ROOT / path).exists()
+  except PermissionError:
+   # Restricted worktrees can preserve recorded navigation links.
+   # Assertion and source references still require direct validation.
+   if path not in RESTRICTED_DOMAIN_PATHS:
+    raise
+   present = True
+  if present:
+   found.append(path)
+ return found
 def mapping(text):
  t=text.lower()
  domains=[
@@ -36,6 +59,14 @@ def mapping(text):
  if re.search('simulat|seed|cohort|historical|methodolog|ranking|uncertainty|holdout|partition',t):
   files+=existing(['src/simulation/methodology/acceptance.ts','src/simulation/methodology/uncertainty.ts','src/simulation/engine.ts']);tests+=existing(['tests/unit/m61-methodology.test.ts','tests/unit/m62-outcome-settlement.test.ts'])
  return sorted(set(files)), sorted(set(tests))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check', action='store_true', help='Check the existing catalogue and report hash.')
+parser.add_argument('--baseline-revision', default=BASELINE_REVISION, metavar='SHA',
+                    help='Full baseline commit SHA supplied independently of the generated catalogue.')
+args = parser.parse_args()
+if not re.fullmatch(r'[0-9a-f]{40}', args.baseline_revision):
+ parser.error('--baseline-revision requires a full lowercase commit SHA')
+
 REQ=[]
 def add(i,title,path,line,section,milestone,kind,status,authority='CONFIRMED',checked=None):
  fs,ts=mapping(title+' '+section)
@@ -118,12 +149,83 @@ for row in REQ:
  if path.endswith('01_PRODUCT_AND_RULES.md') and 'no default superflex' in text:
   row['ownerDecision']={'status':'SUPERSEDED','reference':'docs/M4_MASTER_SPECIFICATION.md:60','resolution':'Latest reconstructed M4 default includes SUPERFLEX; preserve configured overrides.'}
 counts={m:dict(collections.Counter('checked' if r['checklistChecked'] else 'unchecked' for r in REQ if r['milestone']==m and r['kind']=='CHECKLIST')) for m in ['M4','M5','M6']}
-result={'version':'PRODUCT_REQUIREMENTS_V1','generatedFromCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'authorityNotes':['Milestone checklist counts are scoped mechanisms, not a product completion percentage.','Source clauses preserve later authority addenda and earlier historical text together; latest explicitly confirmed amendment wins.','Domain-linked existing paths are navigation evidence, not proof that every clause has an independent test assertion.','The original 185 M4 scenarios were not recovered; do not claim exhaustive recovered coverage.','Original milestone names retain original definitions; M6.4–M6.9, V10, contract automation and M7 remain unauthorized.'],'checklistAccounting':counts,'requirements':REQ}
-encoded=json.dumps(result,indent=2,ensure_ascii=False)+'\n';target=OUT/'requirements.json'
-if '--check' in sys.argv:
- old=json.loads(target.read_text());result['generatedFromCommit']=old['generatedFromCommit']
- assert json.dumps(result,indent=2,ensure_ascii=False)+'\n'==target.read_text(),'Requirements catalogue is stale'
-else:target.write_text(encoded)
-assert len({r['id'] for r in REQ})==len(REQ)
-assert counts=={'M4':{'checked':60},'M5':{'checked':16,'unchecked':16},'M6':{'checked':19,'unchecked':9}},counts
+ASSERTION_REPORT = 'reports/product-clause-assertions.json'
+
+
+def validate_audit_reference(reference, prefix):
+ path = reference['path']
+ relative = Path(path)
+ local = ROOT / relative
+ if (relative.is_absolute() or '..' in relative.parts
+     or not local.is_relative_to(ROOT / prefix) or local.resolve() != local
+     or digest(path) != reference['sha256']):
+  raise ValueError(f'Stale or invalid assertion audit reference: {path}')
+ lines = read(path).splitlines()
+ line = reference['line']
+ if type(line) is not int or not 1 <= line <= len(lines):
+  raise ValueError(f'Invalid assertion audit line: {path}:{line}')
+ return lines, line
+
+
+def link_assertion_audit(requirements, report):
+ source_clauses = {row['id']: row for row in requirements if row['kind'] == 'SOURCE_CLAUSE'}
+ entries = report['clauses']
+ by_id = {entry['requirementId']: entry for entry in entries}
+ if len(entries) != len(by_id) or by_id.keys() != source_clauses.keys():
+  raise ValueError('Assertion audit must cover each current source clause exactly once')
+ for requirement_id, row in source_clauses.items():
+  entry = by_id[requirement_id]
+  if entry['source'] != row['source']:
+   raise ValueError(f'Assertion audit needs source review: {requirement_id}')
+  status = entry['status']
+  assertions = entry['assertions']
+  if status == 'MAPPED_ASSERTIONS' and assertions:
+   for assertion in assertions:
+    lines, line = validate_audit_reference(assertion, 'tests')
+    if not re.search(r'\b(?:it|test)(?:\.[A-Za-z]+)*\s*\(|\bdef\s+test_', lines[line-1]) or assertion['name'] not in '\n'.join(lines[line-1:line+4]):
+     raise ValueError(f'Named test declaration changed: {assertion["path"]}:{line}')
+  elif status == 'MISSING_ASSERTION' and not assertions and entry.get('missingTest'):
+   pass
+  elif status == 'SUPERSEDED' and not assertions and entry.get('controllingDecision'):
+   if row['authority'] != 'LEGACY_SUPERSEDED':
+    raise ValueError(f'Assertion audit conflicts with clause authority: {requirement_id}')
+  else:
+   raise ValueError(f'Invalid assertion audit status: {requirement_id}')
+  if 'controllingDecision' in entry:
+   validate_audit_reference(entry['controllingDecision'], 'docs')
+  row['assertionAudit'] = {
+   'report': ASSERTION_REPORT,
+   'requirementId': requirement_id,
+   'status': status,
+  }
+
+
+target = OUT / 'requirements.json'
+report_path = ROOT / ASSERTION_REPORT
+report = json.loads(report_path.read_text())
+link_assertion_audit(REQ, report)
+base_commit = args.baseline_revision
+result={'version':'PRODUCT_REQUIREMENTS_V1','generatedFromCommit':base_commit,'authorityNotes':['Milestone checklist counts are scoped mechanisms, not a product completion percentage.','Source clauses preserve later authority addenda and earlier historical text together; latest explicitly confirmed amendment wins.','Domain-linked existing paths are navigation evidence, not proof that every clause has an independent test assertion.','The original 185 M4 scenarios were not recovered; do not claim exhaustive recovered coverage.','Original milestone names retain original definitions; M6.4–M6.9, V10, contract automation and M7 remain unauthorized.'],'checklistAccounting':counts,'requirements':REQ}
+result['assertionAuditReport'] = ASSERTION_REPORT
+encoded = json.dumps(result, indent=2, ensure_ascii=False) + '\n'
+requirements_sha = hashlib.sha256(encoded.encode('utf-8')).hexdigest()
+assert len({r['id'] for r in REQ}) == len(REQ)
+assert counts == {'M4': {'checked': 60}, 'M5': {'checked': 16, 'unchecked': 16}, 'M6': {'checked': 19, 'unchecked': 9}}, counts
+
+try:
+ current = target.read_text(encoding='utf-8')
+except FileNotFoundError:
+ current = None
+
+if args.check:
+ if encoded != current:
+  raise SystemExit('Requirements catalogue is stale')
+ if report['requirementsSha256'] != requirements_sha:
+  raise SystemExit('Assertion audit requirements hash is stale')
+else:
+ if encoded != current:
+  target.write_text(encoded, encoding='utf-8')
+ if report['requirementsSha256'] != requirements_sha:
+  report['requirementsSha256'] = requirements_sha
+  report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 print(json.dumps({'requirements':len(REQ),'checklists':counts,'sourceClauses':sum(r['kind']=='SOURCE_CLAUSE' for r in REQ),'networkCalls':0,'databaseWrites':0}))
