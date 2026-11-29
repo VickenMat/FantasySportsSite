@@ -1,11 +1,19 @@
 {
   "version": 1,
-  "delivery": "OWNER_USABILITY_2026_11_28",
+  "delivery": "PERSISTENT_STANDING_AUTHORIZATION_2026_11_28",
   "automatedVerificationPassed": true,
   "sources": [
     {
       "path": "control-center/attention.test.ts",
       "sha256": "3a225531d6adb62d50568c59f6548214f608b29dbc01dde9fca3bcaeeea2d651"
+    },
+    {
+      "path": "control-center/authorization-browser-check.mjs",
+      "sha256": "2376bdf306f770134338c0f26b87ccedb261e463e2d428aa301d3282f0682988"
+    },
+    {
+      "path": "control-center/bridge.py",
+      "sha256": "1e6ce84f8f0460c821666710cedf2ec9c8d417103accebd5c607ca75d93fa1d0"
     },
     {
       "path": "control-center/owner-language.test.ts",
@@ -24,12 +32,16 @@
       "sha256": "c35d9497d7bed282754f602066ccb647d08b615101c0453711f7fc86ae635bf7"
     },
     {
+      "path": "control-center/security.test.ts",
+      "sha256": "53807bb77cea6ba905a0e5979d2a7917f262e6ad634ad69162ae042d9a5a5167"
+    },
+    {
       "path": "control-center/security.ts",
-      "sha256": "a62988193dff8287f7f9cea1f7a48b1266a41f9556f164ceba3ec56c80f32bf9"
+      "sha256": "b474dd4291e24faf348a18a6a4f1b68d1146638725f92da625955601987f88dc"
     },
     {
       "path": "control-center/server.ts",
-      "sha256": "1b6076aacb385f790e28b62ddea09877cb1ad819ed10ba4944dc87041f16dc43"
+      "sha256": "3370577b822e2f1d91de873cba6517eabc04743cb38bbd659c500b891c1a7c0f"
     },
     {
       "path": "control-center/timezone.test.ts",
@@ -41,7 +53,7 @@
     },
     {
       "path": "control-center/ui/App.tsx",
-      "sha256": "30c98281eae809a2ede554d25592b36d99af123f8c00ef777f00507b450a1c21"
+      "sha256": "74a62537d32ae7bdd32fe1c285fe098cf93fa18f524a9231ab6619b2c5879bf2"
     },
     {
       "path": "control-center/ui/Expansion.tsx",
@@ -61,7 +73,7 @@
     },
     {
       "path": "control-center/ui/V2.tsx",
-      "sha256": "0c1c766b52daa36822530c090a40841b8920cfd9b4e872e66282c516555ef369"
+      "sha256": "da90bc9111db824c05fe83d3caa8ac6503784553ec5bc1e9ef40f566ba13d717"
     },
     {
       "path": "control-center/ui/expansion.types.ts",
@@ -89,7 +101,7 @@
     },
     {
       "path": "control-center/ui/types.ts",
-      "sha256": "b9c2f33217f5cd3050fee9896e95a004af8c5108bb438a8ffa2ac37a5adfed89"
+      "sha256": "f618e7d0ed56b5cc7244f6a5d5d5a1f6a1ccd7b95cb4a50f9ff6061058a6ce4b"
     },
     {
       "path": "control-center/usability-browser-check.mjs",
@@ -102,6 +114,42 @@
     {
       "path": "control-center/usage.ts",
       "sha256": "80de33bb56c68bca2415da5ec4fc26139e9b0d7c8d24c26f6e0d5e2e681fabf3"
+    },
+    {
+      "path": "scripts/automation/approval_duration.py",
+      "sha256": "8b172cd2f7e98b3a8107f2554530adc4995cc636dfa09d3ff2f4e032e4b4a48e"
+    },
+    {
+      "path": "scripts/automation/development.py",
+      "sha256": "64d7c1d86e60c01ef9bf12d316cf570cc7778b773ccabf02127a14a1f9cf0d6f"
+    },
+    {
+      "path": "scripts/automation/engine.py",
+      "sha256": "65e94cda1688fb38851f5ebce7fecaab0971a4117f222f7b9ca0789f67e3e8d9"
+    },
+    {
+      "path": "scripts/automation/maintenance_activation.py",
+      "sha256": "70277ddc4e1a7105e128074fdeb9e2edca5be7e1bfc53ea7781c4db35737158b"
+    },
+    {
+      "path": "scripts/automation/standing_activation.py",
+      "sha256": "b64cf2a86a65f14987e38de10c0030cb33a5d6985218b5c8f8858359368b4826"
+    },
+    {
+      "path": "scripts/automation/standing_duration.py",
+      "sha256": "703e35aa1faa716e33b8490a7a5cb46085b3605d16b4ab8ac3062caf5c7e3e02"
+    },
+    {
+      "path": "scripts/automation/workspace.py",
+      "sha256": "e95034a68b2d937bfc9f7d621c8668643c213cffa27cb62e932ac1e96cba3e3b"
+    },
+    {
+      "path": "tests/automation/test_approval_duration.py",
+      "sha256": "921b669973cf078d72eed3f9d5ed9ebc441ec1c05ade13a2e9c92972ba21c09c"
+    },
+    {
+      "path": "tests/automation/test_standing_duration.py",
+      "sha256": "1f904cc8baa439637c02abd7960109e378becbb115fd1dd6d90bd16ab76df913"
     }
   ],
   "evidence": [
@@ -120,6 +168,18 @@
     {
       "path": "reports/product-timezone-verification.json",
       "sha256": "dccdc4a528752e82459e4a0a9066d5fd788c323c4121cb7a34e0e46f826d0e2a"
+    },
+    {
+      "path": "reports/product-persistent-verification.json",
+      "sha256": "f2d32e1bafc05fcfa73829f0a17199b34f0fcd01beb8d47b7c16301778f93449"
+    },
+    {
+      "path": "reports/product-persistent-preservation.json",
+      "sha256": "0f7336078660b9d63dd458feb72f578d1265bc47d7bf18cb933d7ec50b384876"
+    },
+    {
+      "path": "reports/product-authorization-browser.json",
+      "sha256": "56c50dd00726917242a3e89a22ae087ffb571a3b275519b1346ac48e01f2c8ae"
     }
   ],
   "packets": [
@@ -199,6 +259,32 @@
         "docs/product/usability-screenshots/needs-your-attention-desktop.png",
         "docs/product/usability-screenshots/tasks-desktop.png",
         "docs/product/usability-screenshots/agents-desktop.png"
+      ]
+    },
+    {
+      "key": "standing-authorization",
+      "title": "Standing authorization: duration choices and revocation",
+      "expectedBehavior": "Ordinary standing review defaults to Until revoked, also offers one complete task workflow and simple temporary presets. No timestamp entry. Settings separates active authorization from paused execution and confirms exact revocation.",
+      "fixture": "Existing local owner session. Open and Cancel approval/revocation only; accepting this testing packet does not approve runtime authorization or start work.",
+      "url": "http://localhost:3100/",
+      "steps": [
+        {
+          "action": "Open Needs Your Attention and Review approval for DEV-PERSISTENT-001.",
+          "expected": "Until revoked is selected, one-time and temporary choices are available, and no datetime entry is required."
+        },
+        {
+          "action": "Inspect one-time and temporary choices, then Cancel.",
+          "expected": "One task workflow and1h/24h/7d/30d presets are clear; cancel records no decision."
+        },
+        {
+          "action": "Open Settings, read Standing authorization, open Revoke Authorization and Cancel.",
+          "expected": "Active/inactive status is truthful; the confirmation describes pause/history/emergency protection; Cancel leaves current authority unchanged."
+        }
+      ],
+      "screenshots": [
+        "docs/automation/authorization-screenshots/until-revoked-review.png",
+        "docs/automation/authorization-screenshots/temporary-review.png",
+        "docs/automation/authorization-screenshots/settings-current.png"
       ]
     }
   ]

@@ -163,7 +163,7 @@ class AutomationTests(unittest.TestCase):
         with self.assertRaises(SafetyError):self.engine.review('REVIEW-1',task_fingerprint(protected),'project_owner','different',evidence,'accept')
     def activation_fixture(self):
         root=self.repo/'scripts/automation';root.mkdir(parents=True)
-        names=['engine.py','orchestrator.py','task_queue.schema.json','approval_queue.schema.json','com.fantasyevolution.assisted.plist.in','prepare_activation.py']
+        names=['approval_duration.py','engine.py','orchestrator.py','task_queue.schema.json','approval_queue.schema.json','com.fantasyevolution.assisted.plist.in','prepare_activation.py']
         hashes={}
         for name in names:
             path=root/name;path.write_text('harmless activation fixture '+name);hashes[str(path.relative_to(self.repo))]=hashlib.sha256(path.read_bytes()).hexdigest()

@@ -4,14 +4,14 @@ import argparse,hashlib,json,os,plistlib,sys
 from pathlib import Path
 from engine import Engine,SafetyError,atomic_json,fingerprint,task_fingerprint
 
-CRITICAL=('scripts/automation/engine.py','scripts/automation/orchestrator.py',
+CRITICAL=('scripts/automation/approval_duration.py','scripts/automation/engine.py','scripts/automation/orchestrator.py',
           'scripts/automation/prepare_activation.py','scripts/automation/task_queue.schema.json',
           'scripts/automation/approval_queue.schema.json','scripts/automation/com.fantasyevolution.assisted.plist.in',
           'AGENTS.md','.gitignore','docs/AUTHORIZATION_POLICY.md','docs/DECISION_LOG.md',
           'docs/automation/AGENT_ROLES.md','package.json','package-lock.json')
 def prepare(repo,bind=False):
     engine=Engine(repo)
-    with engine.lock():
+    with engine.lock(), engine.lock('authorization', True):
         if engine.control()['mode']!='assisted':raise SafetyError('Prepare only while assisted and no cycle is active.')
         manifest_path=engine.owner_root/'docs/automation/ACTIVATION_MANIFEST.json'
         existing=engine.approvals()

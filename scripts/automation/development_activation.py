@@ -36,7 +36,7 @@ CONFIGURATION = {
     'additional_spending_usd': 0,
 }
 CRITICAL = (
-    'scripts/automation/engine.py', 'scripts/automation/development.py',
+    'scripts/automation/engine.py', 'scripts/automation/approval_duration.py', 'scripts/automation/development.py',
     'scripts/automation/development_activation.py', 'scripts/automation/orchestrator.py',
     'scripts/automation/task_queue.schema.json', 'scripts/automation/approval_queue.schema.json',
     'scripts/automation/com.fantasyevolution.development.plist.in',
@@ -191,7 +191,7 @@ def development_activation_plan(engine):
 def prepare(engine, bind_pending=False):
     if bind_pending:
         _owner_only()
-    with engine.lock():
+    with engine.lock(), engine.lock('authorization', True):
         if engine.control()['mode'] not in {'assisted', 'manual','paused','emergency_stop','approval_required'}:
             raise SafetyError('Prepare development scheduling only while the controller is inactive and assisted/manual.')
         approvals = engine.approvals()

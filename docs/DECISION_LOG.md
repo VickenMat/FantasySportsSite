@@ -30,3 +30,7 @@ A separate DEV-MAINTENANCE-001 review binds the registered exact grants; neither
 ## November 28 — owner-interface simplification
 
 The owner requests clearer navigation, Overview, Product Management and one Needs Your Attention inbox using existing mechanisms. Implementation and ordinary verified Git synchronization are authorized. Changed security-sensitive consent/control bytes require one exact runtime review; DEV-USABILITY-001 preserves previous maintenance grants, policy, limits, decisions and expiry rather than extending authority. Owner pause remains persisted until an explicit approve-and-continue. Human comprehension and manual acceptance are not inferred from automated browser checks.
+
+## November 28 — explicit usability activation and persistent-duration request
+
+The owner explicitly approved DEV-USABILITY-001 and authorized arming, installation and resume with its existing December 5, 5:00 PM Pacific expiration, limits, backlog and $0 spending; those steps were performed. The owner separately requests persistent, revocable ordinary standing authorization, one-time and preset temporary alternatives, with one new consolidated explicit review. Implementation is approved; DEV-PERSISTENT-001 runtime approval is pending. Preserve owner pause while the control/consent and authorization sources change, and preserve every earlier decision and manifest. New Until revoked decisions have no seven-day ceiling; legacy temporary decisions are not converted.

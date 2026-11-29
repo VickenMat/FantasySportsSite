@@ -157,6 +157,35 @@
         "recorded_at": "2026-11-29T02:23:41.026220Z",
         "source_reference": "Explicit owner chat approval: approve DEV-USABILITY-001 and authorize arming, installation and resume; preserve existing expiration, backlog, usage limits and $0 spending."
       }
+    },
+    {
+      "id": "DEV-PERSISTENT-001",
+      "exact_proposed_action": "Authorize the unchanged maintenance development scope until revoked, with explicit one-time and temporary alternatives.",
+      "why_approval_required": "The owner requested a new duration policy. Existing temporary approvals remain temporary; persistent runtime authority requires this separate exact decision.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.",
+      "affected_resources": [
+        "17 canonical maintenance tasks",
+        "10 exact offline file/check/data grants",
+        "Existing owned development scheduler only"
+      ],
+      "target_fingerprint": "98e7f17ec90113d482dc98ef73a851f684d714f39183a53e10318bf934ccee22",
+      "task_fingerprint": "00d85fa27965041c90ac020f830fa1275115a70b851c54549d0d0db2b98f8d53",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }

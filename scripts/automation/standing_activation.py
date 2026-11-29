@@ -72,7 +72,7 @@ def ensure_records(engine):
 
 def prepare(engine):
  owner()
- with engine.lock():
+ with engine.lock(),engine.lock('authorization',True):
   life=read_json(engine.runtime/'workspace/lifecycle.json',{})
   if engine.control()['mode']!='paused' or not life.get('ownerPause'):raise SafetyError('Expanded preparation requires persisted owner pause.')
   ensure_records(engine)
@@ -99,7 +99,7 @@ def prepare(engine):
 
 def verify_armed(engine):
  receipt=read_json(engine.runtime/'standing-activation.json',{})
- if receipt.get('approval_id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'}:
+ if receipt.get('approval_id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001','DEV-PERSISTENT-001'}:
   from maintenance_activation import verify_armed as verify_maintenance
   return verify_maintenance(engine,approval_id=receipt['approval_id'])
  p=plan(engine,True);r=read_json(engine.runtime/'standing-activation.json',{})
@@ -192,6 +192,8 @@ def automatic_operations(engine):
  """One existing cycle, shared model budget; no secondary queue or scheduler."""
  try:runtime_guard(engine)
  except (SafetyError,OSError,ValueError):return {'performed':False,'reason':'Expanded authority or owner admission inactive'}
+ from standing_duration import one_time
+ if one_time(engine):return {'performed':False,'reason':'One-time authorization covers one writable task attempt, not separate planning or operators.'}
  from product_intake import flush_approved
  from product_management import plan_pending
  from service_recovery import status as recovery_status,run

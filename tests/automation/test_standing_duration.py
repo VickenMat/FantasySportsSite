@@ -1,0 +1,114 @@
+"""Disposable exact standing reviews; no real scheduler or model launches."""
+import copy,datetime as dt,sys,unittest
+from pathlib import Path
+from unittest import mock
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts/automation'))
+import test_usability_activation as fixtures
+import maintenance_activation as activation
+import standing_duration as duration
+import standing_activation as standing
+from engine import SafetyError,atomic_json,read_json,stamp,now
+from approval_duration import approval_current
+
+class StandingDurationTests(unittest.TestCase):
+ def setUp(self):
+  self.f=fixtures.UsabilityReviewTests();self.f.setUp();self.f.approve();self.e=self.f.e;self.old=copy.deepcopy(self.e.approvals());self.old_state=copy.deepcopy(self.e.state())
+ def tearDown(self):self.f.tearDown()
+ def prepare(self):return activation.prepare(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID)
+ def approve(self,kind='until_revoked',preset=None):
+  p=self.prepare();q=self.e.approvals();a=next(a for a in q['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID);a.update(status='approved',decision={'actor_kind':'human','actor':'project_owner','recorded_at':stamp()},**duration.duration_fields(kind,preset));atomic_json(self.e.approval_path,q);activation.activate(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID);return next(a for a in q['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID)
+ def test_fresh_review_defaults_to_persistent_without_converting_prior_decisions(self):
+  self.prepare();a=self.e.approvals()['approvals'];self.assertTrue(all(x in a for x in self.old['approvals']));self.assertEqual(a[-1]['duration'],'until_revoked');self.assertIsNone(a[-1]['expires_at']);self.assertEqual(self.e.state(),self.old_state)
+ def test_unapproved_new_profile_cannot_arm(self):
+  self.prepare()
+  with self.assertRaises(SafetyError):activation.activate(self.e,approval_id=activation.PERSISTENT_APPROVAL_ID)
+ def test_persistent_approval_survives_seven_days_but_not_security_source_changes(self):
+  a=self.approve();self.assertTrue(approval_current(a,now()+dt.timedelta(days=3650)));standing.verify_armed(self.e)
+  path=self.f.f.fixture.root/'scripts/automation/engine.py';path.write_text('Changed security boundary')
+  with self.assertRaises(SafetyError):standing.verify_armed(self.e)
+ def test_temporary_presets_and_legacy_expiry_remain_distinct(self):
+  a=self.approve('temporary','30d');self.assertGreater((duration.parse_time(a['expires_at'])-now()).total_seconds(),29*86400);standing.verify_armed(self.e)
+  for x in self.old['approvals']:self.assertIn(x,self.e.approvals()['approvals'])
+  for args in [('temporary','forever'),('until_revoked','1h'),('bad',None)]:
+   with self.assertRaises(SafetyError):duration.duration_fields(*args)
+ def test_one_time_binds_one_attempt_without_mutating_approval_or_launch_history(self):
+  a=self.approve('one_time');q=self.e.approvals();r=duration.claim_once(self.e,'task',1);self.assertEqual(self.e.approvals(),q);self.assertEqual(self.e.state(),self.old_state)
+  duration.assert_task_binding(self.e,{'id':'task'},{'tasks':{'task':{'attempt_count':1}}})
+  with self.assertRaises(SafetyError):duration.claim_once(self.e,'other',1)
+  with self.assertRaises(SafetyError):duration.assert_task_binding(self.e,{'id':'other'},{'tasks':{'other':{'attempt_count':1}}})
+  duration.finish_once(self.e,r)
+  with self.assertRaises(SafetyError):standing.verify_armed(self.e)
+  with self.assertRaises(SafetyError):duration.claim_once(self.e,'task',2)
+  self.assertFalse(duration.status(self.e)['active']);self.assertEqual(duration.status(self.e)['status'],'completed')
+ def test_one_time_does_not_run_automatic_planning_or_operators(self):
+  self.approve('one_time');atomic_json(self.e.control_path,{'version':1,'mode':'development_autonomous'});atomic_json(self.e.runtime/'workspace/lifecycle.json',{'ownerPause':False})
+  with mock.patch('product_management.plan_pending',side_effect=AssertionError('No planning permitted')):
+   self.assertFalse(standing.automatic_operations(self.e)['performed'])
+ def payload(self,a):return {'approvalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True}
+ def test_revoke_is_exact_revocable_during_cycle_and_preserves_decision(self):
+  a=self.approve();decision=copy.deepcopy(a['decision'])
+  with self.e.lock():result=duration.revoke(self.e,self.payload(a))
+  self.assertEqual(result['status'],'revoked');self.assertTrue(result['ownerPause']);self.assertTrue(duration.status(self.e)['sourceValid']);self.assertFalse(duration.status(self.e)['active']);q=self.e.approvals()['approvals'];revoked=next(x for x in q if x['id']==a['id']);self.assertEqual(revoked['decision'],decision);self.assertTrue(all(x in q for x in self.old['approvals']))
+  with self.assertRaises(SafetyError):standing.verify_armed(self.e)
+ def test_revoke_preserves_emergency_stop(self):
+  a=self.approve();atomic_json(self.e.control_path,{'version':1,'mode':'emergency_stop','reason':'OWNER_EMERGENCY_STOP'});duration.revoke(self.e,self.payload(a));self.assertEqual(self.e.control()['mode'],'emergency_stop')
+ def test_revoke_requires_exact_confirmation_and_cannot_be_overwritten_by_decided_prepare(self):
+  a=self.approve();p=self.payload(a);p['targetFingerprint']='0'*64
+  with self.assertRaises(SafetyError):duration.revoke(self.e,p)
+  self.assertEqual(next(x for x in self.e.approvals()['approvals'] if x['id']==a['id'])['status'],'approved')
+  duration.revoke(self.e,self.payload(a))
+  with self.assertRaises(SafetyError):self.prepare()
+  self.assertEqual(next(x for x in self.e.approvals()['approvals'] if x['id']==a['id'])['status'],'revoked')
+ def test_capacity_wait_preserves_unused_one_time_authorization_and_counters(self):
+  a=self.approve('one_time');atomic_json(self.e.control_path,{'version':1,'mode':'development_autonomous'});atomic_json(self.e.runtime/'workspace/lifecycle.json',{'ownerPause':False})
+  state=self.e.state();state['executions']=[stamp() for _ in range(16)];self.e.save(state);before=copy.deepcopy(state['executions'])
+  result=self.e.develop(True);self.assertEqual(result['executed'],0);self.assertEqual(result['reason'],'MODEL_LAUNCH_BUDGET');self.assertEqual(self.e.state()['executions'],before);self.assertEqual(duration.use_record(self.e,a),{})
+ def test_one_time_executes_one_real_isolated_workflow_and_refuses_replay(self):
+  from test_development import DevelopmentTests
+  a=self.approve('one_time');atomic_json(self.e.control_path,{'version':1,'mode':'development_autonomous'});atomic_json(self.e.runtime/'workspace/lifecycle.json',{'ownerPause':False})
+  self.f.f.fixture.git('add','.');self.f.f.fixture.git('commit','-qm','Reviewed duration fixture')
+  with mock.patch.object(self.e,'quota_check',return_value=None):
+   result=self.e.develop(True,max_tasks=2,executor=lambda *args:DevelopmentTests.implement(None,*args),checker=lambda *args:[{'exitCode':0,'kind':'isolated_duration_fixture'}])
+  self.assertEqual(result['executed'],1);self.assertEqual(result['results'][0]['status'],'completed');self.assertEqual(len(self.e.state()['executions']),2);self.assertEqual(duration.use_record(self.e,a)['status'],'consumed');self.assertEqual(self.e.control()['mode'],'paused')
+  with self.assertRaises(SafetyError):standing.verify_armed(self.e)
+  self.assertEqual(self.f.f.fixture.git('status','--porcelain').strip(),b'')
+ def test_bridge_records_persistent_approval_without_arming_or_manual_expiry(self):
+  import importlib.util
+  path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('duration_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  p=self.prepare();result=bridge.control(self.e.owner_root,{'action':'approve','approvalId':activation.PERSISTENT_APPROVAL_ID,'targetFingerprint':p['target_fingerprint'],'taskFingerprint':p['task_fingerprint'],'duration':'until_revoked','confirmed':True})
+  self.assertFalse(result['armed']);self.assertFalse(result['installed']);a=next(a for a in self.e.approvals()['approvals'] if a['id']==activation.PERSISTENT_APPROVAL_ID);self.assertIsNone(a['expires_at']);self.assertEqual(a['duration'],'until_revoked');activation.plan(self.e,True,approval_id=activation.PERSISTENT_APPROVAL_ID)
+ def test_resume_and_revoke_serialize_admission_and_end_paused(self):
+  import threading
+  from workspace import Workspace
+  a=self.approve();workspace=Workspace(self.e.owner_root);verified=threading.Event();release=threading.Event();revoking=threading.Event();errors=[]
+  original=standing.verify_armed
+  def delayed(engine):
+   p=original(engine);verified.set();self.assertTrue(release.wait(3));return p
+  def resume():
+   try:workspace.action('resume',{'confirmed':True})
+   except Exception as error:errors.append(error)
+  def revoke():
+   revoking.set()
+   try:duration.revoke(self.e,self.payload(a))
+   except Exception as error:errors.append(error)
+  with mock.patch.object(standing,'verify_armed',side_effect=delayed):
+   first=threading.Thread(target=resume);first.start();self.assertTrue(verified.wait(3));second=threading.Thread(target=revoke);second.start();self.assertTrue(revoking.wait(3));release.set();first.join(3);second.join(3)
+  self.assertFalse(first.is_alive());self.assertFalse(second.is_alive());self.assertEqual(errors,[]);self.assertEqual(self.e.control()['mode'],'paused');self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+ def test_unrelated_approval_write_cannot_restore_revoked_history(self):
+  import threading,importlib.util
+  from engine import task_fingerprint
+  path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('concurrent_duration_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  a=self.approve();q=self.e.queue();other=copy.deepcopy(q['tasks'][0]);other['id']='OTHER-APPROVAL-TASK';other['authorization_scope']={'actions':['enable_unattended'],'approval_id':'OTHER-APPROVAL','target_fingerprint':'c'*64};q['tasks'].append(other);atomic_json(self.e.queue_path,q)
+  approvals=self.e.approvals();pending=copy.deepcopy(a);pending.update(id='OTHER-APPROVAL',status='pending',decision=None,target_fingerprint='c'*64,task_fingerprint=task_fingerprint(other),scope=['enable_unattended']);pending.pop('duration',None);approvals['approvals'].append(pending);atomic_json(self.e.approval_path,approvals)
+  inside=threading.Event();release=threading.Event();revoking=threading.Event();errors=[]
+  def plan(*args):inside.set();self.assertTrue(release.wait(3));return {'target_fingerprint':pending['target_fingerprint'],'task_fingerprint':pending['task_fingerprint']}
+  def approve():
+   try:bridge.control(self.e.owner_root,{'action':'approve','approvalId':pending['id'],'targetFingerprint':pending['target_fingerprint'],'taskFingerprint':pending['task_fingerprint'],'expiresAt':stamp(now()+dt.timedelta(hours=1)),'confirmed':True})
+   except Exception as error:errors.append(error)
+  def revoke():
+   revoking.set()
+   try:duration.revoke(self.e,self.payload(a))
+   except Exception as error:errors.append(error)
+  with mock.patch.object(bridge,'activation_plan',side_effect=plan):
+   first=threading.Thread(target=approve);first.start();self.assertTrue(inside.wait(3));second=threading.Thread(target=revoke);second.start();self.assertTrue(revoking.wait(3));release.set();first.join(3);second.join(3)
+  self.assertFalse(first.is_alive());self.assertFalse(second.is_alive());self.assertEqual(errors,[]);rows={x['id']:x for x in self.e.approvals()['approvals']};self.assertEqual(rows[a['id']]['status'],'revoked');self.assertEqual(rows[pending['id']]['status'],'approved');self.assertEqual(rows[a['id']]['decision'],a['decision'])

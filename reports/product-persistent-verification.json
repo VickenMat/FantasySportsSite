@@ -1,0 +1,43 @@
+{
+  "version": "PERSISTENT_STANDING_AUTHORIZATION_V1",
+  "capturedAt": "2026-11-29T02:41:57.811171+00:00",
+  "dashboard": {
+    "passed": 112,
+    "failed": 0
+  },
+  "controller": {
+    "passed": 225,
+    "skipped": 2,
+    "failed": 0
+  },
+  "planning": {
+    "passed": 25,
+    "failed": 0
+  },
+  "finalStatusDurationRegression": {
+    "passed": 14,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "eslint": "passed",
+  "frontendBuild": "passed",
+  "browser": "reports/product-authorization-browser.json",
+  "independentReview": "Distinct native reviewer confirmed planner restriction, approval-write serialization, emergency-stop preservation and resume/revoke interleaving fixes; no remaining critical finding.",
+  "coverage": [
+    "Legacy expiry unchanged",
+    "Until revoked survives seven days but fails changed exact sources",
+    "Temporary presets including30days",
+    "One-time complete isolated implementation/test/review/integration and replay refusal",
+    "Capacity waits preserve unused approval/counters",
+    "Exact revocation preserves original decision and old history",
+    "Revocation can proceed while cycle lock held",
+    "Emergency stop retained",
+    "Concurrent resume/revoke ends paused",
+    "Concurrent approval/revoke cannot lose either decision",
+    "No manual timestamp input",
+    "Current source validity distinct from revoked/consumed approval state"
+  ],
+  "ownerRuntimeApproval": "DEV-PERSISTENT-001 pending; no new persistent authority activated",
+  "applicationDatabaseWritesOrTests": 0,
+  "additionalSpendingUsd": 0
+}

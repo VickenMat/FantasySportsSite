@@ -117,7 +117,7 @@ class DevEngine(Engine):
         return {'available':True,'maxTasks':2,'maxSpecialists':3,'execution':'serial specialist stages, isolated worktrees','budgets':BUDGETS,'dailyModelLaunchLimit':DAILY_MODELS,'automaticReview':True,'automaticIntegration':True}
     def activation_plan(self,approval_id='DEV-ACTIVATION-001'):
         from development_activation import development_activation_plan
-        if approval_id in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'}:
+        if approval_id in {'DEV-MAINTENANCE-001','DEV-USABILITY-001','DEV-PERSISTENT-001'}:
             from maintenance_activation import plan
             return plan(self,approval_id=approval_id)
         if approval_id=='DEV-EXPANSION-001':
@@ -158,6 +158,9 @@ class DevEngine(Engine):
             else:
                 from development_activation import verify_armed
             verify_armed(self)
+            if task:
+                from standing_duration import assert_task_binding
+                assert_task_binding(self,task,self.state())
         elif mode!='assisted' or queue_mode not in {'assisted','development_autonomous'}:raise SafetyError('Only explicit assisted or armed development execution is permitted.')
         if task:
             current=next((x for x in self.queue()['tasks'] if x['id']==task['id']),None)
@@ -497,7 +500,13 @@ class DevEngine(Engine):
             self.guard()
             if not execute:return {'dry_run':True,'candidates':[r['id'] for r in self.ready(self.queue(),state) if r['execution_kind']=='writable_implementation'],'profile':self.profile()}
             self.recover_usage(state)
-            results.extend(self.retry_pending_pushes(state,max_tasks))
+            from standing_duration import one_time,use_record,claim_once,finish_once
+            once=one_time(self)
+            if once:
+                if use_record(self,once):return {'executed':0,'blocked':True,'reason':'ONE_TIME_EXECUTION_ALREADY_BOUND'}
+                if any(r.get('blocker_classification')=='PUSH_RETRY_REQUIRED' for r in state.get('tasks',{}).values()):raise SafetyError('Retained push recovery needs review before a one-time task.')
+                max_tasks=1
+            else:results.extend(self.retry_pending_pushes(state,max_tasks))
             for _ in range(max_tasks-len(results)):
                 self.guard()
                 if len([s for s in state['executions'] if parse_time(s)>now()-dt.timedelta(days=1)])>=DAILY_MODELS:
@@ -519,6 +528,11 @@ class DevEngine(Engine):
                 if selected is None:break
                 task=selected;row=state['tasks'].setdefault(task['id'],{});context=self.repository_context()
                 if self.git('status','--porcelain').strip():raise SafetyError('Dirty primary checkout; no claim or integration.')
+                if once:
+                    try:self.quota_check()
+                    except UsageUnavailable as error:
+                        self.pause_for_limit(isinstance(error,ModelBudgetExhausted));return {'executed':0,'blocked':True,'reason':self.control().get('reason')}
+                once_receipt=claim_once(self,task['id'],row.get('attempt_count',task.get('attempt_count',0))+1)
                 resume=row.pop('resume_checkpoint',False)
                 row.update(development_workflow=True,definition_fingerprint=task_fingerprint(task),status='running',phase='claim',attempt_count=row.get('attempt_count',task.get('attempt_count',0))+1,last_execution_time=stamp(),associated_commit=context['commit'],blocker_classification=None)
                 self.save(state);self.event('task_claimed',task_id=task['id'],attempt=row['attempt_count'])
@@ -582,6 +596,7 @@ class DevEngine(Engine):
                     row.update(status='blocked',blocker_classification='INTERRUPTED_CHECKPOINT_REVIEW_REQUIRED');self.save(state)
                 except (SafetyError,OSError,subprocess.SubprocessError) as error:
                     row.update(status='blocked',blocker_classification='PUSH_RETRY_REQUIRED' if row.get('integration_complete') else 'FAILED_IMPLEMENTATION_REVIEW_OR_CONFLICT',last_error=type(error).__name__);self.save(state)
+                finish_once(self,once_receipt)
                 results.append({'id':task['id'],'status':row['status'],'reason':row.get('blocker_classification'),'commit':row.get('associated_commit')})
                 if self.control()['mode'] in {'paused','emergency_stop','approval_required'}:break
             return {'executed':len(results),'results':results,'mode':self.control()['mode']}

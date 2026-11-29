@@ -628,7 +628,7 @@ class Workspace:
             if name == 'resume':
                 if payload.get('confirmed') is not True:
                     raise SafetyError('Explicit workspace resume confirmation is required.')
-                with self.engine.lock():
+                with self.engine.lock(), self.engine.lock('authorization', True), self.engine.lock('control', True):
                     current = self.engine.control(); lifecycle = self.lifecycle()
                     if current.get('mode') == 'emergency_stop' and payload.get('acknowledgeStop') is not True:
                         raise SafetyError('Emergency stop requires explicit acknowledgment.')
@@ -645,8 +645,7 @@ class Workspace:
                         raise SafetyError('Unknown previous execution mode; owner review required.')
                     atomic_json(self.lifecycle_path, {'version': 1, 'ownerPause': False, 'drain': False, 'deadline': None,
                                                      'purpose': 'running', 'previousMode': previous, 'requestedAt': stamp(self.clock())})
-                    with self.engine.lock('control', True):
-                        atomic_json(self.engine.control_path, {'version': 1, 'mode': previous, 'reason': None, 'updated_at': stamp(self.clock())})
+                    atomic_json(self.engine.control_path, {'version': 1, 'mode': previous, 'reason': None, 'updated_at': stamp(self.clock())})
                 self._event('owner_resume')
                 return {'ownerPause': False, 'aiStarted': False, 'mode': previous}
             if payload.get('confirmed') is not True:

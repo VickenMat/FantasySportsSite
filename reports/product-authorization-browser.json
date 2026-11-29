@@ -1,0 +1,19 @@
+{
+  "actualPendingReviewOpened": true,
+  "defaultDuration": "until_revoked",
+  "manualTimestampInputs": 0,
+  "temporaryPresets": [
+    "1h",
+    "24h",
+    "7d",
+    "30d"
+  ],
+  "actualApprovalSubmissions": 0,
+  "actualRevocationSubmissions": 0,
+  "revocationRequiresConfirmation": true,
+  "cancelPreservesAuthority": true,
+  "syntheticRevokeSubmissions": 1,
+  "syntheticPreviewsLabeled": true,
+  "browserErrors": 0,
+  "screenshots": "docs/automation/authorization-screenshots"
+}
