@@ -1,14 +1,16 @@
 # One operational handoff
 
-## 1. Your single action
+## 1. Your single action — completed
 
-**Approve and start the consolidated DEV-MAINTENANCE-001 review**, as presented with this handoff. The proposed expiry is **December5,2026 at5:00PM Pacific** (`2026-12-06T01:00:00Z`), within the existing seven-day maximum at preparation. This confirms the exact reviewed batch and explicitly asks the coordinator to arm/install the existing owned job and resume. You do not need to type fingerprints, register individual grants, manage worktrees or run routine commands. Until that decision, owner pause remains active.
+You explicitly approved **and started DEV-MAINTENANCE-001**, expiring **December5,2026 at5:00PM Pacific** (`2026-12-06T01:00:00Z`). The coordinator recorded that exact decision, armed the reviewed scope, installed the existing owned job and resumed. **No further action or terminal command is required for this batch.**
 
-[Exact review](../automation/MAINTENANCE_ACTIVATION_REVIEW.md). Both prior approved identities and human records are preserved. They do not authorize the newly registered exact grants.
+The controller then correctly entered `MODEL_LAUNCH_BUDGET` wait: owner pause is released, all16reservations are preserved, and automatic supported-availability recovery remains enabled. No model stage or product task has been reported as executed/completed. [Actual start/capacity observation](../../reports/maintenance-start.json).
+
+[Exact approved review](../automation/MAINTENANCE_ACTIVATION_REVIEW.md). Both prior approved identities and archived installation history remain preserved.
 
 ## 2. What is executable
 
-**17 product-authorized items are registered. Ten meaningful offline phases are executable after the single runtime decision. Seven items remain technically blocked by the unattended profile's lack of trusted DB/browser acceptance.** They already have product approval; this is not seven more approval requests. Five of the ten phases also retain their original DB/browser acceptance requirements. No original item is marked fully accepted merely because its offline phase passes.
+**17 product-authorized items are registered. Ten meaningful offline phases are authorized for execution when capacity permits. Seven items remain technically blocked by the unattended profile's lack of trusted DB/browser acceptance.** They already have product approval; this is not seven more approval requests. Five of the ten phases also retain their original DB/browser acceptance requirements. No original item is marked fully accepted merely because its offline phase passes.
 
 | Ready order | Task | Actual bounded work |
 | --- | --- | --- |
@@ -33,14 +35,14 @@ Five document/research acceptance harnesses are outside model writable grants. A
 
 ## 4. When development can begin
 
-At preparation all **16/16 local reservations** were still inside their rolling24-hour window. The earliest expires **November28,2026 at7:07:43PM Pacific** (`2026-11-29T03:07:43.691869Z`). No reservation was cleared, rewritten or reset. After your approve-and-start decision, the existing scheduler can admit work at its first eligible tick (15-minute cadence), subject also to actual supported provider allowance, valid approval/expiry, clean integration state and unchanged safety gates. This is an earliest local slot, not a promised start/completion time or proof of provider capacity. One available slot need not be enough for both implementation and independent review.
+At preparation all **16/16 local reservations** were still inside their rolling24-hour window. The earliest expires **November28,2026 at7:07:43PM Pacific** (`2026-11-29T03:07:43.691869Z`). No reservation was cleared, rewritten or reset. With your approve-and-start decision now applied, the existing scheduler can admit work at its first eligible tick (15-minute cadence), subject also to actual supported provider allowance, valid approval/expiry, clean integration state and unchanged safety gates. This is an earliest local slot, not a promised start/completion time or proof of provider capacity. One available slot need not be enough for both implementation and independent review.
 
 ## 5. Decisions that genuinely need you
 
-No individual maintenance product/grant reapproval is requested. The single new exact runtime decision is needed because file/check/data bindings changed. Later owner intervention is limited to genuinely new source/domain/product rights, a scientific/gameplay policy choice, protected execution-access expansion, operational data repair/migration/backfill, spending or deployment—or an exceptional conflict/failed checkpoint that cannot be resolved safely. The seven capability holds are engineering constraints, not missing product decisions.
+No individual maintenance product/grant reapproval is requested. The single new exact runtime decision was recorded because file/check/data bindings changed; it is complete. Later owner intervention is limited to genuinely new source/domain/product rights, a scientific/gameplay policy choice, protected execution-access expansion, operational data repair/migration/backfill, spending or deployment—or an exceptional conflict/failed checkpoint that cannot be resolved safely. The seven capability holds are engineering constraints, not missing product decisions.
 
 Existing data, V9 weights, D1–D6, raw/V5 archives and accepted historical counts remain unchanged. No contracts/V10/M7, source acquisition, operational backfill, production deployment, paid fallback or additional spending is enabled. The existing legacy NFL roster correction remains an exact operational-data decision; approval of tests does not authorize cuts/reassignments.
 
 ## Coordinator record
 
-[Exact batch/grants](../automation/MAINTENANCE_BATCH.json), [owner authority](MAINTENANCE_AUTHORIZATION.md), [verification/preservation](../../reports/maintenance-batch-verification.json). Pending task output artifacts are intentionally unimplemented; their fixed acceptance targets are not reported as passing. Root-repository validator fixture tests establish the check contracts, not completion of those future artifacts. No main managed model stage, activation, install, workspace resume or operational database write was performed during preparation.
+[Exact batch/grants](../automation/MAINTENANCE_BATCH.json), [owner authority](MAINTENANCE_AUTHORIZATION.md), [verification/preservation](../../reports/maintenance-batch-verification.json). Pending task output artifacts are intentionally unimplemented; their fixed acceptance targets are not reported as passing. Root-repository validator fixture tests establish the check contracts, not completion of those future artifacts. No main managed model stage or operational database write was performed. Arming, installation and resume were performed only after the explicit owner response. Canonical task statuses were not manually closed; actual approval/install/capacity observations are recorded separately.

@@ -1,0 +1,43 @@
+{
+  "observedAt": "2026-11-29T01:35:48.989106Z",
+  "approvalId": "DEV-MAINTENANCE-001",
+  "approved": true,
+  "expiresAt": "2026-12-06T01:00:00Z",
+  "exactSourceAndTaskVerified": true,
+  "targetFingerprint": "e5a6c5f148b97d91f51ef3a30b03769f26fc5c750f33265135437793605779a5",
+  "armed": true,
+  "installed": true,
+  "schedulerLoaded": true,
+  "ownedSchedulerBytesVerified": true,
+  "ownerPause": false,
+  "controllerMode": "paused",
+  "waitReason": "MODEL_LAUNCH_BUDGET",
+  "automaticAvailabilityRecoveryEnabled": true,
+  "registeredItems": 17,
+  "executableOfflinePhases": 10,
+  "technicalCapabilityHolds": 7,
+  "firstTasks": [
+    "APP-AUTH-005",
+    "APP-FIN-008",
+    "APP-COMP-006",
+    "APP-LOCK-007"
+  ],
+  "localBudget": {
+    "limit": 16,
+    "used": 16,
+    "available": 0,
+    "earliestLocalSlot": "2026-11-28T19:07:43.691869-08:00",
+    "reservationsPreserved": true,
+    "historyReset": false
+  },
+  "modelStagesStarted": 0,
+  "originalPrivateTaskAndReservationStateExactlyPreserved": true,
+  "canonicalTaskStatusesNotManuallyChanged": true,
+  "newOperationalDatabaseWrites": 0,
+  "newDataRetrieval": 0,
+  "additionalSpendingUsd": 0,
+  "priorApprovalsPreserved": true,
+  "priorExpandedArmingAndInstallationArchivedBeforeReplacement": true,
+  "furtherOwnerActionRequiredForThisRuntime": false,
+  "scope": "Observed approval, source verification, owned installation and capacity state only; no task/product/scientific completion inferred."
+}
