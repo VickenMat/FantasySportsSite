@@ -1,5 +1,6 @@
 import React from 'react';
 import {ChevronDown,GitBranch,LockKeyhole,ShieldCheck} from 'lucide-react';
+import {statusLabel,statusTone} from './owner-language';
 import type {State} from './types';
 import type {ExpansionTask} from './expansion.types';
 const known=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
@@ -8,7 +9,7 @@ const words=(v?:string|null)=>v?v.replaceAll('_',' ').replaceAll('-',' '):'Not s
 const at=(v?:string|null)=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Not recorded';
 function Frame({title,description,children}:{title:string;description?:string;children:React.ReactNode}){return <section className="panel expansion-panel"><header className="panel-heading"><div><h2>{title}</h2>{description&&<p>{description}</p>}</div></header><div className="v2-content">{children}</div></section>}
 function Fact({title,children}:{title:string;children:React.ReactNode}){return <div className="v2-fact"><span>{title}</span><strong>{children}</strong></div>}
-function Status({status}:{status?:string}){return <span className="badge badge-neutral">{words(status)}</span>}
+function Status({status}:{status?:string}){return <span className={`badge badge-${statusTone(status)}`}><span className="status-dot"/>{statusLabel(status)}</span>}
 function Empty({children}:{children:React.ReactNode}){return <p className="expansion-empty">{children}</p>}
 function totalKnown(values:unknown[]){return values.length&&values.every(known)?values.reduce<number>((sum,v)=>sum+(v as number),0):undefined;}
 function Inactive({data}:{data:State}){return <p className="v2-note"><LockKeyhole size={18}/>{!data.expansion?'The expansion snapshot is unavailable; no expanded authority can be established from this view.':data.expansion.active===true?'The server reports expanded authority active. Exact runtime grants still apply.':'Implementation is prepared; expanded runtime authority is inactive. No execution or activation controls are provided here.'}</p>}
