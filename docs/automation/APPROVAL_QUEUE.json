@@ -183,8 +183,13 @@
         "enable_product_management"
       ],
       "expires_at": null,
-      "status": "pending",
-      "decision": null,
+      "status": "approved",
+      "decision": {
+        "actor_kind": "human",
+        "actor": "project_owner",
+        "recorded_at": "2026-11-29T02:46:58.073020Z",
+        "source_reference": "Explicit owner chat: approve DEV-PERSISTENT-001 Until revoked; authorize arming, installation and resume with all existing safeguards, approved scope and $0 additional spending."
+      },
       "duration": "until_revoked"
     }
   ]
