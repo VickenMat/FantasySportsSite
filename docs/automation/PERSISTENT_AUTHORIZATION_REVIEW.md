@@ -1,3 +1,5 @@
+**Owner action completed:** DEV-PERSISTENT-001 is approved Until revoked. Exact arming, owned scheduler installation and explicit workspace resume succeeded. Authorization is active; owner pause is released and the controller is waiting automatically for unchanged launch capacity. No additional owner action or Terminal command is required. [Observed receipt](../../reports/product-persistent-activation.json). The reviewed proposal below is retained for audit.
+
 # One consolidated standing authorization review
 
 Owner action: approve DEV-PERSISTENT-001 with **Until revoked**, or choose one-time execution or a temporary preset. After explicit approval-and-start, the coordinator records the exact decision, arms, installs and resumes using the existing controller. No Terminal commands or individual task grants are required.

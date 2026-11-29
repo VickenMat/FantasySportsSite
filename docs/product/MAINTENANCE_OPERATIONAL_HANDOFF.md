@@ -1,3 +1,5 @@
+Current notice: **DEV-PERSISTENT-001 is approved Until revoked, armed, installed and resumed. No further owner action is required.** All sixteen launch reservations are retained; automatic recovery will continue the approved batch when capacity permits. The same ten offline phases, seven technical DB/browser holds, exact grants and $0 spending remain unchanged. Earlier temporary approvals keep their original expirations. [Observed activation](../../reports/product-persistent-activation.json).
+
 Current notice: the later [owner-interface simplification](CONTROL_CENTER_USABILITY_REPORT.md) changes exact consent/control sources. The previously completed start below is historical; owner pause is now persisted for one consolidated DEV-USABILITY-001 continuation review. The same ten offline phases, seven capability holds and existing expiry remain unchanged.
 
 # One operational handoff
