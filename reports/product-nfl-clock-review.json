@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "developmentDatabaseWrites": false,
+  "ownerAcceptance": "PENDING",
+  "scientificAcceptanceGranted": false,
+  "additionalSpendingUsd": 0,
+  "sourceDownloads": 0,
+  "acceptedOriginalsPreserved": true,
+  "acceptedCompletionDayCountUnchanged": 3710,
+  "independentScientificReviewRequired": true,
+  "immutableInputs": [
+    {
+      "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+      "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+    },
+    {
+      "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+      "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+    },
+    {
+      "path": "data/historical_evidence/proposals/completion-targets.json",
+      "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+    }
+  ],
+  "citations": {
+    "retainedPbpPublisherUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet",
+    "dictionaryUrl": "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+    "compiler": {
+      "path": "scripts/reconcile-m62-game-evidence.py",
+      "lineNumber": 29
+    },
+    "utcParser": {
+      "path": "scripts/m62_terminal.py",
+      "lineNumber": 3
+    }
+  },
+  "dictionaryInterpretation": "nflreadr describes time_of_day as UTC HH:MM:SS and end_clock_time as game time at the end of the play without an explicit UTC guarantee. The retained timed rows contain full ISO timestamps with a Z suffix in both fields.",
+  "completionTargetContext": {
+    "manifestEntries": 1534,
+    "nflEntries": 270,
+    "auditedGamesInManifest": 0
+  },
+  "games": [
+    {
+      "gameId": "2023_02_WAS_DEN",
+      "terminalEvidence": {
+        "playId": 4660,
+        "endGamePlayId": 4673,
+        "timeOfDay": "2023-09-17T23:44:17.077Z",
+        "endClockTime": "2023-09-17T23:44:21.717Z"
+      },
+      "retainedPbpRows": {
+        "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+        "lastTimedPlay": {
+          "rowNumber": 5659,
+          "game_id": "2023_02_WAS_DEN",
+          "play_id": 4660,
+          "play_type_nfl": "PAT2",
+          "time_of_day": "2023-09-17T23:44:17.077Z",
+          "end_clock_time": "2023-09-17T23:44:21.717Z",
+          "game_seconds_remaining": 0.0,
+          "total_home_score": 33.0,
+          "total_away_score": 35.0,
+          "game_date": "2023-09-17",
+          "time": "00:00"
+        },
+        "endGame": {
+          "rowNumber": 5660,
+          "game_id": "2023_02_WAS_DEN",
+          "play_id": 4673,
+          "play_type_nfl": "END_GAME",
+          "time_of_day": null,
+          "end_clock_time": null,
+          "game_seconds_remaining": 0.0,
+          "total_home_score": 33.0,
+          "total_away_score": 35.0,
+          "game_date": "2023-09-17",
+          "time": "00:00"
+        }
+      },
+      "reconciliationReference": {
+        "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+        "lineNumber": 30,
+        "field": "completion"
+      },
+      "acceptedOriginal": {
+        "sport": "NFL",
+        "gameId": "2023_02_WAS_DEN",
+        "completionUtcDay": "2023-09-17",
+        "completionAt": "2023-09-17T23:44:21.717000Z",
+        "basis": "EXPLICIT_LAST_PLAY_END_UTC_ZERO_GAME_CLOCK_AND_END_GAME",
+        "source": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+        "modeledPublication": false
+      },
+      "semantics": {
+        "endClockValueHasExplicitUtcSuffix": true,
+        "dictionaryAloneProvesPhysicalGameEnd": false,
+        "officialPhysicalWhistleIndependentlyVerified": false
+      },
+      "proposedAcceptedReplacement": null,
+      "conclusion": "The retained last-play end timestamp supports the frozen UTC completion day 2023-09-17. The following END GAME marker has a zero game clock and null wall-clock fields. The official physical game-end time remains independently unverified."
+    },
+    {
+      "gameId": "2023_06_NYG_BUF",
+      "terminalEvidence": {
+        "playId": 4490,
+        "endGamePlayId": 4517,
+        "timeOfDay": "2023-10-16T03:36:53.893Z",
+        "endClockTime": "2023-10-16T03:36:57.230Z"
+      },
+      "retainedPbpRows": {
+        "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+        "lastTimedPlay": {
+          "rowNumber": 15606,
+          "game_id": "2023_06_NYG_BUF",
+          "play_id": 4490,
+          "play_type_nfl": "PASS",
+          "time_of_day": "2023-10-16T03:36:53.893Z",
+          "end_clock_time": "2023-10-16T03:36:57.230Z",
+          "game_seconds_remaining": 0.0,
+          "total_home_score": 14.0,
+          "total_away_score": 9.0,
+          "game_date": "2023-10-15",
+          "time": "00:00"
+        },
+        "endGame": {
+          "rowNumber": 15607,
+          "game_id": "2023_06_NYG_BUF",
+          "play_id": 4517,
+          "play_type_nfl": "END_GAME",
+          "time_of_day": null,
+          "end_clock_time": null,
+          "game_seconds_remaining": 0.0,
+          "total_home_score": 14.0,
+          "total_away_score": 9.0,
+          "game_date": "2023-10-15",
+          "time": "00:00"
+        }
+      },
+      "reconciliationReference": {
+        "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+        "lineNumber": 88,
+        "field": "completion"
+      },
+      "acceptedOriginal": {
+        "sport": "NFL",
+        "gameId": "2023_06_NYG_BUF",
+        "completionUtcDay": "2023-10-16",
+        "completionAt": "2023-10-16T03:36:57.230000Z",
+        "basis": "EXPLICIT_LAST_PLAY_END_UTC_ZERO_GAME_CLOCK_AND_END_GAME",
+        "source": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+        "modeledPublication": false
+      },
+      "semantics": {
+        "endClockValueHasExplicitUtcSuffix": true,
+        "dictionaryAloneProvesPhysicalGameEnd": false,
+        "officialPhysicalWhistleIndependentlyVerified": false
+      },
+      "proposedAcceptedReplacement": null,
+      "conclusion": "The retained last-play end timestamp supports the frozen UTC completion day 2023-10-16. The following END GAME marker has a zero game clock and null wall-clock fields. The official physical game-end time remains independently unverified."
+    }
+  ]
+}
