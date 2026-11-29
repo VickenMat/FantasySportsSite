@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-provider-usage"
+version = "0.1.0"
+description = "Read-only Codex app-server provider usage adapter"
+requires-python = ">=3.10"
+
+[project.scripts]
+codex-provider-usage = "codex_provider_usage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
