@@ -18,6 +18,16 @@ beforeEach(async()=>{
 afterEach(async()=>{if(center)await center.close();rmSync(repo,{recursive:true,force:true});});
 async function login(){const r=await fetch(url+'/api/login',{method:'POST',headers:{Origin:url,'Content-Type':'application/json'},body:JSON.stringify({password})});expect(r.status).toBe(200);cookie=r.headers.get('set-cookie')!.split(';')[0];csrf=(await r.json()).csrfToken;}
 async function control(data:Record<string,unknown>,headers:Record<string,string>={}){return fetch(url+'/api/control',{method:'POST',headers:{Cookie:cookie,Origin:url,'Content-Type':'application/json','X-CSRF-Token':csrf,...headers},body:JSON.stringify(data)});}
+it('returns sanitized live provider usage only through the authenticated state API',async()=>{
+ await center.close();let calls=0;
+ center=createCenter({repo,port:await port(),testMode:true,testPassword:password,testProviderUsageProbe:async()=>{calls++;return {available:true,ordinaryUsageAllowed:true,primary:{usedPercent:52,windowDurationMins:10080,resetsAt:'2026-12-02T20:25:07Z'},secondary:null,limitsById:[{limitId:'codex',primary:{usedPercent:52,windowDurationMins:10080,resetsAt:'2026-12-02T20:25:07Z'}}],credits:{balance:'0',hasCredits:false},freeResetAvailableCount:1,observation:{observedAt:'2026-11-29T04:46:06Z',stale:false},accountId:'private-account',resetCreditId:'private-reset'};}});
+ await new Promise<void>(r=>center.server.listen(center.port,'127.0.0.1',r));url=`http://127.0.0.1:${center.port}`;
+ expect((await fetch(url+'/api/state')).status).toBe(401);
+ await login();const first=await (await fetch(url+'/api/state',{headers:{Cookie:cookie}})).json();
+ expect(first.providerUsage).toMatchObject({retrievalStatus:'fresh',primary:{usedPercent:52,remainingPercent:48},freeResetAvailableCount:1});
+ expect(JSON.stringify(first.providerUsage)).not.toContain('private-account');expect(JSON.stringify(first.providerUsage)).not.toContain('private-reset');
+ await fetch(url+'/api/state',{headers:{Cookie:cookie}});expect(calls).toBe(1);
+});
 it('requires owner auth and protects controls with exact origin and CSRF',async()=>{
  expect((await fetch(url+'/api/state')).status).toBe(401);await login();expect((await control({action:'pause'},{'X-CSRF-Token':'invalid'})).status).toBe(403);expect((await control({action:'pause'},{Origin:'http://evil.invalid'})).status).toBe(403);expect((await control({action:'shell',command:'not executable'})).status).toBe(400);expect((await control({action:'pause',actor:'agent'})).status).toBe(400);
 });

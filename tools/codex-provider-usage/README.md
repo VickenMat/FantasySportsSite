@@ -39,7 +39,7 @@ Transport output is capped at 1 MiB. Each process has a deadline, graceful termi
 
 ## Integration guidance
 
-For multiple projects, run this adapter once in a trusted local coordinator and share only its sanitized fresh snapshot. Cache for roughly 60 seconds, label age in every UI, and treat missing or stale observations as unavailable. A future coordinator must add an independent atomic cross-project reservation ledger and retain every project's existing authorization, scheduler, and local launch safeguards. Do not connect this package directly to Fantasy Evolution's active queue or scheduler without a separately reviewed change.
+Fantasy Evolution's Control Center uses this package for an authenticated, read-only Overview panel with a five-minute in-memory refresh. It does not feed task admission or the scheduler. For multiple projects, run this adapter once in a trusted local coordinator and share only its sanitized fresh snapshot. Label age in every UI and treat missing or stale observations as unavailable. A future coordinator must add an independent atomic cross-project reservation ledger and retain every project's existing authorization, scheduler, and local launch safeguards. Do not connect provider readings to Fantasy Evolution's active queue or scheduler without a separately reviewed change.
 
 Two consecutive live metadata reads on Codex CLI 0.172.0 reported the same 52% weekly consumption; a third cached read made no provider call. The protocol contains no model-turn request. Because the provider rounds its displayed percentage, these observations establish no **visible** allowance increase, rather than proving that an unreported fractional change is impossible.
 
