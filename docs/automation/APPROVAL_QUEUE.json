@@ -228,6 +228,35 @@
         "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
       },
       "duration": "until_revoked"
+    },
+    {
+      "id": "DEV-PERSISTENT-003",
+      "exact_proposed_action": "Authorize the unchanged maintenance development scope until revoked, with explicit one-time and temporary alternatives.",
+      "why_approval_required": "The owner requested a new duration policy. Existing temporary approvals remain temporary; persistent runtime authority requires this separate exact decision.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.",
+      "affected_resources": [
+        "17 canonical maintenance tasks",
+        "10 exact offline file/check/data grants",
+        "Existing owned development scheduler only"
+      ],
+      "target_fingerprint": "8ac5653a0786cd85ecb70b9e8c21b3e96400f4b4db61ed341e798017a94f4148",
+      "task_fingerprint": "2330049762b0b9647e43201888805c2a4aa00432e49c50a72cf59b0933a4d046",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }
