@@ -1,3 +1,4 @@
+import {computerTimeZone} from '../timezone';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Activity as ActivityIcon, ArrowDownLeft, ArrowRight, ArrowUpRight, Bell, Bot, Check, CheckCheck, ChevronRight, CircleHelp, Clock3, Cpu, Database, Eye, FileCheck2, Fingerprint, GitBranch, HardDrive, LayoutDashboard, ListTodo, LoaderCircle, LockKeyhole, Menu, MessageSquare, Play, RefreshCw, Search, Server, Settings2, ShieldCheck, Square, Terminal, TrendingUp, Wifi, X, XCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -23,7 +24,7 @@ const short = (value?: string | null, size = 12) => value ? value.length > size 
 const duration = (value?: number | null) => !numeric(value) ? 'Unavailable' : value < 60 ? `${Math.round(value)}s` : value < 3600 ? `${Math.floor(value / 60)}m ${Math.floor(value % 60)}s` : value < 86400 ? `${Math.floor(value / 3600)}h ${Math.floor(value % 3600 / 60)}m` : `${Math.floor(value / 86400)}d ${Math.floor(value % 86400 / 3600)}h`;
 const bytes = (value?: number | null) => !numeric(value) ? 'Unavailable' : value >= 1024 ** 3 ? `${(value / 1024 ** 3).toFixed(1)} GB` : `${(value / 1024 ** 2).toFixed(0)} MB`;
 function timeAgo(value?: string | null) { if (!value || !Number.isFinite(Date.parse(value))) return 'Not reported'; const seconds = Math.max(0, (Date.now() - Date.parse(value)) / 1000); return seconds < 10 ? 'Just now' : seconds < 60 ? `${Math.floor(seconds)}s ago` : seconds < 3600 ? `${Math.floor(seconds / 60)}m ago` : seconds < 86400 ? `${Math.floor(seconds / 3600)}h ago` : `${Math.floor(seconds / 86400)}d ago`; }
-const dateTime = (value?: string | null) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'Not reported';
+const dateTime = (value?: string | null) => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short', timeZone: computerTimeZone() }) : 'Not reported';
 const sha = (value?: string | null): value is string => Boolean(value && /^[a-f0-9]{64}$/.test(value));
 
 function Brand({ compact = false }: { compact?: boolean }) { return <div className={`brand ${compact ? 'brand-compact' : ''}`}><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span><strong>Agent Control</strong><small>FANTASY EVOLUTION</small></span></div>; }

@@ -1,3 +1,4 @@
+import {computerTimeZone} from '../timezone';
 import React from 'react';
 import {Activity,ArrowRight,Bot,ShieldCheck} from 'lucide-react';
 import type {State,Section,Agent} from './types';
@@ -5,7 +6,7 @@ import type {ProductSnapshot} from './product.types';
 import {WorkspaceControls,type V2Control} from './V2';
 import {ownerSummary,statusTone,statusLabel,waitingReason,cleanTaskTitle,taskPurpose} from './owner-language';
 const n=(x:unknown)=>typeof x==='number'&&Number.isFinite(x)?x.toLocaleString():'Not exposed';
-const stamp=(x?:string|null)=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Not recorded';
+const stamp=(x?:string|null)=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString([], {dateStyle:'medium',timeStyle:'short',timeZone:computerTimeZone()}):'Not recorded';
 const words=(x?:string|null)=>x?x.replaceAll('_',' ').replaceAll('-',' '):'Not reported';
 const phase=(a:Agent)=>({planning:'Planning',implementation:'Working',research:'Researching',acquisition:'Acquiring evidence',processing:'Processing data',simulation:'Simulating',testing:'Testing',review:'Reviewing',reviewing:'Reviewing',revision:'Revising',integrating:'Integrating',pushing:'Pushing',blocked:'Blocked',failed:'Failed',interrupted:'Interrupted',completed:'Completed',rate_limited:'Rate limited',approval_required:'Approval required',waiting:'Waiting'} as Record<string,string>)[a.phase??a.state??'']??words(a.phase??a.state);
 const elapsed=(seconds?:number|null)=>typeof seconds!=='number'?'Not exposed':seconds<60?`${Math.floor(seconds)}s`:seconds<3600?`${Math.floor(seconds/60)}m ${Math.floor(seconds%60)}s`:`${Math.floor(seconds/3600)}h ${Math.floor(seconds%3600/60)}m`;

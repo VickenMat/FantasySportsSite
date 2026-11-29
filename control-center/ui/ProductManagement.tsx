@@ -1,10 +1,11 @@
+import {computerTimeZone} from '../timezone';
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {ArrowRight,Check,FileText,MessageSquare,Plus,ShieldCheck} from 'lucide-react';
 import {cleanTaskTitle,statusLabel,statusTone,waitingReason,taskPurpose,requestStage,taskDisplayState} from './owner-language';
 import type {Task} from './types';
 import type {CatalogueRow,ManualPacket,ProductPlan,ProductRequest,ProductSnapshot} from './product.types';
 const words=(v?:string|null)=>v?v.replaceAll('_',' ').replaceAll('-',' '):'Not supplied';
-const when=(v?:string|null)=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Not recorded';
+const when=(v?:string|null)=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short',timeZone:computerTimeZone()}):'Not recorded';
 const tabs=['My Requests','Backlog','Roadmap','Ready to Test','Requirements','Features','Investigations','Decisions','Releases','Inbox'] as const;
 const primaryTabs=tabs.slice(0,4),advancedTabs=tabs.slice(4);
 const viewAlias=(value?:string):Tab=>value==='Requests'?'My Requests':value==='Manual Testing'?'Ready to Test':tabs.includes(value as Tab)?value as Tab:'My Requests';

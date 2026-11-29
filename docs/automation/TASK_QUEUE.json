@@ -1440,7 +1440,7 @@
           "enable_historical_acquisition",
           "enable_product_management"
         ],
-        "target_fingerprint": "c72464b28f9731453ef09f65279ce6ab5d60e438be37ae94c88c48840d41ece5",
+        "target_fingerprint": "62254122a3440bc4381723816112b902cbe25c859d6968c06e18b1f63067c536",
         "approval_id": "DEV-USABILITY-001"
       },
       "execution_kind": "implementation_handoff",

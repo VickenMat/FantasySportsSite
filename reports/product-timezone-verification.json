@@ -1,0 +1,26 @@
+{
+  "version": "CONTROL_CENTER_TIMEZONE_V1",
+  "capturedAt": "2026-11-29T02:21:53.447730+00:00",
+  "default": "Current computer time zone, resolved when formatting or building summaries",
+  "fallback": "EST (Etc/GMT+5; fixed UTC-05:00)",
+  "scope": [
+    "UI timestamps",
+    "Usage calendar-day/month boundaries",
+    "Subscription reset labels",
+    "Product daily summary"
+  ],
+  "testsPassed": 109,
+  "failed": 0,
+  "typecheck": "passed",
+  "eslint": "passed",
+  "frontendBuild": "passed",
+  "regressions": [
+    "Changed computer zone detection",
+    "Missing/invalid/throwing detection",
+    "EST remains UTC-05:00 in summer",
+    "Cross-zone calendar-day membership",
+    "Reset instant unchanged"
+  ],
+  "databaseWrites": 0,
+  "runtimeActivation": "unchanged; owner pause retained"
+}

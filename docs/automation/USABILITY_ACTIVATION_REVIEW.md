@@ -12,9 +12,9 @@ The review covers the changed owner-facing control/consent interface and continu
 
 No application database repair, migration/backfill, provider rights, production deployment, gameplay/scientific decision, V10, contracts or M7 is included. Existing unsupported DB/browser execution stays a technical hold. A dashboard approval records the exact decision; coordinator activation and explicit resume remain separate guarded steps. Keeping work paused is the alternative.
 
-Target: `c72464b28f9731453ef09f65279ce6ab5d60e438be37ae94c88c48840d41ece5`
+Target: `62254122a3440bc4381723816112b902cbe25c859d6968c06e18b1f63067c536`
 
-Task: `a9ef1bb86cab441f461550db7c9262e3e3c885e336b55b7a1f13f78fe4399dfc`
+Task: `823fad78870d20aae8ee47aa726ca91854f83e3f84897af2d2667dbe8039c78f`
 
 Prior approved maintenance target: `e5a6c5f148b97d91f51ef3a30b03769f26fc5c750f33265135437793605779a5`
 

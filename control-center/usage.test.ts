@@ -22,7 +22,7 @@ test('shared duplicate session rows count once and cached/reasoning are subsets'
 });
 test('month and DST calendar semantics use actual instants, with missing metrics remaining null',()=>{
  const v=buildUsageView({periodTurns:[{...measured,at:'2026-11-01T08:30:00Z'},{...measured,at:'2026-11-01T09:30:00Z'}],turns:2},[],[],'America/Los_Angeles',new Date('2026-11-01T10:30:00Z'));
- expect(v.periods.today.exactTimedTurns.totalTokens).toBe(24);expect(v.periods.month.exactTimedTurns.totalTokens).toBe(24);expect(v.periods.lifetime.totalTokens).toBeNull();expect(buildUsageView({},[],[],'not/a-zone',at).timezone).toBe('UTC');
+ expect(v.periods.today.exactTimedTurns.totalTokens).toBe(24);expect(v.periods.month.exactTimedTurns.totalTokens).toBe(24);expect(v.periods.lifetime.totalTokens).toBeNull();expect(buildUsageView({},[],[],'not/a-zone',at).timezone).toBe('Etc/GMT+5');
 });
 test('subscription windows show genuine percentage remaining, seven-day duration and stale refresh',()=>{
  const v=buildSubscriptionView({available:true,authenticationMethod:'chatgpt',collectedAt:'2026-11-28T08:00:00Z',provenance:'supported_app_server',primary:{usedPercent:37,windowMinutes:10080,resetAt:'2026-12-02T20:25:07Z'},secondary:null},'America/Los_Angeles',at);

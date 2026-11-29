@@ -1,3 +1,4 @@
+import {computerTimeZone} from '../timezone';
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {ArrowUpRight,Check,ChevronDown,Clock3,GitBranch,Pause,Play,Power,RefreshCw,ShieldCheck,Square} from 'lucide-react';
 import {statusLabel,statusTone} from './owner-language';
@@ -6,7 +7,7 @@ export type V2Control={data:State;allowed:(action:string)=>boolean;control:(acti
 const num=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
 const n=(v:unknown)=>num(v)?v.toLocaleString():'Not exposed';
 const text=(v?:string|null)=>v?v.replaceAll('_',' ').replaceAll('-',' '):'Not reported';
-const when=(v?:string|null)=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Not reported';
+const when=(v?:string|null)=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString([], {dateStyle:'medium',timeStyle:'short',timeZone:computerTimeZone()}):'Not reported';
 const span=(seconds?:number|null)=>!num(seconds)?'Not reported':seconds<=0?'Reset time reached':seconds>=86400?`${Math.floor(seconds/86400)}d ${Math.floor(seconds%86400/3600)}h`:seconds>=3600?`${Math.floor(seconds/3600)}h ${Math.floor(seconds%3600/60)}m`:`${Math.ceil(seconds/60)}m`;
 const durationMinutes=(minutes?:number|null)=>!num(minutes)?'Window not reported':minutes%1440===0?`${minutes/1440} days`:minutes%60===0?`${minutes/60} hours`:`${minutes} minutes`;
 const metric=(r:Breakdown):Metrics=>r.metrics??r;

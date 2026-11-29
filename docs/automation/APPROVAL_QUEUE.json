@@ -139,8 +139,8 @@
         "10 exact offline file/check/data grants",
         "Existing owned development scheduler only"
       ],
-      "target_fingerprint": "c72464b28f9731453ef09f65279ce6ab5d60e438be37ae94c88c48840d41ece5",
-      "task_fingerprint": "a9ef1bb86cab441f461550db7c9262e3e3c885e336b55b7a1f13f78fe4399dfc",
+      "target_fingerprint": "62254122a3440bc4381723816112b902cbe25c859d6968c06e18b1f63067c536",
+      "task_fingerprint": "823fad78870d20aae8ee47aa726ca91854f83e3f84897af2d2667dbe8039c78f",
       "scope": [
         "enable_unattended",
         "enable_writable_execution",
