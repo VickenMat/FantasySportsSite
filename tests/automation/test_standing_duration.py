@@ -100,6 +100,16 @@ class StandingDurationTests(unittest.TestCase):
   path=self.e.owner_root/'scripts/automation/engine.py';path.write_text(path.read_text()+'\n# changed source\n')
   result=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
   self.assertEqual(result['approvalId'],'DEV-PERSISTENT-002');self.assertEqual(next(row for row in self.e.approvals()['approvals'] if row['id']==a['id'])['status'],'approved')
+ def test_revoked_stale_source_prepares_new_exact_review_without_granting(self):
+  a=self.approve();old=copy.deepcopy(a);duration.revoke(self.e,self.payload(a))
+  path=self.e.owner_root/'scripts/automation/engine.py';path.write_text(path.read_text()+'\n# newly reviewed controller source\n')
+  self.assertFalse(duration.status(self.e)['sourceValid'])
+  result=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
+  self.assertEqual(result['approvalId'],'DEV-PERSISTENT-002');self.assertEqual(result['status'],'pending');self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+  proposal=next(row for row in self.e.approvals()['approvals'] if row['id']==result['approvalId']);self.assertIsNone(proposal['decision']);self.assertEqual(proposal['status'],'pending')
+  activation.plan(self.e,approval_id=proposal['id'])
+  previous=next(row for row in self.e.approvals()['approvals'] if row['id']==a['id']);self.assertEqual(previous['status'],'revoked');self.assertEqual(previous['decision'],old['decision'])
+  self.assertEqual(read_json(self.e.runtime/'standing-activation.json')['approval_id'],a['id'])
  def test_missing_owned_job_is_reinstalled_once_under_resume_confirmation(self):
   import hashlib,importlib.util
   a=self.approve();manifest=read_json(self.e.owner_root/activation.review(a['id'])['manifest']);payload=(self.e.owner_root/manifest['scheduler']['path']).read_bytes();destination=self.e.runtime/'owned-scheduler.plist';destination.write_bytes(payload)
