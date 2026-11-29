@@ -1,5 +1,7 @@
 # Roadmap index
 
+Current product transition (November 29): [playable league reliability report](product/PLAYABLE_LEAGUE_RELIABILITY_REPORT.md). Sport-specific transaction compliance and accepted current starter eligibility are implemented and verified in isolated tests. League1 recreation and the direct pick-11 replay await exact native database approval; further two-account and real-data acceptance remains open. Existing M4/M5/M6 accounting and scientific gates below are unchanged.
+
 This index points to authoritative milestone documents; it adds no gameplay specification.
 
 | Scope | Current verified accounting | Authority and remaining work |

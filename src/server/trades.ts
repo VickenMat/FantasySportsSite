@@ -3,6 +3,7 @@ import type { Prisma, Sport } from "@/generated/prisma/client";
 import { getDatabase } from "@/lib/db";
 import { sports } from "./league";
 import { currentCompliance } from "./rosters";
+import { doesNotWorsenCompliance } from "@/rosters/compliance";
 import { financePolicy } from "./finance";
 
 const proposalSchema = z.object({
@@ -84,10 +85,6 @@ export async function proposeTrade(userId: string, input: {
   return database.$transaction(async (tx) => {
     const proposedAt = new Date();
     if ((await financePolicy(tx, value.leagueId))?.salaryMode) throw new Error("Use salary-aware advanced proposals so full player salaries and cap obligations settle atomically.");
-    const proposerCompliance = await currentCompliance(tx, membership.fantasyTeam!.id, proposedAt);
-    if (proposerCompliance.state !== "COMPLIANT") {
-      throw new Error("Resolve roster noncompliance before initiating an ordinary outgoing trade.");
-    }
     const recipient = await tx.fantasyTeam.findFirst({ where: { id: value.recipientTeamId, leagueId: value.leagueId } });
     if (!recipient) throw new Error("The recipient franchise is unavailable.");
     const allIds = [...offerIds, ...requestIds, ...cutIds];
@@ -159,6 +156,11 @@ export async function respondToTrade(userId: string, tradeId: string, response: 
     const recipientCuts = recipientCutIds.length ? await tx.rosterEntry.findMany({ where: { leagueId: trade.leagueId, teamId: trade.recipientTeamId, releasedAt: null, lockedAt: null, playerId: { in: recipientCutIds } } }) : [];
     if (recipientCuts.length !== recipientCutIds.length || recipientCuts.some(({ playerId }) => requested.some((asset) => asset.playerId === playerId))) throw new Error("Every recipient cut must be an unlocked player remaining after the trade.");
     validateCutCounts(recipientCuts, recipientNeeded, "The accepting manager");
+    const affectedSports = [...new Set([...trade.assets, ...proposerCuts, ...recipientCuts].map(({ sport }) => sport))];
+    const priorCompliance = new Map<string, Awaited<ReturnType<typeof currentCompliance>>>();
+    for (const teamId of [trade.proposerTeamId, trade.recipientTeamId]) for (const sport of affectedSports) {
+      priorCompliance.set(`${teamId}:${sport}`, await currentCompliance(tx, teamId, now, new Set([sport])));
+    }
     if (recipientCuts.length) await tx.tradeCut.createMany({ data: recipientCuts.map((entry) => ({ tradeId: trade.id, teamId: entry.teamId, rosterId: entry.rosterId, playerId: entry.playerId, sport: entry.sport })) });
     const allCuts = [...proposerCuts, ...recipientCuts];
     for (const cut of allCuts) {
@@ -184,10 +186,9 @@ export async function respondToTrade(userId: string, tradeId: string, response: 
         reason: "Accepted trade", idempotencyKey: `trade-move:${trade.id}:${prior.id}` } });
       await tx.fantasyTransaction.create({ data: { leagueId: trade.leagueId, leagueSportId: destinationState.roster.leagueSportId, rosterId: destinationState.roster.id, sport: asset.sport, teamId: asset.destinationTeamId, playerId: asset.playerId, type: "TRADE", note: `Trade ${trade.id} accepted` } });
     }
-    const proposerCompliance = await currentCompliance(tx, trade.proposerTeamId, now);
-    const recipientCompliance = await currentCompliance(tx, trade.recipientTeamId, now);
-    if (proposerCompliance.state !== "COMPLIANT" || recipientCompliance.state !== "COMPLIANT") {
-      throw new Error("A trade must leave every participating franchise roster compliant.");
+    for (const teamId of [trade.proposerTeamId, trade.recipientTeamId]) for (const sport of affectedSports) {
+      const after = await currentCompliance(tx, teamId, now, new Set([sport]));
+      if (!doesNotWorsenCompliance(priorCompliance.get(`${teamId}:${sport}`)!, after)) throw new Error(`A trade cannot worsen ${sport} or shared roster compliance.`);
     }
     await tx.tradeCut.updateMany({ where: { tradeId: trade.id }, data: { processedAt: now } });
     return tx.trade.update({ where: { id: trade.id }, data: { status: "ACCEPTED", respondedAt: now, processedAt: now } });

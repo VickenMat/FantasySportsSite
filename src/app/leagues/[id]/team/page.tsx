@@ -12,7 +12,7 @@ import { requireSession } from "@/lib/auth";
 import { getDatabase } from "@/lib/db";
 import { leagueContext, resolveLeagueSport } from "@/server/league";
 import { professionalTeamHistory } from "@/server/professional-team-history";
-import { getEligiblePositions, legacyPositionFallback } from "@/server/positions";
+import { getEligiblePositions } from "@/server/positions";
 import { sportIsOffseason } from "@/server/sport-offseason";
 import { irEligiblePlayers } from "@/server/roster-availability";
 import { slotRule } from "@/simulation/config";
@@ -74,7 +74,7 @@ export default async function TeamPage({ params, searchParams }: {
     }) : {available:current?.positionsAvailable??false,positions:current?.positions??[]};
     const teamHistory = context.league.isHistorical ? await professionalTeamHistory({ playerId: entry.playerId, sport: entry.sport, asOf: decisionTimes.get(entry.sport) ?? now }) : {status:"UNKNOWN",current:null};
     const stat = entry.player.gameStats[0];
-    movementPositions.set(entry.id, eligibility.available ? eligibility.positions : context.league.isHistorical ? [] : legacyPositionFallback(stat));
+    movementPositions.set(entry.id, eligibility.positions);
     const positions = context.league.isHistorical ? eligibility.available ? eligibility.positions : stat?.observedPositions ?? [] : current?.positions??[];
     return {
       id: entry.id, playerId: entry.playerId, name: entry.player.displayName, sport: entry.sport, positions, positionSource: context.league.isHistorical ? eligibility.available ? "Eligibility evidence" : positions.length ? "Historical" : "Unverified" : current?.positionSource??"Unverified",

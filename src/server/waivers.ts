@@ -37,7 +37,7 @@ export async function submitWaiver(userId: string, input: { leagueId: string; sp
     if (league.waiverMethod === "ROLLING" && value.bid !== 0) throw new Error("Rolling waivers do not accept FAAB bids.");
     const account = await accountForWaiver(tx, value.leagueId, leagueSport.id, teamId);
     if (value.bid > account.balance - account.reserved) throw new Error(`This bid exceeds your unreserved ${account.scope === "SPORT" ? "sport " : ""}FAAB.`);
-    const compliance = await currentCompliance(tx, teamId, now);
+    const compliance = await currentCompliance(tx, teamId, now, new Set([leagueSport.sport]));
     if (compliance.state !== "COMPLIANT") throw new Error("Resolve roster noncompliance before submitting a waiver claim.");
     const player = await tx.player.findUniqueOrThrow({ where: { id: value.addPlayerId } });
     if (player.sport !== leagueSport.sport) throw new Error(`This player is not in the ${leagueSport.sport} waiver pool.`);
@@ -124,7 +124,7 @@ export async function processDueWaivers(leagueId: string, now = new Date(), requ
       try { const sport = await tx.leagueSport.findUniqueOrThrow({where:{id:claim.leagueSportId}}); await assertRookieDraftComplete(tx, sport.id, sport.seasonId, claim.addPlayerId, now); }
       catch { await releaseFaabReservation(tx, claim.id, "Acquisition eligibility changed."); await tx.waiverClaim.update({where:{id:claim.id},data:{status:"REJECTED",reason:"Acquisition eligibility changed.",processedAt:now}}); continue; }
       const dropped = claim.dropPlayerId ? await tx.rosterEntry.findFirst({ where: { rosterId: roster.id, playerId: claim.dropPlayerId, releasedAt: null } }) : null;
-      const compliance = await currentCompliance(tx, claim.teamId, now);
+      const compliance = await currentCompliance(tx, claim.teamId, now, new Set([claim.sport]));
       if (compliance.state !== "COMPLIANT" || (claim.dropPlayerId && (!dropped || dropped.lockedAt || await pendingGameCompletionHold(tx, dropped.playerId, now)))) {
         await releaseFaabReservation(tx, claim.id, compliance.state !== "COMPLIANT" ? "Roster is noncompliant." : "The designated drop is unavailable.");
         await tx.waiverClaim.update({ where: { id: claim.id }, data: {

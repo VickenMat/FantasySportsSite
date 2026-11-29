@@ -1,5 +1,11 @@
 # Current decision index
 
+## November 29 — playable league reliability decisions
+
+The owner designated exact development League1 (`c82622f1-fcd9-4fa3-b1b0-21f616fb742c`) as disposable and authorized controlled recreation after an exact local-development target check, configuration/membership/dependency capture, recoverable backup, worker coordination and preservation verification. This does not authorize deleting League0, accounts, global player data, historical datasets or unrelated leagues.
+
+Roster compliance is transaction-aware and sport-specific. An unrelated sport violation cannot independently block an otherwise legal acquisition; shared bench/IR limits and applicable salary/ownership/lock rules remain enforced. Cross-sport transactions check every affected sport, existing violations stay visible, legal incremental corrections may proceed, and no transaction may worsen a violation. Accepted current position evidence remains mandatory for starter placement; historical scoring labels do not grant current eligibility. These decisions supersede the earlier franchise-wide blocking interpretation in the November 28 roster diagnosis without changing the confirmed competition hierarchy, V9 weights or M6 scientific gates.
+
 This index reconciles persistent context without replacing historical specifications or exact approval receipts.
 
 - M4 confirmed gameplay: `M4_MASTER_SPECIFICATION.md` supersedes conflicting older proposals; explicit gates remain. Brand navigates to the authentication-aware public landing page without signing out. Cross-period postponements retain the original fantasy week; NFL retains official professional week.

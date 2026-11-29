@@ -128,7 +128,8 @@ describe("M3.6 persistent multi-sport leagues", () => {
       }
       const ineligibleEntry = await database.rosterEntry.findFirstOrThrow({ where: { leagueId: league.id, teamId: proposer.id, playerId: playerIds[0] } });
       await database.rosterEntry.update({ where: { id: ineligibleEntry.id }, data: { slot: "UNIVERSAL_IR" } });
-      await expect(proposeTrade(commissioner.id, { leagueId: league.id, recipientTeamId: recipient.id, offerPlayerIds: playerIds.slice(0, 4), requestPlayerIds: playerIds.slice(4, 8) })).rejects.toThrow(/noncompliance/i);
+      const corrective = await proposeTrade(commissioner.id, { leagueId: league.id, recipientTeamId: recipient.id, offerPlayerIds: playerIds.slice(0, 4), requestPlayerIds: playerIds.slice(4, 8) });
+      await cancelTrade(commissioner.id, corrective.id);
       await database.rosterEntry.update({ where: { id: ineligibleEntry.id }, data: { slot: "BENCH" } });
       const trade = await proposeTrade(commissioner.id, { leagueId: league.id, recipientTeamId: recipient.id, offerPlayerIds: playerIds.slice(0, 4), requestPlayerIds: playerIds.slice(4, 8) });
       expect(new Set(trade.assets.map(({ sport }) => sport))).toEqual(new Set(sportOrder));

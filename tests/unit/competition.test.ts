@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { championshipPointAwards, championshipPointTotals, defaultFixedBracket, rankH2HStandings, roundRobinPairings } from "@/server/competition";
+import { championshipPointAwards, championshipPointTotals, defaultFixedBracket, rankH2HStandings, rational, roundRobinPairings } from "@/server/competition";
 
 describe("M4.2 competition rules", () => {
   it("rotates every opponent before repeats and gives odd leagues one bye per round", () => {
@@ -9,6 +9,42 @@ describe("M4.2 competition rules", () => {
     expect(odd).toHaveLength(3);
     expect(odd.every(({ homeTeamId, awayTeamId }) => homeTeamId !== awayTeamId)).toBe(true);
     expect(new Set(odd.flatMap(({ homeTeamId, awayTeamId }) => [homeTeamId, awayTeamId]))).toEqual(new Set(["a", "b", "c"]));
+  });
+  it.each([3, 5, 7])("completes the %i-franchise rotation with one different bye and every opponent once", (size) => {
+    const teams = Array.from({ length: size }, (_, index) => `team-${index + 1}`);
+    const games = roundRobinPairings(teams, size);
+    expect(games).toHaveLength(size * (size - 1) / 2);
+    const opponents = new Set<string>();
+    const byes = new Set<string>();
+    for (let round = 1; round <= size; round++) {
+      const scheduled = games.filter((game) => game.round === round);
+      expect(scheduled).toHaveLength((size - 1) / 2);
+      const participants = scheduled.flatMap(({ homeTeamId, awayTeamId }) => [homeTeamId, awayTeamId]);
+      expect(new Set(participants).size).toBe(size - 1);
+      byes.add(teams.find((team) => !participants.includes(team))!);
+      for (const { homeTeamId, awayTeamId } of scheduled) opponents.add([homeTeamId, awayTeamId].sort().join(":"));
+    }
+    expect(byes).toEqual(new Set(teams));
+    expect(opponents.size).toBe(size * (size - 1) / 2);
+    expect(roundRobinPairings(teams, size + 1).filter(({ round }) => round === size + 1)
+      .map(({ homeTeamId, awayTeamId }) => [homeTeamId, awayTeamId].sort().join(":"))).toEqual(
+        games.filter(({ round }) => round === 1).map(({ homeTeamId, awayTeamId }) => [homeTeamId, awayTeamId].sort().join(":")));
+  });
+  it.each([3, 5, 7])("resolves %i-franchise standings ties by recorded draw and splits PF awards exactly", (size) => {
+    const teams = Array.from({ length: size }, (_, index) => `team-${index + 1}`);
+    const rows = teams.map((teamId) => ({ teamId, wins: 1, losses: 1, ties: 0, pointsFor: 100n, pointsAgainst: 100n }));
+    const draw = new Map(teams.map((teamId, index) => [teamId, size - index]));
+    expect(rankH2HStandings(rows, [], draw).map(({ teamId }) => teamId)).toEqual([...teams].reverse());
+    expect(() => rankH2HStandings(rows, [], new Map())).toThrow(/recorded random draw/i);
+    const placements = teams.map((teamId, index) => ({ teamId, placement: index + 1, qualified: index < 2, regularPfTenths: 100n }));
+    const awards = championshipPointAwards(placements, { qualification: 1, champion: 5, runnerUp: 2, third: 1, highestPf: 3, lowestPf: -3 });
+    expect(awards.filter(({ type }) => type === "HIGHEST_REGULAR_PF").map(({ points }) => points)).toEqual(
+      teams.map(() => rational(3, size)));
+    expect(awards.filter(({ type }) => type === "LOWEST_REGULAR_PF").map(({ points }) => points)).toEqual(
+      teams.map(() => rational(-3, size)));
+    const totals = championshipPointTotals(awards);
+    expect(totals.get(teams[0])).toEqual({ numerator: size + 6, denominator: 1 });
+    expect(totals.get(teams[size - 1])).toEqual({ numerator: size === 3 ? 2 : 1, denominator: 1 });
   });
   it("ranks independent H2H standings using the approved hierarchy", () => {
     const rows = [

@@ -4,6 +4,7 @@ import { getDatabase } from "@/lib/db";
 import { accountForWaiver } from "./faab";
 import { accountForAcquisition, bookFinance, financePolicy, releaseSalary, salaryCompliance, transferCurrentCap } from "./finance";
 import { currentCompliance } from "./rosters";
+import { doesNotWorsenCompliance } from "@/rosters/compliance";
 import { consumptionKey, type RookieSnapshot } from "./dynasty-picks";
 import { openAcquisitionSlot } from "@/rosters/acquisition-slot";
 import { getEligiblePositions } from "./positions";
@@ -98,8 +99,6 @@ export async function proposeAdvancedTrade(userId: string, input: { leagueId: st
   return getDatabase().$transaction(async (tx) => {
     const team = await tx.fantasyTeam.findFirstOrThrow({ where: { leagueId: input.leagueId, managerId: userId } });
     if (!input.participants.includes(team.id)) throw new Error("The proposing manager must participate.");
-    const compliance = await currentCompliance(tx, team.id, at);
-    if (compliance.state !== "COMPLIANT") throw new Error("Restore compliance through releases or incoming cap before initiating an outgoing proposal.");
     const deadline = await validateAssets(tx, input.leagueId, input.participants, assets, at);
     const policy = await tx.tradeReviewPolicy.findUnique({ where: { leagueId: input.leagueId } });
     const previous = input.proposalId ? await tx.tradeProposal.findFirstOrThrow({ where: { id: input.proposalId, leagueId: input.leagueId } }) : null;
@@ -175,12 +174,16 @@ export async function executeAdvancedTrade(proposalId: string, at = new Date()) 
     const revision = await tx.tradeProposalRevision.findUniqueOrThrow({ where: { proposalId_version: { proposalId, version: proposal.currentRevision } } });
     const assets = tradeAssetsSchema.parse(revision.assets);
     await validateAssets(tx, proposal.leagueId, proposal.participantIds, assets, at);
-    for (const teamId of [...proposal.participantIds].sort()) {
-      if (!(await salaryCompliance(tx, teamId)).compliant && assets.some((asset) => asset.type === "PLAYER" && asset.from === teamId)) throw new Error("An over-cap franchise must cut players; outgoing trades cannot bypass required releases.");
-    }
     await reservations(tx, proposalId, proposal.currentRevision, assets, proposal.leagueId, true);
     // Remove all outgoing slots first so balanced exchanges cannot collide with each other's occupied slots.
     const outgoing = await tx.rosterEntry.findMany({ where: { leagueId: proposal.leagueId, releasedAt: null, playerId: { in: assets.flatMap((asset) => asset.type === "PLAYER" || asset.type === "CUT" ? [asset.playerId] : []) } } });
+    const financeSportIds = assets.flatMap((asset) => asset.type === "CAP" || asset.type === "FAAB" ? [asset.leagueSportId] : []);
+    const financeSports = financeSportIds.length ? await tx.leagueSport.findMany({ where: { id: { in: financeSportIds }, leagueId: proposal.leagueId }, select: { sport: true } }) : [];
+    const affectedSports = [...new Set([...outgoing.map(({ sport }) => sport), ...financeSports.map(({ sport }) => sport)])];
+    const priorCompliance = new Map<string, Awaited<ReturnType<typeof currentCompliance>>>();
+    for (const teamId of proposal.participantIds) for (const sport of affectedSports) {
+      priorCompliance.set(`${teamId}:${sport}`, await currentCompliance(tx, teamId, at, new Set([sport])));
+    }
     for (const entry of outgoing) {
       const asset = assets.find((asset) => (asset.type === "PLAYER" || asset.type === "CUT") && asset.playerId === entry.playerId)!;
       if (asset.type === "CUT") await releaseSalary(tx, proposal.leagueId, entry.playerId, entry.teamId, at);
@@ -198,7 +201,11 @@ export async function executeAdvancedTrade(proposalId: string, at = new Date()) 
         const sport = roster.leagueSport;
         const eligibility = await getEligiblePositions({ playerId: asset.playerId, sport: prior.sport, seasonYear: sport.season.startYear, asOf: at }, tx);
         const placement = openAcquisitionSlot({ sport: prior.sport, rosterId: roster.id, starters: sport.rosterSlots, bench: sport.benchSlots, universalBench: sport.league.universalBenchSlots, positions: new Set(eligibility.positions), entries: await tx.rosterEntry.findMany({ where: { teamId: asset.to, releasedAt: null } }) });
-        if (!placement) throw new Error("Explicit authorized cuts are required to provide legal roster capacity.");
+        if (!placement) throw new Error(!eligibility.available
+          ? "No legal bench capacity is available and current verified starter eligibility is unavailable. Explicit authorized cuts or accepted current position evidence are required."
+          : eligibility.positions.length === 0
+            ? "No legal bench capacity is available and the verified position supports no configured starter slot. Explicit authorized cuts are required."
+            : "Explicit authorized cuts are required to provide legal roster capacity.");
         const entry = await tx.rosterEntry.create({ data: { leagueId: proposal.leagueId, teamId: asset.to, rosterId: roster.id, playerId: prior.playerId, sport: prior.sport, seasonId: sport.seasonId, ...placement, acquiredAt: at } });
         await tx.rosterAssignmentEvent.create({ data: { leagueId: proposal.leagueId, teamId: asset.to, rosterEntryId: entry.id, toSlot: entry.slot, toSlotIndex: entry.slotIndex, effectiveAt: at, reason: "Executed immutable trade revision", idempotencyKey: `${key}:ownership` } });
         await tx.fantasyTransaction.create({ data: { leagueId: proposal.leagueId, leagueSportId: sport.id, rosterId: roster.id, teamId: asset.to, playerId: prior.playerId, sport: prior.sport, type: "TRADE", note: `Trade ${proposalId} revision ${proposal.currentRevision}; previous entry ${prior.id}` } });
@@ -231,7 +238,15 @@ export async function executeAdvancedTrade(proposalId: string, at = new Date()) 
     for (const [accountId, payroll] of [...payrollDeltas].sort(([a], [b]) => a.localeCompare(b))) await bookFinance(tx, accountId, `trade:${proposalId}:payroll:${accountId}`, "SALARY_TRANSFER", { payroll }, { proposalId, revision: proposal.currentRevision }, false);
     for (const move of salaryMoves) await tx.playerSalary.update({ where: { id: move.salaryId }, data: { teamId: move.to, accountId: move.accountId, version: { increment: 1 } } });
     if ((await financePolicy(tx, proposal.leagueId))?.salaryMode) for (const sport of await tx.leagueSport.findMany({ where: { leagueId: proposal.leagueId } })) await clearOffseasonPlayerFloors(tx, sport.id, revision.actorUserId, at);
-    for (const teamId of proposal.participantIds) if ((await currentCompliance(tx, teamId, at)).state !== "COMPLIANT") throw new Error("Every participating franchise must be compliant after settlement.");
+    for (const teamId of proposal.participantIds) for (const sport of affectedSports) {
+      const after = await currentCompliance(tx, teamId, at, new Set([sport]));
+      const before = priorCompliance.get(`${teamId}:${sport}`)!;
+      if (!doesNotWorsenCompliance(before, after)) throw new Error(`A trade cannot worsen ${sport}, shared roster or salary compliance.`);
+      const salaryExcess = (row: typeof before) => Object.entries(row.breaches).filter(([key]) => key.startsWith("salary:")).reduce((sum, [, amount]) => sum + amount, 0);
+      if (assets.some((asset) => asset.type === "PLAYER" && asset.from === teamId) && salaryExcess(before) > 0 && salaryExcess(after) >= salaryExcess(before)) {
+        throw new Error("An over-cap outgoing trade must include explicit corrective cuts or cap that reduce its applicable salary excess.");
+      }
+    }
     await audit(tx, proposal.leagueId, revision.actorUserId, proposalId, "EXECUTE_TRADE", { revision: proposal.currentRevision, assets }, "Atomic worker settlement after all participants accepted identical terms and the review period elapsed.");
     const result = await tx.tradeProposal.update({ where: { id: proposalId }, data: { status: "EXECUTED", processedAt: at } });
     const consumed = new Set(assets.flatMap((asset) => asset.type === "PLAYER" || asset.type === "CUT" ? [`player:${asset.playerId}`] : asset.type === "PICK" ? [`pick:${asset.pickId}`] : []));

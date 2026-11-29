@@ -29,7 +29,7 @@ it('keeps original historical NFL/NHL positions out of current starting slots un
     const entry = await db.rosterEntry.create({ data: { leagueId: league.id, teamId: roster.teamId, rosterId: roster.id, playerId: player.id, sport, seasonId: current.seasonId, slot: 'BENCH', slotIndex: 1 } });
     expect(legacyPositionFallback(stat)).toEqual([]);
     expect((await getEligiblePositions({ playerId: player.id, sport, seasonYear: 2026, asOf: new Date() })).positions).toEqual([]);
-    await expect(setLineupSlot(user.id,league.id,entry.id,slot,sport)).rejects.toThrow(/recorded eligibility does not fit/i);
+    await expect(setLineupSlot(user.id,league.id,entry.id,slot,sport)).rejects.toThrow(/verified position eligibility is unavailable/i);
     expect((await db.rosterEntry.findUniqueOrThrow({ where: { id: entry.id } })).slot).toBe('BENCH');
     const now = new Date().toISOString();
     const observation = { provider, sport, entityKey: `player-snapshot:${provider}:athlete:2026:POSITION`, revisionToken: '1', revisionOrdinal: 1, sourceReference: 'https://fixture.invalid/historical-current-separation', observedAt: now, effectiveAt: null, publishedAt: null, raw: { synthetic: true }, normalized: { kind: 'PLAYER_SNAPSHOT', player: { provider, externalId: 'athlete' }, seasonStartYear: 2026, sourceRecordId: 'explicit-current-professional-position', sourceFingerprint: 'a'.repeat(64), sourceSnapshotDate: null, sourceDatePrecision: 'OBSERVED', firstObservedAt: now, policyAdoptedAt: observedPolicyAdoptedAt.toISOString(), validFrom: now, validUntil: null, policyVersion: 'approved-observed-player-snapshot-1', retracted: false, facet: { type: 'POSITION', sourcePosition: code, professionalPosition: code, fantasyPositions: [code], context: 'ROSTER_SNAPSHOT' } } };

@@ -6,6 +6,7 @@ import { createLeague, joinPublicLeague } from "@/server/league";
 import { acceptAdvancedTrade, closeAdvancedTrade, configureTradeReview, executeAdvancedTrade, processAdvancedTrades, proposeAdvancedTrade, type TradeAssets } from "@/server/advanced-trades";
 import { accountForWaiver } from "@/server/faab";
 import { extendFutureDraftPicks } from "@/server/dynasty-picks";
+import { currentCompliance } from "@/server/rosters";
 
 const db = getDatabase();
 afterAll(() => db.$disconnect());
@@ -45,6 +46,29 @@ it("settles a three-team cross-sport revision exactly once after every manager a
     expect(await db.fantasyTransaction.count({ where: { leagueId: f.league.id, type: "TRADE" } })).toBe(3);
     const revision = await db.tradeProposalRevision.findFirstOrThrow({ where: { proposalId: proposal.id } });
     await expect(db.tradeProposalRevision.update({ where: { id: revision.id }, data: { assets: [] } })).rejects.toThrow(/append-only/);
+  } finally { await f.cleanup(); }
+});
+it("settles an NBA-only trade without worsening a retained NFL overflow", async () => {
+  const f = await fixture();
+  try {
+    await configureTradeReview(f.owner.id, f.league.id, 0);
+    const nfl = f.sports.find(({ sport }) => sport === "NFL")!;
+    const roster = await db.fantasyRoster.findUniqueOrThrow({ where: { teamId_leagueSportId: { teamId: f.teams[0].id, leagueSportId: nfl.id } } });
+    for (let index = 2; index <= 6; index++) {
+      const player = await db.player.create({ data: { sport: "NFL", displayName: `Legacy ${randomUUID()}`, isSynthetic: true } });
+      await db.rosterEntry.create({ data: { leagueId: f.league.id, teamId: f.teams[0].id, rosterId: roster.id, playerId: player.id,
+        sport: "NFL", seasonId: nfl.seasonId, slot: "BENCH", slotIndex: index } });
+    }
+    const before = await currentCompliance(db, f.teams[0].id, f.at);
+    expect(before.reasons.join(" ")).toMatch(/NFL.*6\/5 bench/);
+    const assets: TradeAssets = [{ type: "PLAYER", from: f.teams[1].id, to: f.teams[0].id, playerId: f.players[1].id }];
+    const proposal = await proposeAdvancedTrade(f.owner.id, { leagueId: f.league.id,
+      participants: [f.teams[0].id, f.teams[1].id], assets, expiresAt: new Date(+f.at + 7 * 86400000) }, f.at);
+    await acceptAdvancedTrade(f.owner.id, proposal.id, 1, f.at);
+    const accepted = await acceptAdvancedTrade(f.users[1].id, proposal.id, 1, f.at);
+    await executeAdvancedTrade(proposal.id, accepted.executeAt!);
+    expect((await db.rosterEntry.findFirstOrThrow({ where: { leagueId: f.league.id, playerId: f.players[1].id, releasedAt: null } })).teamId).toBe(f.teams[0].id);
+    expect((await currentCompliance(db, f.teams[0].id, new Date())).breaches).toEqual(before.breaches);
   } finally { await f.cleanup(); }
 });
 it("invalidates old acceptances on revision and reserves/release FAAB only for the accepted identical revision", async () => {

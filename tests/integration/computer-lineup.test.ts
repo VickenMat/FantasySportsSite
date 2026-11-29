@@ -70,7 +70,7 @@ it('refuses existing14/5 legacy overflow without silently repairing, releasing o
   expect(await db.rosterAssignmentEvent.count({where:{leagueId:f.league.id}})).toBe(0);
  }finally{await db.league.delete({where:{id:f.league.id}});}
 });
-it('blocks an NBA pick on franchise-wide NFL overflow without leaving a pick, ownership or transaction fragment',async()=>{
+it('allows an NBA pick despite unrelated NFL overflow while preserving the visible NFL violation',async()=>{
  const f=await fixture();
  try{
   const draft=await createDraft(f.user.id,f.league.id,'NBA');
@@ -82,10 +82,11 @@ it('blocks an NBA pick on franchise-wide NFL overflow without leaving a pick, ow
   }
   const candidate=await db.player.create({data:{sport:'NBA',displayName:`Unselected ${randomUUID()}`,isSynthetic:true}});
   const picks=await db.draftPick.count({where:{draftId:draft.id}}),transactions=await db.fantasyTransaction.count({where:{leagueId:f.league.id}});
-  await expect(makePick({userId:f.user.id,draftId:draft.id,playerId:candidate.id,automatic:true})).rejects.toThrow(/14\/5 bench/);
-  expect(await db.draftPick.count({where:{draftId:draft.id}})).toBe(picks);
-  expect(await db.fantasyTransaction.count({where:{leagueId:f.league.id}})).toBe(transactions);
-  expect(await db.rosterEntry.count({where:{leagueId:f.league.id,playerId:candidate.id}})).toBe(0);
-  expect((await db.draft.findUniqueOrThrow({where:{id:draft.id}})).currentPick).toBe(current.currentPick);
+  await makePick({userId:f.user.id,draftId:draft.id,playerId:candidate.id,automatic:true});
+  expect(await db.draftPick.count({where:{draftId:draft.id}})).toBe(picks+1);
+  expect(await db.fantasyTransaction.count({where:{leagueId:f.league.id}})).toBe(transactions+1);
+  expect(await db.rosterEntry.count({where:{leagueId:f.league.id,playerId:candidate.id,releasedAt:null}})).toBe(1);
+  expect((await db.draft.findUniqueOrThrow({where:{id:draft.id}})).currentPick).toBe(current.currentPick+1);
+  expect((await currentCompliance(db,teamId,new Date())).reasons.join(' ')).toMatch(/14\/5 bench/);
  }finally{await db.league.delete({where:{id:f.league.id}});}
 });

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import type { Prisma } from "@/generated/prisma/client";
+import type { Prisma, Sport } from "@/generated/prisma/client";
 import { getDatabase } from "@/lib/db";
 import { availableCap, currency, loweredFloor, releasePenalty } from "@/finance/rules";
 import { hasGameplayTable } from "./gameplay-storage";
@@ -67,11 +67,14 @@ export async function bookFinance(tx: Tx, accountId: string, key: string, type: 
     availableAfter: availableCap(updated), idempotencyKey: key, metadata } });
   return updated;
 }
-export async function salaryCompliance(tx: Tx, teamId: string) {
-  if (!await hasGameplayTable("FinanceAccount", tx)) return { compliant: true, reasons: [] as string[], excess: 0 };
-  const accounts = await tx.financeAccount.findMany({ where: { teamId, kind: "SALARY", status: "ACTIVE" } });
+export async function salaryCompliance(tx: Tx, teamId: string, affectedSports?: ReadonlySet<Sport>) {
+  if (!await hasGameplayTable("FinanceAccount", tx)) return { compliant: true, reasons: [] as string[], excess: 0, breaches: {} as Record<string, number> };
+  const leagueSportIds = affectedSports ? (await tx.leagueSport.findMany({ where: { sport: { in: [...affectedSports] } }, select: { id: true } })).map(({ id }) => id) : null;
+  const accounts = await tx.financeAccount.findMany({ where: { teamId, kind: "SALARY", status: "ACTIVE",
+    ...(leagueSportIds ? { OR: [{ leagueSportId: null }, { leagueSportId: { in: leagueSportIds } }] } : {}) } });
   const reasons = accounts.filter((account) => availableCap(account) < 0).map((account) => `Salary cap ${account.scopeKey} is over by ${-availableCap(account)}. Cut players to restore compliance.`);
-  return { compliant: reasons.length === 0, reasons, excess: accounts.reduce((sum, account) => sum + Math.max(0, -availableCap(account)), 0) };
+  return { compliant: reasons.length === 0, reasons, excess: accounts.reduce((sum, account) => sum + Math.max(0, -availableCap(account)), 0),
+    breaches: Object.fromEntries(accounts.filter((account) => availableCap(account) < 0).map((account) => [`salary:${account.id}`, -availableCap(account)])) };
 }
 export async function selfReacquisitionCredit(tx: Tx, accountId: string, playerId: string, at: Date) {
   const account = await tx.financeAccount.findUniqueOrThrow({ where: { id: accountId } });

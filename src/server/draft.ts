@@ -17,7 +17,7 @@ import { hasGameplayTable } from "./gameplay-storage";
 import { accountForAcquisition, financePolicy } from "./finance";
 import { openAcquisitionSlot } from "@/rosters/acquisition-slot";
 import { captureDraftSelection } from "./draft-recaps";
-import { getEligiblePositions, legacyPositionFallback } from "./positions";
+import { getEligiblePositions } from "./positions";
 import { currentPlayerEvidence } from "./current-player-evidence";
 
 const universalSlots = ["UNIVERSAL_BENCH", "UNIVERSAL_IR", "IR"];
@@ -81,7 +81,7 @@ export async function createDraft(userId: string, leagueId: string, requestedSpo
       if (!boundary.allowed) throw new GameplayBlockedError(boundary.reason);
     }
     for (const teamId of currentTeamIds) {
-      const compliance = await currentCompliance(tx, teamId, now);
+      const compliance = await currentCompliance(tx, teamId, now, new Set(coveredSports.map(({ sport }) => sport)));
       if (compliance.state !== "COMPLIANT") throw new GameplayBlockedError(`Franchise ${teamId}: ${compliance.reasons.join(" ")}`);
     }
     if (await tx.draft.findFirst({ where: { leagueSportId: leagueSport.id, seasonId: leagueSport.seasonId, kind: "ROOKIE", status: { in: ["SCHEDULED", "ACTIVE", "PAUSED"] } } })) throw new Error("This sport already has a rookie draft; its reverse-placement plan cannot be replaced by an initial draft.");
@@ -178,8 +178,10 @@ export async function automaticCandidate(draftId: string, teamId: string) {
   ]);
   if (!rookieOnly && roster.length >= draft.leagueSport.rosterSlots.length + draft.leagueSport.benchSlots) return null;
   if (queue[0]) return queue[0].player;
-  const choice = chooseAutomaticPlayer(draft.sport, draft.leagueSport.rosterSlots,
-    roster.map(({ player }) => ({ id: player.id, positions: legacyPositionFallback(player.gameStats[0]) })), candidates);
+  const seasonYear = (await database.season.findUniqueOrThrow({ where: { id: draft.seasonId }, select: { startYear: true } })).startYear;
+  const rosterEligibility = await Promise.all(roster.map(async ({ player }) => ({ id: player.id,
+    positions: (await getEligiblePositions({ playerId: player.id, sport: draft.sport, seasonYear, asOf: new Date() })).positions })));
+  const choice = chooseAutomaticPlayer(draft.sport, draft.leagueSport.rosterSlots, rosterEligibility, candidates);
   return choice ? candidates.find(({ id }) => id === choice.id) ?? null : null;
 }
 
@@ -205,7 +207,9 @@ export async function makePick(input: { userId?: string; draftId: string; player
     if (draft.kind === "ROOKIE") await assertRookieDraftWindow(tx, draft.leagueId, draft.seasonId, now);
     if (draft.kind === "ROOKIE" && !(await eligibleRookieIds(tx, draft.seasonId, now)).includes(player.id)) throw new Error("PENDING_DATA: current verified rookie eligibility is required for this selection.");
     const roster = await tx.fantasyRoster.findUniqueOrThrow({ where: { teamId_leagueSportId: { teamId, leagueSportId: selectionSport.id } } });
-    const compliance = await currentCompliance(tx, teamId, now);
+    const compliance = await currentCompliance(tx, teamId, now, new Set(draftPlan?.scope === "UNIVERSAL"
+      ? (await tx.leagueSport.findMany({ where: { leagueId: draft.leagueId }, select: { sport: true } })).map(({ sport }) => sport)
+      : [selectionSport.sport]));
     if (compliance.state !== "COMPLIANT" && !(draft.kind === "ROOKIE" && compliance.reasons.every((reason) => reason.startsWith("Rookie draft overflow on ")))) throw new GameplayBlockedError(`Roster noncompliance for franchise ${team.name} (${teamId}): ${compliance.reasons.join(" ")} Move eligible players to legal open slots or release players to restore compliance. Automatic recovery checks every minute.`);
     let round = Math.floor((draft.currentPick - 1) / draft.order.length) + 1;
     let roundPick = (draft.currentPick - 1) % draft.order.length + 1;
@@ -224,16 +228,20 @@ export async function makePick(input: { userId?: string; draftId: string; player
     if (draft.kind !== "ROOKIE" && draftPlan?.scope !== "UNIVERSAL" && activeRoster.length >= maximum) throw new GameplayBlockedError("This sport roster is full. The commissioner must review remaining picks and roster capacity.");
     const trusted = await getEligiblePositions({ playerId: player.id, sport: player.sport, seasonYear: (await tx.season.findUniqueOrThrow({ where: { id: selectionSport.seasonId } })).startYear, asOf: now }, tx);
     const universalPlacement = draftPlan?.scope === "UNIVERSAL" ? openAcquisitionSlot({ sport: player.sport, rosterId: roster.id, starters: selectionSport.rosterSlots, bench: selectionSport.benchSlots,
-      universalBench: (await tx.league.findUniqueOrThrow({ where: { id: draft.leagueId } })).universalBenchSlots, positions: new Set(trusted.available ? trusted.positions : legacyPositionFallback(player.gameStats[0])), entries: await tx.rosterEntry.findMany({ where: { teamId, releasedAt: null } }) }) : null;
+      universalBench: (await tx.league.findUniqueOrThrow({ where: { id: draft.leagueId } })).universalBenchSlots, positions: new Set(trusted.positions), entries: await tx.rosterEntry.findMany({ where: { teamId, releasedAt: null } }) }) : null;
     if (draftPlan?.scope === "UNIVERSAL" && !universalPlacement) throw new GameplayBlockedError("No legal sport or shared bench position remains for this universal selection.");
-    const positions = new Set(trusted.available ? trusted.positions : legacyPositionFallback(player.gameStats[0])); const occupied = new Map<string, number>();
+    const positions = new Set(trusted.positions); const occupied = new Map<string, number>();
     for (const entry of activeRoster) occupied.set(entry.slot, (occupied.get(entry.slot) ?? 0) + 1);
     let slot = universalPlacement?.slot ?? draft.leagueSport.rosterSlots.find((candidate) => fitsSlot(draft.sport, candidate, positions) && (occupied.get(candidate) ?? 0) < draft.leagueSport.rosterSlots.filter((value) => value === candidate).length) ?? "BENCH";
     if (draft.kind === "ROOKIE" && slot === "BENCH" && (occupied.get("BENCH") ?? 0) >= draft.leagueSport.benchSlots) slot = "ROOKIE_OVERFLOW";
     const capacity = slot === "ROOKIE_OVERFLOW" ? draft.pickOrder.length : slot === "BENCH" ? draft.leagueSport.benchSlots : draft.leagueSport.rosterSlots.filter((value) => value === slot).length;
     const usedIndexes = new Set(activeRoster.filter((entry) => entry.slot === slot).map(({ slotIndex }) => slotIndex));
     const slotIndex = universalPlacement?.slotIndex ?? firstOpenSlot(usedIndexes, capacity);
-    if (!slotIndex) throw new GameplayBlockedError(`No open ${slot} roster position remains. Move a player to a legal open position before drafting.`);
+    if (!slotIndex) throw new GameplayBlockedError(slot === "BENCH" && !trusted.available
+      ? "No open bench position remains, and current verified starter eligibility is unavailable for this player. Choose a legal bench space or a player with accepted current position evidence."
+      : slot === "BENCH" && positions.size === 0
+        ? "No open bench position remains, and this player's verified position does not support a configured starter slot."
+        : `No open ${slot} roster position remains. Move a player to a legal open position before drafting.`);
     const previous = await tx.draftPick.findUnique({ where: { draftId_overall: { draftId: draft.id, overall: draft.currentPick } } });
     if (previous && (await draftCorrectionState(tx, [previous.id])).get(previous.id)?.action !== "UNDO_DRAFT_PICK") throw new Error("This draft selection is already recorded.");
     const pickData = { draftId: draft.id, teamId, playerId: player.id, overall: draft.currentPick, round, roundPick, automatic: input.automatic ?? false, pickedAt: now };

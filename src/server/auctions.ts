@@ -44,7 +44,7 @@ export async function nominateAuction(userId: string | undefined, input: { leagu
     if (player.sport !== sport.sport) throw new Error("Choose a player from the nominated sport.");
     const policy = await financePolicy(tx, input.leagueId);
     if (!policy) throw new Error("Configure auction finances before nominating.");
-    const compliance = await currentCompliance(tx, team.id, now);
+    const compliance = await currentCompliance(tx, team.id, now, new Set([sport.sport]));
     if (compliance.state !== "COMPLIANT") throw new Error(compliance.reasons.join(" "));
     if (await tx.rosterEntry.findFirst({ where: { leagueId: input.leagueId, playerId: player.id, releasedAt: null } })) throw new Error("Rostered players cannot be nominated.");
     const draft = input.draftId ? await tx.draft.findFirstOrThrow({ where: { id: input.draftId, leagueId: input.leagueId }, include: { plan: true } }) : null;
@@ -69,7 +69,8 @@ async function placeAuctionBidTx(tx: Tx, userId: string, auctionId: string, maxi
   const auction = await tx.acquisitionAuction.findUniqueOrThrow({ where: { id: auctionId }, include: { draft: true, bids: true } });
   if (auction.status !== "OPEN" || auction.opensAt > now || auction.closesAt <= now || (auction.draft && auction.draft.status !== "ACTIVE")) throw new Error("This auction is not accepting bids.");
   const team = authorizedTeamId ? await tx.fantasyTeam.findFirstOrThrow({ where: { id: authorizedTeamId, leagueId: auction.leagueId } }) : await managedTeam(tx, userId, auction.leagueId);
-  const compliance = await currentCompliance(tx, team.id, now);
+  const auctionSport = await tx.leagueSport.findUniqueOrThrow({ where: { id: auction.leagueSportId }, select: { sport: true } });
+  const compliance = await currentCompliance(tx, team.id, now, new Set([auctionSport.sport]));
   if (compliance.state !== "COMPLIANT") throw new Error(compliance.reasons.join(" "));
   const old = auction.bids.find(({ teamId }) => teamId === team.id);
   if (maximum < auction.minimum || (old && maximum <= old.maximum)) throw new Error("Bids must meet the floor and increase your prior maximum.");
@@ -110,7 +111,8 @@ export async function settleAuction(auctionId: string, now = new Date()) {
     if (auction.status !== "OPEN" || auction.closesAt > now || (auction.draft && auction.draft.status !== "ACTIVE")) throw new Error("Auction settlement is not due.");
     const winner = auctionWinner(auction.bids, auction.minimum, auction.mode as "ENGLISH" | "VICKREY");
     const bid = auction.bids.find(({ teamId }) => teamId === winner.teamId)!;
-    const compliance = await currentCompliance(tx, winner.teamId, now);
+    const auctionSport = await tx.leagueSport.findUniqueOrThrow({ where: { id: auction.leagueSportId }, select: { sport: true } });
+    const compliance = await currentCompliance(tx, winner.teamId, now, new Set([auctionSport.sport]));
     if (compliance.state !== "COMPLIANT") throw new Error("Winning franchise must restore roster and salary compliance before settlement.");
     if (await tx.rosterEntry.findFirst({ where: { leagueId: auction.leagueId, playerId: auction.playerId, releasedAt: null } })) throw new Error("The nominated player's ownership changed.");
     const account = await tx.financeAccount.findUniqueOrThrow({ where: { id: bid.accountId } });
