@@ -7,13 +7,14 @@ const root=process.cwd(),shots=join(root,'docs/automation/screenshots/v3');mkdir
 const browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:900},timezoneId:'America/Los_Angeles',reducedMotion:'reduce'}),page=await context.newPage();
 const sections=['Overview','Projects','Agents','Inbox','Activity','Settings'];let stage='login';const errors=[],viewports=[];
 page.on('pageerror',error=>errors.push(error.name));
-async function open(name){stage=name;const menu=page.getByLabel('Open navigation',{exact:true});if(await menu.isVisible())await menu.click();await page.getByRole('navigation').getByRole('button',{name,exact:true}).click();await page.getByRole('heading',{name,exact:true}).first().waitFor();}
+const navButton=name=>page.getByRole('navigation').getByRole('button',{name:name==='Inbox'?/^Inbox\s*\d*$/:name,exact:name!=='Inbox'});
+async function open(name){stage=name;const menu=page.getByLabel('Open navigation',{exact:true});if(await menu.isVisible())await menu.click();await navButton(name).click();await page.getByRole('heading',{name,exact:true}).first().waitFor();}
 async function noOverflow(label){const result=await page.evaluate(()=>({content:document.documentElement.scrollWidth,viewport:innerWidth}));if(result.content>result.viewport+2)throw Error(`Horizontal overflow: ${label}: ${result.content}/${result.viewport}`);}
 try{
  await page.goto('http://127.0.0.1:3100');
  await page.getByLabel('Local password',{exact:true}).fill(readFileSync(join(root,'.automation/control-center/owner-password.txt'),'utf8').trim());
  await page.locator('form.login-card button').click();await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
- const nav=page.getByRole('navigation');for(const name of sections)if(await nav.getByRole('button',{name,exact:true}).count()!==1)throw Error(`Navigation missing ${name}`);
+ const nav=page.getByRole('navigation');for(const name of sections)if(await navButton(name).count()!==1)throw Error(`Navigation missing ${name}`);
  if(await nav.getByRole('button').count()!==6)throw Error('Primary navigation is not six destinations.');
  await page.getByRole('heading',{name:'Codex provider usage',exact:true}).waitFor();
  const state=await page.evaluate(async()=>{const response=await fetch('/api/state');if(!response.ok)throw Error('Authenticated state unavailable');const value=await response.json();return {provider:value.providerUsage,standing:value.standingAuthorization,local:value.localBudget,mode:value.automation?.mode};});
