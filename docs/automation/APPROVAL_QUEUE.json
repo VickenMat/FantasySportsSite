@@ -183,13 +183,45 @@
         "enable_product_management"
       ],
       "expires_at": null,
-      "status": "approved",
+      "status": "revoked",
       "decision": {
         "actor_kind": "human",
         "actor": "project_owner",
         "recorded_at": "2026-11-29T02:46:58.073020Z",
         "source_reference": "Explicit owner chat: approve DEV-PERSISTENT-001 Until revoked; authorize arming, installation and resume with all existing safeguards, approved scope and $0 additional spending."
       },
+      "duration": "until_revoked",
+      "revoked_at": "2026-11-29T03:18:26.038184Z",
+      "revoked_by": "project_owner",
+      "revocation_reason": "Explicit authenticated owner revocation; original approval decision retained."
+    },
+    {
+      "id": "DEV-PERSISTENT-002",
+      "exact_proposed_action": "Authorize the unchanged maintenance development scope until revoked, with explicit one-time and temporary alternatives.",
+      "why_approval_required": "The owner requested a new duration policy. Existing temporary approvals remain temporary; persistent runtime authority requires this separate exact decision.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.",
+      "affected_resources": [
+        "17 canonical maintenance tasks",
+        "10 exact offline file/check/data grants",
+        "Existing owned development scheduler only"
+      ],
+      "target_fingerprint": "1be3ee380854404d51eaad776c22ded22b62045ec9c0ccb1d243ddc020ea7746",
+      "task_fingerprint": "de3be6217ed85f5aa880df1216601b9886da224592173149fa34a917db296317",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
       "duration": "until_revoked"
     }
   ]

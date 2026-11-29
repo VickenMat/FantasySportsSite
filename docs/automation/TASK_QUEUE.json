@@ -1488,6 +1488,39 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "AUTO-PERSISTENT-002",
+      "title": "Review persistent, revocable standing development authorization",
+      "description": "One consolidated exact review of the existing maintenance grants with until-revoked, one-time or preset temporary duration. Revocation and changed security sources fail closed. Preserve all prior decisions, counters, task history and restrictions.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "1be3ee380854404d51eaad776c22ded22b62045ec9c0ccb1d243ddc020ea7746",
+        "approval_id": "DEV-PERSISTENT-002"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact human review with the selected standing duration",
+        "No inherited authority from earlier approvals",
+        "No budget reset, new source rights, operational writes or scientific acceptance"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }
