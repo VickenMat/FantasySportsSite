@@ -124,6 +124,34 @@
         "recorded_at": "2026-11-29T01:31:30.654631Z",
         "source_reference": "Explicit owner chat confirmation: request_user_input_async call_54b89860daa94647a9f7f6c4f2223439; answer Approve and start batch; exact published DEV-MAINTENANCE-001 review and expiry2026-12-06T01:00:00Z."
       }
+    },
+    {
+      "id": "DEV-USABILITY-001",
+      "exact_proposed_action": "Approve the simpler Control Center and continue the already approved maintenance batch. Same10 offline phases,7 testing capability holds, unchanged limits/data rights/spending.",
+      "why_approval_required": "Owner-facing control and consent UI changed. Exact UI-source review is required; product work and individual grants are already approved.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.",
+      "affected_resources": [
+        "17 canonical maintenance tasks",
+        "10 exact offline file/check/data grants",
+        "Existing owned development scheduler only"
+      ],
+      "target_fingerprint": "c72464b28f9731453ef09f65279ce6ab5d60e438be37ae94c88c48840d41ece5",
+      "task_fingerprint": "a9ef1bb86cab441f461550db7c9262e3e3c885e336b55b7a1f13f78fe4399dfc",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null
     }
   ]
 }

@@ -1422,6 +1422,39 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "AUTO-USABILITY-001",
+      "title": "Review the simpler owner interface and continue approved work",
+      "description": "The owner authorized the usability redesign. Continue the already approved17-item maintenance batch with the same exact grants, limits, security and expiry boundary; review updated owner-facing controls and source hashes only. Preserve every previous human decision and history. One explicit approval-and-continue lets the coordinator handle the existing arming/install/resume steps.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "c72464b28f9731453ef09f65279ce6ab5d60e438be37ae94c88c48840d41ece5",
+        "approval_id": "DEV-USABILITY-001"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact human review with explicit expiry within seven days",
+        "No inherited authority from either older approval",
+        "No budget reset, new source rights, operational writes or scientific acceptance"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }

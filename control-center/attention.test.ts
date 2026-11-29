@@ -54,3 +54,5 @@ describe('current owner action inbox', () => {
   expect(attentionItems(data,product).problems).toHaveLength(2);
  });
 });
+
+it('surfaces a currently unavailable database without promoting an ordinary degraded app to critical',()=>{const data={generatedAt:new Date().toISOString(),workspace:{services:[{id:'postgres',status:'unavailable'},{id:'fantasy-web',status:'degraded'}]}};expect(attentionItems(data,null).problems).toHaveLength(1);expect(attentionItems(data,null).problems[0].title).toContain('postgres');});

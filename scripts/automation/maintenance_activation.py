@@ -8,64 +8,93 @@ APPROVAL_ID='DEV-MAINTENANCE-001'
 TASK_ID='AUTO-MAINTENANCE-001'
 MANIFEST='docs/automation/MAINTENANCE_ACTIVATION_MANIFEST.json'
 SCOPES=standing.SCOPES
+USABILITY_APPROVAL_ID='DEV-USABILITY-001'
+REVIEWS={APPROVAL_ID:{'task':TASK_ID,'manifest':MANIFEST,'folder':'maintenance','kind':'APPROVED_MAINTENANCE_BATCH_AUTHORIZATION'},USABILITY_APPROVAL_ID:{'task':'AUTO-USABILITY-001','manifest':'docs/automation/USABILITY_ACTIVATION_MANIFEST.json','folder':'usability','kind':'OWNER_INTERFACE_AND_APPROVED_MAINTENANCE'}}
+def review(approval_id):
+ if approval_id not in REVIEWS:raise SafetyError('Unknown exact runtime review identity.')
+ return REVIEWS[approval_id]
 
-def task(engine):
- found=[t for t in engine.queue()['tasks'] if t['id']==TASK_ID]
+
+def task(engine,approval_id=APPROVAL_ID):
+ cfg=review(approval_id)
+ found=[t for t in engine.queue()['tasks'] if t['id']==cfg['task']]
  if len(found)!=1 or set(found[0]['authorization_scope']['actions'])!=set(SCOPES):raise SafetyError('Separate exact maintenance review task required.')
  return found[0]
 
-def candidate(engine):
+def candidate(engine,approval_id=APPROVAL_ID):
+ cfg=review(approval_id)
  value=standing.candidate(engine)
- value['kind']='APPROVED_MAINTENANCE_BATCH_AUTHORIZATION';value['approvalId']=APPROVAL_ID
- value['parentGrants']=[g for g in value['parentGrants'] if g['taskId']!=TASK_ID]
- value['preservesPreviousApprovals']=[previous.APPROVAL_ID,standing.APPROVAL_ID]
+ value['kind']=cfg['kind'];value['approvalId']=approval_id
+ value['parentGrants']=[g for g in value['parentGrants'] if g['taskId'] not in {r['task'] for r in REVIEWS.values()}]
+ value['preservesPreviousApprovals']=[previous.APPROVAL_ID,standing.APPROVAL_ID]+([APPROVAL_ID] if approval_id==USABILITY_APPROVAL_ID else [])
  name='docs/automation/MAINTENANCE_BATCH.json';path=previous._rooted(engine,name)
  value['files'][name]=hashlib.sha256(path.read_bytes()).hexdigest()
- value['scheduler']['path']='.automation/launchd/maintenance/'+previous.LABEL+'.plist'
+ if approval_id==USABILITY_APPROVAL_ID:
+  prior=next((a for a in engine.approvals()['approvals'] if a['id']==APPROVAL_ID and a['status']=='approved'),None)
+  if not prior or not prior.get('expires_at'):raise SafetyError('Existing approved maintenance expiry required for UI continuation.')
+  approved=read_json(previous._rooted(engine,MANIFEST))
+  if fingerprint(approved)!=prior.get('target_fingerprint'):raise SafetyError('Previously approved maintenance manifest must remain exact.')
+  for field in ['configuration','policy','parentGrants','preservesPreviousApproval']:
+   if value.get(field)!=approved.get(field):raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
+  if value['files'].get('docs/automation/MAINTENANCE_BATCH.json')!=approved['files'].get('docs/automation/MAINTENANCE_BATCH.json'):raise SafetyError('Interface continuation cannot change the approved maintenance batch.')
+  if {k:v for k,v in value['scheduler'].items() if k!='path'}!={k:v for k,v in approved['scheduler'].items() if k!='path'}:raise SafetyError('Interface continuation cannot change scheduler authority.')
+  value['previousMaintenanceTarget']=fingerprint(approved)
+  value['continuationExpiresAt']=prior['expires_at']
+  name='docs/product/CONTROL_CENTER_USABILITY_SPEC.md';value['files'][name]=hashlib.sha256(previous._rooted(engine,name).read_bytes()).hexdigest()
+ value['scheduler']['path']='.automation/launchd/'+cfg['folder']+'/'+previous.LABEL+'.plist'
  return value
 
-def plan(engine,require_approval=False):
- manifest=read_json(previous._rooted(engine,MANIFEST));current=candidate(engine)
+def plan(engine,require_approval=False,approval_id=APPROVAL_ID):
+ cfg=review(approval_id)
+ manifest=read_json(previous._rooted(engine,cfg['manifest']));current=candidate(engine,approval_id)
  if manifest!=current:raise SafetyError('Maintenance source/grant/policy changed; fresh batch review required.')
  path=previous._rooted(engine,manifest['scheduler']['path'])
  if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=manifest['scheduler']['sha256']:raise SafetyError('Exact maintenance scheduler bytes required.')
- t=task(engine);target=fingerprint(manifest)
- if t['authorization_scope']!={'actions':SCOPES,'target_fingerprint':target,'approval_id':APPROVAL_ID}:raise SafetyError('Maintenance review task binding changed.')
- result={'approval_id':APPROVAL_ID,'task_id':TASK_ID,'target_fingerprint':target,'task_fingerprint':task_fingerprint(t),'configuration':manifest['configuration'],'manifest':manifest}
+ t=task(engine,approval_id);target=fingerprint(manifest)
+ if t['authorization_scope']!={'actions':SCOPES,'target_fingerprint':target,'approval_id':approval_id}:raise SafetyError('Maintenance review task binding changed.')
+ result={'approval_id':approval_id,'task_id':cfg['task'],'target_fingerprint':target,'task_fingerprint':task_fingerprint(t),'configuration':manifest['configuration'],'manifest':manifest}
  if require_approval:
   if not approval_valid(t['authorization_scope'],result['task_fingerprint'],SCOPES,engine.approvals()):raise SafetyError('Exact human maintenance approval with future expiry required.')
-  a=next(a for a in engine.approvals()['approvals'] if a['id']==APPROVAL_ID)
+  a=next(a for a in engine.approvals()['approvals'] if a['id']==approval_id)
+  if approval_id==USABILITY_APPROVAL_ID and parse_time(a['expires_at'])>parse_time(manifest['continuationExpiresAt']):raise SafetyError('Interface continuation cannot extend the approved maintenance expiry.')
   if (parse_time(a['expires_at'])-parse_time(a['decision']['recorded_at'])).total_seconds()>manifest['policy']['maxAuthorizationSeconds']:raise SafetyError('Maintenance authorization exceeds the existing seven-day envelope.')
  return result
 
-def prepare(engine):
+def prepare(engine,approval_id=APPROVAL_ID):
+ cfg=review(approval_id)
  standing.owner()
  with engine.lock():
   if engine.control()['mode']!='paused' or not read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Persisted owner pause required.')
-  queue=engine.queue();approvals=engine.approvals();a=next((a for a in approvals['approvals'] if a['id']==APPROVAL_ID),None)
+  queue=engine.queue();approvals=engine.approvals();a=next((a for a in approvals['approvals'] if a['id']==approval_id),None)
   if a and (a['status']!='pending' or a.get('decision') is not None):raise SafetyError('Decided maintenance review cannot be replaced.')
-  t=next((t for t in queue['tasks'] if t['id']==TASK_ID),None)
+  t=next((t for t in queue['tasks'] if t['id']==cfg['task']),None)
   if not t:
-   t={'id':TASK_ID,'title':'Approve and begin the consolidated maintenance batch','description':'One exact review covering owner-approved17 proposals:10 executable offline phases and7 technical DB/browser capability holds. Preserve both prior human approval records, all counters and existing restrictions. A subsequent explicit owner approve-and-start instruction permits the coordinator to arm/install/resume without individual grant or routine testing administration.','milestone':'AUTOMATION','priority':500,'dependencies':[],'assigned_role':'operations_engineer','authorization_scope':{'actions':SCOPES,'target_fingerprint':None,'approval_id':APPROVAL_ID},'execution_kind':'implementation_handoff','expected_deliverable':'Exact bounded maintenance runtime approval','acceptance_criteria':['Exact human review with explicit expiry within seven days','No inherited authority from either older approval','No budget reset, new source rights, operational writes or scientific acceptance'],'status':'approval_required','attempt_count':0,'last_execution_time':None,'associated_commit':None,'blocker_classification':'CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED'};queue['tasks'].append(t)
+   t={'id':cfg['task'],'title':'Approve and begin the consolidated maintenance batch','description':'One exact review covering owner-approved17 proposals:10 executable offline phases and7 technical DB/browser capability holds. Preserve both prior human approval records, all counters and existing restrictions. A subsequent explicit owner approve-and-start instruction permits the coordinator to arm/install/resume without individual grant or routine testing administration.','milestone':'AUTOMATION','priority':500,'dependencies':[],'assigned_role':'operations_engineer','authorization_scope':{'actions':SCOPES,'target_fingerprint':None,'approval_id':approval_id},'execution_kind':'implementation_handoff','expected_deliverable':'Exact bounded maintenance runtime approval','acceptance_criteria':['Exact human review with explicit expiry within seven days','No inherited authority from either older approval','No budget reset, new source rights, operational writes or scientific acceptance'],'status':'approval_required','attempt_count':0,'last_execution_time':None,'associated_commit':None,'blocker_classification':'CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED'};queue['tasks'].append(t)
   if not a:
-   a={'id':APPROVAL_ID,'exact_proposed_action':'Approve and begin the owner-authorized maintenance batch:10 offline phases,7 registered DB/browser capability holds; coordinator handles worktrees, checks, independent review and verified pushes.','why_approval_required':'Existing product approval is confirmed; new exact file/check/data grants change the runtime target. Neither prior approved identity is replaced.','alternatives':['Keep the batch paused'],'recommendation':'One consolidated exact review, then coordinator handles activation and budget-limited scheduling.','expected_consequences':'No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.','affected_resources':['17 canonical maintenance tasks','10 exact offline file/check/data grants','Existing owned development scheduler only'],'target_fingerprint':None,'task_fingerprint':None,'scope':SCOPES,'expires_at':None,'status':'pending','decision':None};approvals['approvals'].append(a)
+   a={'id':approval_id,'exact_proposed_action':'Approve and begin the owner-authorized maintenance batch:10 offline phases,7 registered DB/browser capability holds; coordinator handles worktrees, checks, independent review and verified pushes.','why_approval_required':'Existing product approval is confirmed; new exact file/check/data grants change the runtime target. Neither prior approved identity is replaced.','alternatives':['Keep the batch paused'],'recommendation':'One consolidated exact review, then coordinator handles activation and budget-limited scheduling.','expected_consequences':'No model starts before owner admission and shared local/provider capacity; current earliest local reservation expiry is displayed live.','affected_resources':['17 canonical maintenance tasks','10 exact offline file/check/data grants','Existing owned development scheduler only'],'target_fingerprint':None,'task_fingerprint':None,'scope':SCOPES,'expires_at':None,'status':'pending','decision':None};approvals['approvals'].append(a)
+  if approval_id==USABILITY_APPROVAL_ID:
+   t['title']='Review the simpler owner interface and continue approved work'
+   t['description']='The owner authorized the usability redesign. Continue the already approved17-item maintenance batch with the same exact grants, limits, security and expiry boundary; review updated owner-facing controls and source hashes only. Preserve every previous human decision and history. One explicit approval-and-continue lets the coordinator handle the existing arming/install/resume steps.'
+   a['exact_proposed_action']='Approve the simpler Control Center and continue the already approved maintenance batch. Same10 offline phases,7 testing capability holds, unchanged limits/data rights/spending.'
+   a['why_approval_required']='Owner-facing control and consent UI changed. Exact UI-source review is required; product work and individual grants are already approved.'
   atomic_json(engine.queue_path,queue)
-  old=read_json(engine.owner_root/MANIFEST,{})
+  old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})
-  m=candidate(engine);previous._atomic_bytes(engine.owner_root/m['scheduler']['path'],plistlib.dumps(previous._plist(engine),sort_keys=True));atomic_json(engine.owner_root/MANIFEST,m)
-  t['authorization_scope']={'actions':SCOPES,'target_fingerprint':fingerprint(m),'approval_id':APPROVAL_ID};a.update(target_fingerprint=fingerprint(m),task_fingerprint=task_fingerprint(t))
+  m=candidate(engine,approval_id);previous._atomic_bytes(engine.owner_root/m['scheduler']['path'],plistlib.dumps(previous._plist(engine),sort_keys=True));atomic_json(engine.owner_root/cfg['manifest'],m)
+  t['authorization_scope']={'actions':SCOPES,'target_fingerprint':fingerprint(m),'approval_id':approval_id};a.update(target_fingerprint=fingerprint(m),task_fingerprint=task_fingerprint(t))
   atomic_json(engine.queue_path,queue);atomic_json(engine.approval_path,approvals)
-  return {k:v for k,v in plan(engine).items() if k!='manifest'}|{'ownerPaused':True,'armed':False,'installed':False}
+  return {k:v for k,v in plan(engine,approval_id=approval_id).items() if k!='manifest'}|{'ownerPaused':True,'armed':False,'installed':False}
 
-def verify_armed(engine):
- p=plan(engine,True);r=read_json(engine.runtime/'standing-activation.json',{})
+def verify_armed(engine,approval_id=APPROVAL_ID):
+ p=plan(engine,True,approval_id);r=read_json(engine.runtime/'standing-activation.json',{})
  if r.get('status')!='armed' or any(r.get(k)!=p[k] for k in ['approval_id','task_id','target_fingerprint','task_fingerprint']):raise SafetyError('Maintenance review has not been separately armed.')
  return p
 
-def activate(engine):
+def activate(engine,approval_id=APPROVAL_ID):
+ review(approval_id)
  standing.owner()
  with engine.lock():
-  p=plan(engine,True)
+  p=plan(engine,True,approval_id)
   if engine.control()['mode']!='paused' or not read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause'):raise SafetyError('Arm only under owner pause.')
   old=read_json(engine.runtime/'standing-activation.json',{})
   if old:atomic_json(engine.runtime/'approval-history'/('armed-'+fingerprint(old)+'.json'),{'armed':old,'installation':read_json(engine.runtime/'standing-installation.json',{}),'preservedAt':stamp()})
@@ -73,4 +102,6 @@ def activate(engine):
   atomic_json(engine.runtime/'standing-activation.json',r)
   return {'armed':True,'ownerPaused':True,'resumed':False}
 
-def install(engine):return standing.install(engine,expected_approval_id=APPROVAL_ID)
+def install(engine,approval_id=APPROVAL_ID):
+ review(approval_id)
+ return standing.install(engine,expected_approval_id=approval_id)

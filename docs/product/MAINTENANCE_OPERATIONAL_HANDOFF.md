@@ -1,3 +1,5 @@
+Current notice: the later [owner-interface simplification](CONTROL_CENTER_USABILITY_REPORT.md) changes exact consent/control sources. The previously completed start below is historical; owner pause is now persisted for one consolidated DEV-USABILITY-001 continuation review. The same ten offline phases, seven capability holds and existing expiry remain unchanged.
+
 # One operational handoff
 
 ## 1. Your single action — completed

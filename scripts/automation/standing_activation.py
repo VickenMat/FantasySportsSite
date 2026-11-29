@@ -99,9 +99,9 @@ def prepare(engine):
 
 def verify_armed(engine):
  receipt=read_json(engine.runtime/'standing-activation.json',{})
- if receipt.get('approval_id')=='DEV-MAINTENANCE-001':
+ if receipt.get('approval_id') in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'}:
   from maintenance_activation import verify_armed as verify_maintenance
-  return verify_maintenance(engine)
+  return verify_maintenance(engine,approval_id=receipt['approval_id'])
  p=plan(engine,True);r=read_json(engine.runtime/'standing-activation.json',{})
  if r.get('status')!='armed' or any(r.get(k)!=p[k] for k in ['approval_id','task_id','target_fingerprint','task_fingerprint']):raise SafetyError('Expanded authority is not separately armed.')
  return p

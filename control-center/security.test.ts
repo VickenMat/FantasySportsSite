@@ -34,3 +34,5 @@ it('restricts V2 controls to fixed operations and bounded fields',()=>{
  expect(validateControl({action:'service',serviceId:'postgres',operation:'refresh',confirmed:true})).toBe('service');
  for(const payload of [{action:'workspace',operation:'shell'},{action:'workspace',operation:'drain',timeoutSeconds:901},{action:'service',serviceId:'postgres',operation:'exec'},{action:'service',serviceId:'postgres',operation:'stop',command:'anything'},{action:'workspace',operation:'resume',acknowledgeStop:'true'},{action:'prepareReview',approvalId:'DEV-ACTIVATION-001',target:'arbitrary'}])expect(()=>validateControl(payload)).toThrow();
 });
+
+it('exposes only request-binding references needed for live owner stages',()=>{const result=publicAutomation({tasks:[{id:'task',product_request:{requestId:'request',requestRevision:2,planFingerprint:'a'.repeat(64),privateConversation:'never publish'}}]});expect(result.tasks[0].product_request).toEqual({requestId:'request',requestRevision:2,planFingerprint:'a'.repeat(64)});expect(JSON.stringify(result)).not.toContain('privateConversation');});

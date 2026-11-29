@@ -176,3 +176,5 @@ describe('persistent product intent and exact acceptance boundaries',()=>{
  });
 
 });
+
+it('withdraws ordinary packet readiness when current source proof changes while retaining packet history',()=>{const f=fixture(),r=f.create();f.approve(r);const proof=f.verified(r);f.observe([proof.task]);const original=f.store.snapshot().manualPackets[0];expect(original.implementationVerified).toBe(true);f.put('src/server/widget.ts','changed after verification');const packet=f.store.snapshot().manualPackets.find(p=>p.id===original.id)!;expect(packet.implementationVerified).toBe(false);expect(packet.status).toBe('stale_evidence');expect(()=>f.call('acceptance',{packetId:packet.id,decision:'pass'})).toThrow(/verified evidence/);});

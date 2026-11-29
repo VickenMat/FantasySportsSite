@@ -117,9 +117,9 @@ class DevEngine(Engine):
         return {'available':True,'maxTasks':2,'maxSpecialists':3,'execution':'serial specialist stages, isolated worktrees','budgets':BUDGETS,'dailyModelLaunchLimit':DAILY_MODELS,'automaticReview':True,'automaticIntegration':True}
     def activation_plan(self,approval_id='DEV-ACTIVATION-001'):
         from development_activation import development_activation_plan
-        if approval_id=='DEV-MAINTENANCE-001':
+        if approval_id in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'}:
             from maintenance_activation import plan
-            return plan(self)
+            return plan(self,approval_id=approval_id)
         if approval_id=='DEV-EXPANSION-001':
             from standing_activation import plan
             return plan(self)

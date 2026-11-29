@@ -1,0 +1,44 @@
+{
+  "version": "OWNER_USABILITY_VERIFICATION_V1",
+  "capturedAt": "2026-11-29T02:15:36.333571+00:00",
+  "checks": [
+    {
+      "suite": "dashboard",
+      "command": "npm run control-center:test",
+      "passed": 106,
+      "skipped": 0,
+      "failed": 0
+    },
+    {
+      "suite": "controller",
+      "command": "python3 -m unittest discover -s tests/automation",
+      "passed": 201,
+      "skipped": 2,
+      "failed": 0
+    },
+    {
+      "suite": "planning",
+      "command": "npm run control-center:planner-tests",
+      "passed": 25,
+      "skipped": 0,
+      "failed": 0
+    }
+  ],
+  "typecheck": "passed",
+  "eslint": "passed",
+  "frontendBuild": "passed",
+  "independentReview": {
+    "activationGuards": "accepted after pinned-previous-authority fix",
+    "ownerWorkflow": "accepted after current-proof, stale approval, offline acceptance and feedback fixes"
+  },
+  "browserReport": "reports/usability-browser.json",
+  "preservationReport": "reports/usability-preservation.json",
+  "ownerAcceptance": "pending",
+  "previousFailedAttempts": [
+    "Sandbox process-observation controller tests require host permissions; host rerun passed.",
+    "Browser selectors corrected for redesigned accessible labels; 320px request index overflow corrected.",
+    "Ordinary packet readiness regression fixture corrected to use real observed-task evidence."
+  ],
+  "applicationDatabaseWrites": 0,
+  "additionalSpendingUsd": 0
+}

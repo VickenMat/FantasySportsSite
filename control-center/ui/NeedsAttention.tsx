@@ -1,6 +1,6 @@
 import React from 'react';
 import {ArrowRight, CheckCheck} from 'lucide-react';
-import type {ProductSnapshot} from './product.types';
+import type {ProductSnapshot,ProductNotification} from './product.types';
 import type {Approval, Section, State} from './types';
 import {cleanTaskTitle, statusLabel} from './owner-language';
 
@@ -21,10 +21,11 @@ export function attentionItems(data: State, product: ProductSnapshot | null) {
   if (n.taskId && product?.requests?.some(r => r.verificationOnly && r.taskIds?.includes(n.taskId!))) return false;
   if (n.taskId) return (data.automation?.tasks ?? []).some(t => t.id === n.taskId && ['failed','interrupted'].includes(t.status ?? ''));
   if (n.kind === 'failed_recovery') return data.expansion?.recovery?.interventionRequired === true;
-  if (n.kind === 'service_degradation') return (data.workspace?.services ?? []).some(s => n.id === `service:${s.id}:${s.status}` && ['unavailable','degraded','stopped'].includes(s.status ?? ''));
+  if (n.kind === 'service_degradation') return false; // Project the latest service fact below; do not duplicate retained notices.
   return false;
  });
- return {decisions, packets, approvals, problems};
+ const serviceProblems:ProductNotification[]=(data.workspace?.services??[]).filter(s=>['failed','critical','unhealthy'].includes(s.status??'')||(['postgres','fantasy-web','fantasy-stack'].includes(s.id)&&['unavailable','stopped'].includes(s.status??''))).map(s=>({id:'current-service:'+s.id,kind:'service_degradation',severity:'critical',title:(s.name??s.id)+' needs attention',summary:'The latest supported service observation reports '+statusLabel(s.status).toLowerCase()+'.',requiredAction:'Review the current service details before making changes. Opening the details does not restart services or change data.'}));
+ return {decisions, packets, approvals, problems:[...problems,...serviceProblems]};
 }
 export function attentionCount(data: State, product: ProductSnapshot | null) {
  const items = attentionItems(data, product);

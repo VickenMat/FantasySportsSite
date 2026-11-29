@@ -1,0 +1,65 @@
+{
+  "version": "OWNER_USABILITY_ACCEPTANCE_V1",
+  "actualNavigationGroups": 3,
+  "navigationOrder": [
+    "Overview",
+    "Product Management",
+    "Needs Your Attention",
+    "Agents",
+    "Tasks",
+    "Activity",
+    "Token Usage",
+    "Git & Testing",
+    "Infrastructure",
+    "Settings"
+  ],
+  "actualPersistentRequest": true,
+  "verificationOnly": true,
+  "requestId": "1537f237-8fde-410d-a917-0121bfce84a5",
+  "requirementsBefore": 361,
+  "requirementsUnchanged": true,
+  "descriptionPreserved": true,
+  "conversationSurvivedReload": true,
+  "planConfirmation": "VERIFICATION_ONLY_NOT_REAL_OWNER_PRODUCT_ACCEPTANCE",
+  "admissionHeld": true,
+  "taskIds": [],
+  "unverifiedPassDisabled": true,
+  "failedTestingFeedbackRetained": true,
+  "testingFeedbackLimit": 4000,
+  "syntheticControlOutcomes": [
+    "success",
+    "refused"
+  ],
+  "syntheticControlRequests": 2,
+  "manualDecision": "deferred",
+  "workspaceDialogCancellations": 7,
+  "workspaceControlRequests": 0,
+  "productActions": [
+    "create",
+    "message",
+    "approvePlan",
+    "admit",
+    "manualPacket",
+    "acceptance",
+    "acceptance"
+  ],
+  "desktopWidth": 1536,
+  "mobileWidths": [
+    390,
+    320
+  ],
+  "zoomPercent": 200,
+  "previewScenarios": [
+    "capacity",
+    "working",
+    "none-ready",
+    "approval"
+  ],
+  "previewsExplicitlyLabeled": true,
+  "actualManagedModelsClaimed": 0,
+  "pollingModelCalls": 0,
+  "browserErrors": 0,
+  "screenshotPrivacy": "Owner-private request text redacted; actual counts/statuses preserved.",
+  "screenshots": "docs/product/usability-screenshots",
+  "ownerFiveSecondComprehension": "PENDING_OWNER_ACCEPTANCE; structure/visibility tested, no human timing claim."
+}

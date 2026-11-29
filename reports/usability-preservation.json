@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-11-29T02:14:38.532795+00:00",
+  "stateExactlyPreserved": true,
+  "priorApprovalRecordsPreserved": 4,
+  "priorArmedAndInstallationPreserved": true,
+  "managedExecutionsAdded": 0,
+  "ownerPaused": true,
+  "launchCountersReset": false,
+  "retainedWorktrees": 9,
+  "frozenArtifactsVerified": 66,
+  "acceptedSourceArtifactsVerified": 16,
+  "allHashesMatch": true,
+  "newReview": {
+    "id": "DEV-USABILITY-001",
+    "status": "pending",
+    "target": "c72464b28f9731453ef09f65279ce6ab5d60e438be37ae94c88c48840d41ece5",
+    "task": "a9ef1bb86cab441f461550db7c9262e3e3c885e336b55b7a1f13f78fe4399dfc",
+    "expiryCeiling": "2026-12-06T01:00:00Z"
+  },
+  "applicationDatabaseTestsOrWrites": 0,
+  "freshDevelopmentTableAuditClaimed": false,
+  "scope": "Runtime/source/artifact preservation only; existing app operators may continue normal authorized bookkeeping."
+}

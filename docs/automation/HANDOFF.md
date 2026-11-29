@@ -1,3 +1,5 @@
+Current owner-interface continuation: read [usability report](../product/CONTROL_CENTER_USABILITY_REPORT.md) and [consolidated review](USABILITY_ACTIVATION_REVIEW.md) first. Persist owner pause until the owner explicitly approves-and-continues DEV-USABILITY-001. Preserve all three prior approved decisions/manifests, maintenance grants and counters. Same existing expiry ceiling, ten offline phases and seven technical capability holds; coordinator handles the existing activation/install/resume sequence after exact approval. No application/database or historical acceptance is added.
+
 # Persistent handoff
 
 Read `AGENTS.md`, root `PROJECT_STATUS.md`, `docs/MASTER_ROADMAP.md`, `docs/DECISION_LOG.md`, `docs/AUTHORIZATION_POLICY.md`, this file and both queues before work. Git history and current files are authoritative; do not require the previous chat. Confirm `git status` and upstream before integrating. The permanent checkout is `~/Developer/FantasySportsSite`; never use the old iCloud checkout or damaged backup.

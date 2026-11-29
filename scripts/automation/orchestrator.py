@@ -23,17 +23,17 @@ recover=commands.add_parser('recover-development');recover.add_argument('--task-
 for name in ['development-plan','prepare-development','activate-development','install-development','uninstall-development']:
  sub=commands.add_parser(name);sub.add_argument('--approval-id',default='DEV-ACTIVATION-001')
 for name in ['prepare-standing','standing-plan','activate-standing','install-standing']:
- sub=commands.add_parser(name);sub.add_argument('--approval-id',default='DEV-EXPANSION-001',choices=['DEV-EXPANSION-001','DEV-MAINTENANCE-001'])
+ sub=commands.add_parser(name);sub.add_argument('--approval-id',default='DEV-EXPANSION-001',choices=['DEV-EXPANSION-001','DEV-MAINTENANCE-001','DEV-USABILITY-001'])
 child=commands.add_parser('create-subtask');child.add_argument('--parent-task',required=True);child.add_argument('--spec',required=True,type=Path)
 recovery=commands.add_parser('recover-service');recovery.add_argument('--service',choices=['fantasy-stack','draft-timer','gameplay','professional-data'],required=True)
 args=parser.parse_args()
 try:
  engine=Engine(args.repo,args.runtime,args.queue,args.approvals)
  if args.command in {'prepare-standing','standing-plan','activate-standing','install-standing'}:
-  if args.approval_id=='DEV-MAINTENANCE-001':import maintenance_activation as expanded
+  if args.approval_id in {'DEV-MAINTENANCE-001','DEV-USABILITY-001'}:import maintenance_activation as expanded
   else:import standing_activation as expanded
   function={'prepare-standing':expanded.prepare,'standing-plan':expanded.plan,'activate-standing':expanded.activate,'install-standing':expanded.install}[args.command]
-  result=function(engine)
+  result=function(engine,approval_id=args.approval_id) if args.approval_id!='DEV-EXPANSION-001' else function(engine)
  elif args.command=='create-subtask':
   if args.spec.is_symlink() or not args.spec.is_file() or args.spec.stat().st_size>65536:raise SafetyError('Bounded nonsymlink subtask specification required.')
   from subtasks import create

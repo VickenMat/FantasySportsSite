@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {ownerSummary,statusTone,statusLabel,waitingReason,executableTasks,readyPackets} from './ui/owner-language';
+import {ownerSummary,statusTone,statusLabel,waitingReason,executableTasks,readyPackets,requestStage,taskDisplayState} from './ui/owner-language';
 import type {State} from './ui/types';
 const at=Date.parse('2026-11-28T20:00:00Z');
 const base=(extra:Partial<State>={}):State=>({generatedAt:new Date(at).toISOString(),automation:{mode:'development_autonomous',tasks:[{id:'AUTH',title:'Password recovery — offline phase',status:'ready',priority:10,execution_kind:'writable_implementation',dependencies:[]}]},workspace:{lifecycle:{ownerPause:false}},agents:[],...extra});
@@ -8,10 +8,19 @@ describe('plain owner status uses evidence',()=>{
  it('gives explicit owner pause priority over capacity',()=>{const s=ownerSummary(base({workspace:{lifecycle:{ownerPause:true}},localBudget:{available:0}}),{},at);expect(s.title).toBe('Development is paused.');expect(s.action).toContain('Resume');});
  it('treats stale data as unknown rather than idle',()=>{const s=ownerSummary(base({generatedAt:'2026-11-27T20:00:00Z'}),{},at);expect(s.activeCount).toBeNull();expect(s.current).toBe(false);});
  it('does not count configured or independent roles as active executions',()=>{const s=ownerSummary(base({agents:[{role:'software_engineer',managed:false,active:true},{role:'orchestrator',managed:true,active:false}]}),{},at);expect(s.activeCount).toBe(0);});
- it('shows a verified active stage and actual assignment',()=>{const s=ownerSummary(base({agents:[{role:'software_engineer',managed:true,active:true,taskId:'AUTH',phase:'implementation'}]}),{},at);expect(s.title).toBe('Development is running.');expect(s.detail).toContain('Password recovery');expect(s.activeCount).toBe(1);});
+ it('shows a verified active stage and actual assignment',()=>{const s=ownerSummary(base({agents:[{role:'software_engineer',managed:true,active:true,sessionId:'verified-native-session',taskId:'AUTH',phase:'implementation'}]}),{},at);expect(s.title).toBe('Development is running.');expect(s.detail).toContain('Password recovery');expect(s.activeCount).toBe(1);});
  it('directs an exact runtime approval to the existing action inbox',()=>{const s=ownerSummary(base({approvals:[{id:'REVIEW',status:'pending',scope:['enable_unattended','enable_writable_execution']}],expansion:{activation:{valid:false}}}),{},at);expect(s.destination).toBe('attention');expect(s.title).toContain('your approval');});
  it('does not turn a capability hold into a new owner proposal',()=>{const product={catalogue:{backlog:[{status:'AUTHORIZED_EXECUTION_CAPABILITY_HELD'},{status:'PROPOSED_NOT_EXECUTABLE'}]}};expect(ownerSummary(base(),product,at).proposalCount).toBe(1);expect(waitingReason('TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE')).toContain('already approved');});
  it('offers a clear next step when no executable work remains',()=>{const s=ownerSummary(base({automation:{mode:'development_autonomous',tasks:[]}}),{},at);expect(s.title).toBe('No executable tasks remain.');expect(s.destination).toBe('product');});
  it('never counts missing dependencies or unverified packets as ready',()=>{const s=base({automation:{tasks:[{id:'A',title:'A',status:'ready',execution_kind:'writable_implementation',dependencies:['missing']}]}});expect(executableTasks(s)).toHaveLength(0);expect(readyPackets({manualPackets:[{id:'P',status:'pending',implementationVerified:false}]})).toHaveLength(0);});
 });
 it('uses semantic colors and readable labels for meaningful states',()=>{expect(statusTone('testing')).toBe('review');expect(statusTone('ready')).toBe('info');expect(statusTone('completed')).toBe('good');expect(statusTone('approval_required')).toBe('warn');expect(statusTone('failed')).toBe('bad');expect(statusTone('unknown')).toBe('neutral');expect(statusLabel('PROPOSED_NOT_EXECUTABLE')).toBe('Awaiting approval to begin');});
+
+it('describes startup without inventing an executing AI session',()=>{const s=ownerSummary(base({agents:[{role:'software_engineer',managed:true,active:true,taskId:'AUTH'}]}),{},at);expect(s.activeCount).toBe(0);expect(s.title).toBe('Preparing approved work.');});
+it('excludes superseded and stale approvals from the current decision count',()=>{expect(ownerSummary(base({approvals:[{id:'old',status:'pending',stale:true}]}),{},at).pending).toHaveLength(0);});
+
+it('uses only a current request-bound task to describe development',()=>{const r={id:'r',title:'Request',revision:2,status:'queued',taskIds:['t'],approvedPlanFingerprint:'current'};const t={id:'t',title:'Task',status:'running',phase:'implementation',product_request:{requestId:'r',requestRevision:2,planFingerprint:'current'}};expect(requestStage(r,[t])).toBe('implementation');expect(requestStage({...r,revision:3},[t])).toBe('queued');});
+
+it('labels historical approval without mutating or completing the controller task',()=>{const t={id:'review',title:'Review',status:'approval_required',authorization_scope:{approval_id:'accepted'}};expect(taskDisplayState(t,[{id:'accepted',status:'approved'}])).toBe('approval_recorded');expect(t.status).toBe('approval_required');});
+
+it('excludes nested stale approval evidence from owner action',()=>{const s=ownerSummary(base({approvals:[{id:'old',status:'pending',changeDetails:{stale:true}}],expansion:{activation:{valid:false}}}),{},at);expect(s.pending).toHaveLength(0);expect(s.title).not.toContain('your approval');});
