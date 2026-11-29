@@ -3,7 +3,7 @@ import copy,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 from unittest import mock
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'scripts/automation'))
-from engine import Engine,SafetyError,atomic_json,stamp
+from engine import Engine,SafetyError,BusyError,atomic_json,stamp
 import authorization_persistence as persistence
 
 class AuthorizationPersistenceTests(unittest.TestCase):
@@ -65,5 +65,12 @@ class AuthorizationPersistenceTests(unittest.TestCase):
   manifest='docs/automation/PERSISTENT_ACTIVATION_MANIFEST.json';(self.repo/manifest).write_text('{"version":1}')
   result=persistence.persist(self.engine,base,before,'DEV-PERSISTENT-001','prepare_existing',(persistence.QUEUE,persistence.TASKS,manifest))
   self.assertFalse(result['pushPending']);self.assertEqual(self.git('status','--porcelain'),'')
+ def test_active_controller_lease_refuses_owner_decision_before_queue_write(self):
+  import importlib.util
+  bridge_path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('lease_bridge',bridge_path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  before=copy.deepcopy(self.engine.approvals())
+  with self.engine.lock():
+   with self.assertRaises(BusyError):bridge.control(self.repo,{'action':'reject','approvalId':'DEV-PERSISTENT-001','targetFingerprint':'a'*64,'taskFingerprint':'b'*64,'confirmed':True})
+  self.assertEqual(self.engine.approvals(),before);self.assertEqual(self.git('status','--porcelain'),'')
 
 if __name__=='__main__':unittest.main()
