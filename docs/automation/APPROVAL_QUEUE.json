@@ -116,9 +116,14 @@
         "enable_historical_acquisition",
         "enable_product_management"
       ],
-      "expires_at": null,
-      "status": "pending",
-      "decision": null
+      "expires_at": "2026-12-06T01:00:00Z",
+      "status": "approved",
+      "decision": {
+        "actor_kind": "human",
+        "actor": "project_owner",
+        "recorded_at": "2026-11-29T01:31:30.654631Z",
+        "source_reference": "Explicit owner chat confirmation: request_user_input_async call_54b89860daa94647a9f7f6c4f2223439; answer Approve and start batch; exact published DEV-MAINTENANCE-001 review and expiry2026-12-06T01:00:00Z."
+      }
     }
   ]
 }
