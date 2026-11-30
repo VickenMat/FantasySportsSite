@@ -63,6 +63,38 @@ def control(repo,payload):
  if action=='resumeDevelopment':
   from standing_duration import resume_development
   return resume_development(engine,payload)
+ if action=='approveAndResumeDevelopment':
+  if payload.get('confirmed') is not True or payload.get('resumeConfirmed') is not True or not persistent(str(payload.get('approvalId',''))):raise SafetyError('Confirm both exact standing approval and development resume decisions.')
+  approval_payload={key:value for key,value in payload.items() if key!='resumeConfirmed'}
+  approval_payload['action']='approve'
+  recorded=control(repo,approval_payload)
+  if recorded.get('status')!='approved':raise SafetyError('The exact standing approval was not recorded.')
+  from authorization_persistence import pending
+  checkpoint=pending(engine)
+  published=recorded.get('pushPending') is False and not recorded.get('persistenceError') and isinstance(recorded.get('commit'),str) and checkpoint.get('commit')==recorded['commit'] and checkpoint.get('approval_id')==payload['approvalId'] and checkpoint.get('operation')=='approve' and checkpoint.get('push_pending') is False
+  if not published:
+   engine.event('owner_development_resume_held',approval_id=payload['approvalId'],reason='authorization_publication_pending')
+   paused=read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause') is True and engine.control().get('mode') in {'paused','emergency_stop'}
+   return {'approvalId':payload['approvalId'],'approvalStatus':'approved','resumed':False,'ownerPause':paused,'pausedVerified':paused,'emergencyActionRequired':not paused,'reason':'The exact approval was recorded, but its publication is pending. Retry the authorization publication before resuming development.' if paused else 'Approval was recorded, but the workspace pause could not be verified. Use Emergency Stop immediately.'}
+  engine.event('owner_development_resume_requested',approval_id=payload['approvalId'],target_fingerprint=payload['targetFingerprint'],approval_recorded=True)
+  from standing_duration import resume_development,status
+  try:
+   resumed=resume_development(engine,{key:payload[key] for key in ('approvalId','targetFingerprint','taskFingerprint','confirmed')})
+   current=status(engine)
+   lifecycle=read_json(engine.runtime/'workspace/lifecycle.json',{})
+   if not current['active'] or lifecycle.get('ownerPause') or engine.control().get('mode')!='development_autonomous':raise SafetyError('Development activation could not be verified.')
+   return {'approvalId':payload['approvalId'],'approvalStatus':'approved','resumed':True,'mode':'development_autonomous','ownerPause':False,**resumed}
+  except (SafetyError,OSError,ValueError) as error:
+   from workspace import Workspace
+   try:Workspace(repo).action('pause',{'confirmed':True})
+   except (SafetyError,OSError,ValueError):pass
+   lifecycle=read_json(engine.runtime/'workspace/lifecycle.json',{})
+   control_state=engine.control()
+   paused_verified=lifecycle.get('ownerPause') is True and control_state.get('mode') in {'paused','emergency_stop'}
+   engine.event('owner_development_resume_unverified',approval_id=payload['approvalId'],reason=type(error).__name__)
+   if not paused_verified:
+    return {'approvalId':payload['approvalId'],'approvalStatus':'approved','resumed':False,'ownerPause':lifecycle.get('ownerPause') is True,'pausedVerified':False,'emergencyActionRequired':True,'reason':'Approval was recorded, but the failed activation could not be verified as paused. Use Emergency Stop immediately and inspect controller status.'}
+   return {'approvalId':payload['approvalId'],'approvalStatus':'approved','resumed':False,'ownerPause':True,'pausedVerified':True,'reason':str(error) if isinstance(error,SafetyError) else 'Development activation could not be verified.'}
  if action=='proposal':
   plans={}
   for approval in engine.approvals().get('approvals',[]):

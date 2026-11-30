@@ -37,7 +37,7 @@ describe('current owner action inbox', () => {
   ]};
   const items = attentionItems(data,product);
   expect(items.decisions.map(r=>r.id)).toEqual(['plan']);
-  expect(items.problems.map(n=>n.id)).toEqual(['failure']);
+  expect(items.problems).toEqual([]); // A failed task is an operational recovery item until explicit owner intervention is verified.
  });
  it('requires current corroboration for critical service/recovery problems and preserves an emergency stop', () => {
   const data = state(); data.automation = {mode:'emergency_stop'};
@@ -51,8 +51,8 @@ describe('current owner action inbox', () => {
   expect(attentionCount(data,product)).toBe(2); // Current proposal plus emergency stop.
   data.workspace.services![0].status = 'unavailable';
   data.expansion.recovery!.interventionRequired = true;
-  expect(attentionItems(data,product).problems).toHaveLength(2);
+  expect(attentionItems(data,product).problems.map(n=>n.id)).toEqual(['recovery:intervention']);
  });
 });
 
-it('surfaces a currently unavailable database without promoting an ordinary degraded app to critical',()=>{const data={generatedAt:new Date().toISOString(),workspace:{services:[{id:'postgres',status:'unavailable'},{id:'fantasy-web',status:'degraded'}]}};expect(attentionItems(data,null).problems).toHaveLength(1);expect(attentionItems(data,null).problems[0].title).toContain('postgres');});
+it('keeps service observations out of the decision inbox until recovery explicitly requires the owner',()=>{const data={generatedAt:new Date().toISOString(),workspace:{services:[{id:'postgres',status:'unavailable'},{id:'fantasy-web',status:'degraded'}]}};expect(attentionItems(data,null).problems).toEqual([]);});

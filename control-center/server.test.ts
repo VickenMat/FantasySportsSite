@@ -31,6 +31,11 @@ it('returns sanitized live provider usage only through the authenticated state A
 it('requires owner auth and protects controls with exact origin and CSRF',async()=>{
  expect((await fetch(url+'/api/state')).status).toBe(401);await login();expect((await control({action:'pause'},{'X-CSRF-Token':'invalid'})).status).toBe(403);expect((await control({action:'pause'},{Origin:'http://evil.invalid'})).status).toBe(403);expect((await control({action:'shell',command:'not executable'})).status).toBe(400);expect((await control({action:'pause',actor:'agent'})).status).toBe(400);
 });
+it('advertises the authenticated approve and resume action in owner state',async()=>{
+ expect((await fetch(url+'/api/state')).status).toBe(401);
+ await login();const response=await fetch(url+'/api/state',{headers:{Cookie:cookie}});expect(response.status).toBe(200);
+ const state=await response.json();expect(state.capabilities.controls).toContain('approveAndResumeDevelopment');
+});
 it('applies pause/resume and persists priority, concurrency and guidance without DB access',async()=>{
  await login();expect((await control({action:'pause'})).status).toBe(200);expect(JSON.parse(readFileSync(join(repo,'.automation/control.json'),'utf8')).mode).toBe('paused');expect((await control({action:'resume'})).status).toBe(200);expect((await control({action:'prioritize',taskId:'T1',priority:9})).status).toBe(200);expect((await control({action:'concurrency',limit:2})).status).toBe(200);expect((await control({action:'guidance',taskId:'T1',guidance:'Preserve the source evidence.'})).status).toBe(200);const queue=JSON.parse(readFileSync(join(repo,'docs/automation/TASK_QUEUE.json'),'utf8'));expect(queue.max_specialists).toBe(2);expect(queue.tasks[0].priority).toBe(9);expect(queue.tasks[0].authorization_scope.actions).toEqual(['read_files','review_code']);expect(queue.tasks[0].description).toContain('Preserve');
 });

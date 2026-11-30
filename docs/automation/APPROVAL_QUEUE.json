@@ -469,21 +469,22 @@
     },
     {
       "id": "DEV-PERSISTENT-010",
-      "exact_proposed_action": "Authorize Product Feature Batch 001 and the narrow local 64-reservation lookup repair under the existing standing development policy.",
-      "why_approval_required": "New exact application file/check grants and protected controller sources change the authorized target; the approved predecessor cannot authorize their new bytes.",
+      "exact_proposed_action": "Authorize Product Feature Batch 001, performance/hardening planning, and the reviewed Control Center decision experience under the existing standing development policy.",
+      "why_approval_required": "New exact application file/check grants and protected controller and owner-interface sources change the authorized target; the approved predecessor cannot authorize their new bytes.",
       "alternatives": [
         "Keep the batch paused"
       ],
       "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
-      "expected_consequences": "After an exact owner decision and separate Resume Development, eligible work may be admitted under existing provider and $0 spending limits. No counter resets or models start from preparation.",
+      "expected_consequences": "After an exact owner decision, Approve Only keeps development paused. An explicit Approve & Resume Development choice also records a distinct resume decision and verifies activation under existing provider and $0 spending limits. No counter resets or models start from preparation.",
       "affected_resources": [
         "Four bounded application tasks",
-        "Two non-executable capability/methodology holds",
+        "Five non-executable capability/methodology holds",
         "Current persistent authorization limit lookup",
+        "Control Center Inbox and development controls",
         "Unchanged owned scheduler and 64 rolling local reservations"
       ],
-      "target_fingerprint": "d01e1ca0b718394967be904dac465896ecb1e1372cd20621f1879f06c07802f7",
-      "task_fingerprint": "f4f7459b1730a4a914308dade0ce21b25bc1ec640167eb55a4c15d907f65a8a1",
+      "target_fingerprint": "55dea003f6fd20e8d53aadc3ea06d5ac1695f6fa42a07382b7717075c1a13001",
+      "task_fingerprint": "ace771cd80bff44d9b63ce10f43ddeb64b9873a3112ad8ecf435e1487382d7d5",
       "scope": [
         "enable_unattended",
         "enable_writable_execution",

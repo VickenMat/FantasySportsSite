@@ -1,5 +1,11 @@
 # Local Agent Control Center
 
+## Current owner decision experience (November 30, 2026)
+
+The Inbox shows current actionable product, testing and exact authorization decisions; historical and superseded approvals are collapsed. Routine standing development reviews offer **Approve & Resume Development**, **Approve Only** and **Keep Paused**. The combined action records an authenticated exact approval and a separate explicit resume choice, publishes the approval to the tracked upstream, then verifies the existing activation and owner-pause state. If activation fails, it reports whether pause was verified; an unverified pause calls for Emergency Stop. Approve Only leaves development paused. Sensitive destructive, spending and permission changes retain stronger confirmation. Exact fingerprints and manifests remain available in collapsed technical details.
+
+Pause Development, Resume Development and current status now appear in the global header on every page. A blocked resume shows its observed reason and the next owner action. Product questions display genuine options with their consequences when the plan provides them, or accept a custom answer for the next Product Manager plan. These controls do not grant broader task files, database writes, provider rights or spending. The pending exact successor remains owner-paused until its owner decision; the reviewed 64 rolling local reservation ceiling is retained in that proposal.
+
 The independent dashboard is available at **http://localhost:3100**. It binds only 127.0.0.1. The Fantasy Evolution server, PostgreSQL and managed data workers are separate processes; unavailable/degraded health probes do not stop the dashboard. No unattended AI schedule is activated.
 
 From the permanent repository:

@@ -3663,6 +3663,39 @@
       "ownerAction": "One consolidated exact standing successor review; FE-007 additionally needs one valuation-methodology decision.",
       "executionNeeded": false,
       "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "PH-INIT-001",
+      "title": "Profile and harden platform performance, security and reliability",
+      "priority": 0,
+      "type": "PERFORMANCE_AND_HARDENING_INITIATIVE",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING_TRUSTED_PROFILE",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request on November 30, 2026; measure production builds and realistic isolated fixtures before optimizing. Product Manager decomposition and Orchestrator execution checks in the source plan.",
+      "dependencies": [
+        "FE-002"
+      ],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": null,
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Capture comparable before/after p50/p95/p99 navigation, API, SQL, render, bundle, worker and load measurements in an isolated trusted profile.",
+        "Fix reproduced bottlenecks while preserving gameplay, ownership, V9 scoring and M6 evidence gates.",
+        "Verify authorization, league isolation, concurrency, transaction integrity, mobile accessibility and zero additional spending."
+      ],
+      "ownerAction": "Review only exact successor permissions or product methodology decisions; Product Manager and Orchestrator handle technical decomposition and assignment.",
+      "executionNeeded": false,
+      "source": "docs/product/PERFORMANCE_HARDENING_INITIATIVE.md"
     }
   ],
   "investigations": [

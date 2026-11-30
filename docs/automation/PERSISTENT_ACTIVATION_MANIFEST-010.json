@@ -112,7 +112,7 @@
     ".gitignore": "379834577f946c95c67b29f268efee3c015707c196f487da44fce8e4084a0748",
     "AGENTS.md": "d7436d2402470e01ed144156e3f7eaa112685686568f6f851283822ef630474e",
     "control-center/authorization-browser-check.mjs": "2376bdf306f770134338c0f26b87ccedb261e463e2d428aa301d3282f0682988",
-    "control-center/bridge.py": "46dcbaacd0e5826a1889ed68c7a66daf2059fe3b7c2640917e5faf7f11e81278",
+    "control-center/bridge.py": "57a7785370c00d863f00938f3e91d066ed06d9a5a804c2758d58c3c9341b663e",
     "control-center/cli.mjs": "5bf6eff6e8285ffdbbb53d49e8de4ab80a10d454061c93a3b016f996b1ba2d22",
     "control-center/expansion-browser-check.mjs": "fc426ac19cb19b95f5a3a65800156e08f2f10bfd2ea925b6c73f2ce9572cb01d",
     "control-center/infrastructure.ts": "824f9f889ec1a2bd02698bfc4450d4e930ced05becd4d505e6f00b32094ac03b",
@@ -121,15 +121,17 @@
     "control-center/product-browser-check.mjs": "7126789781171e4f97c03c199e6c3614f4f1fc5b52260996f4d629f0f1291dec",
     "control-center/product.ts": "c35d9497d7bed282754f602066ccb647d08b615101c0453711f7fc86ae635bf7",
     "control-center/provider-usage.ts": "7b8a4eb3ef5ce7728b88c224a0bf8c96e4198cc8625907e953bb6e564b26c557",
-    "control-center/security.ts": "48483e0becab7bf5e63e6f0c8e0548dbe9b6f6a83b19b0f3fc36fdf0f4c1b277",
-    "control-center/server.ts": "01af879051b6203371d7bb8a1eac3171a5e5991543d0a86f57d45b465dd46294",
+    "control-center/security.ts": "c416b89ddc27137bd49c2e67d2802d4d1de4c1532af0ea30ca71cff39feaacbb",
+    "control-center/server.ts": "1e94291dfeb3d0055412bcb68efb1001744f29d949770c367467f9f1ad23cb24",
     "control-center/telemetry.ts": "becb9dfc2ffa051f93ca148d0e29cec0ca7796bd8629bfff8093c18dffb7b605",
     "control-center/timezone.ts": "9cc79b1b0c32b09e85866c60ca312c64b1ddb6463af7c7e21f6b4b26adfb21d8",
     "control-center/tsconfig.json": "3ff40cbe35b2c5709556c886d61b2f19f72958186e3d11c08f2b852b975d6cf1",
     "control-center/ui/AgentsPage.tsx": "e6701b04dd92d6a5e9cefeef5019a965ab80aaf804816c37f209864bfe34245b",
-    "control-center/ui/App.tsx": "08b8f9a930096f8fa7e11d2ad593185cae78608c43212e8e1bd00551a94d4db6",
+    "control-center/ui/App.tsx": "cab09bb0b3ebdf250d851042c6f6173c706735a3cf911a011bf4b77d5b1fcdc9",
+    "control-center/ui/ApprovalInbox.tsx": "8fb6cbb4a57a70ee415ab9738159ac8e5639215c29a52079044a321198cc55ef",
+    "control-center/ui/DevelopmentControls.tsx": "52c06cb30d403670f216aca316ba476e00170be098e6feb214b70249e52d59b1",
     "control-center/ui/Expansion.tsx": "9511a3d1a690a5b62faff49681e2fe54ad2e0781cc505956c1ece40205917917",
-    "control-center/ui/NeedsAttention.tsx": "a5aacad1a91db8d0cba41bca578b2cc57530b8479a2172c58457c3a4f5e8883e",
+    "control-center/ui/NeedsAttention.tsx": "4593fb14a138e1e6d641e4f78cea9e7ec910dba01c115cd9e405c5dacbe43127",
     "control-center/ui/ProductManagement.tsx": "27254116101d856c9ca61728048105e4af40352df97044ed383c95e104ae7639",
     "control-center/ui/ProductOverview.tsx": "7b90556367f4fc4d394b223a92c74ebcbd34413aa96a9ecafbcae69694199f32",
     "control-center/ui/ProviderUsagePanel.tsx": "0442944f503e4e7462ca706ad6eee064d21ea8970cad236ba8697d533812bbba",
@@ -142,8 +144,8 @@
     "control-center/ui/product.types.ts": "78d825d55f6a8dbb101d379a45d6401c1d787de1270b5ddc3df26bd28cdb45c5",
     "control-center/ui/project-registry.ts": "95197390aa22ec041c3b1557abdfe893ddbd2db197e06f4b3bea48f73ffc6e33",
     "control-center/ui/styles.css": "6af8462185d53cb7911c339ffa1f7bd20ba87882f672c99c825ba5da9791f1d5",
-    "control-center/ui/types.ts": "1be2a1360b5caaf05510e7626d05334ef3a0f609d2dd8d69f7235daa0bdb8e60",
-    "control-center/ui/v3.css": "d1b2115c1684b5cb4e6d74c7d18cbd72f294ea5b5037ff05fbc004369ef4eb1c",
+    "control-center/ui/types.ts": "91f038d2767b64d6697a97a4e96fabfc5b9f407682287035782768beec3369b7",
+    "control-center/ui/v3.css": "1ece0df3e3efa5f0cf1916ed24ffb916c99f7754f7fb704df41133f7f1889d0e",
     "control-center/usability-browser-check.mjs": "779a789167b3c7c71a8c33c06058183423b29a72027548b455fc563faa11c9a3",
     "control-center/usage.ts": "80de33bb56c68bca2415da5ec4fc26139e9b0d7c8d24c26f6e0d5e2e681fabf3",
     "control-center/v2-browser-check.mjs": "01599d187267f44e904ccaa88bc824c4224d43dd175ed1846a67da222d9a5f63",
@@ -164,7 +166,7 @@
     "scripts/automation/development.py": "c34a1997268511987b5e6a9fa47a501913e88cc5aa73de90acce1df5e844cd48",
     "scripts/automation/development_activation.py": "a87190f41b1b03b9ce67a41f1213656c154b8e73e65d92622899e6c0a3191f50",
     "scripts/automation/engine.py": "65e94cda1688fb38851f5ebce7fecaab0971a4117f222f7b9ca0789f67e3e8d9",
-    "scripts/automation/maintenance_activation.py": "ed5e2305badfd91b3fb78382d77f336a666ae95e58ebbe17107c6f42377ac18e",
+    "scripts/automation/maintenance_activation.py": "361ac0f35eccccbc4053e68c3ab65c90dfe99ce5e6d90c12f01521c4b7ce82e1",
     "scripts/automation/orchestrator.py": "64b73bf5220c827257298cafb026f1ae284524c4b1e8776b46420c12dd494949",
     "scripts/automation/prepare_activation.py": "cee6ccc80ab78338862eae3d2e8713e5921158e5006a508d52de883c12d4f302",
     "scripts/automation/product_intake.py": "db7caebe56ac86e8de532d60f652dfc725d9aa1987b10486abb85d96ecc56321",
@@ -997,6 +999,21 @@
     {
       "taskId": "APP-BATCH-D-006",
       "fingerprint": "db3c79e02b550a440f1f645e6eba0165a0bcb88571f209426c6780cc60e32b08",
+      "development": null
+    },
+    {
+      "taskId": "PH-004",
+      "fingerprint": "2a1dfb50d33288f97cae0ac25569a189ae9ad9a28a7e74a61309e075fcc430ed",
+      "development": null
+    },
+    {
+      "taskId": "PH-005",
+      "fingerprint": "1a8528be23b9e007cff9147d2aac57a7fcd8a1d93800da3dcedbf6c2b3269d81",
+      "development": null
+    },
+    {
+      "taskId": "PH-006",
+      "fingerprint": "adf53b254639077c979734d04517462cb271094c2c0ace88d166e9efa1c886d1",
       "development": null
     }
   ],

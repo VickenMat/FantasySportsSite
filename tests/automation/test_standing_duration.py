@@ -93,6 +93,49 @@ class StandingDurationTests(unittest.TestCase):
    self.assertEqual(len(self.e.queue()['tasks']),len(old_queue['tasks'])+1)
    duration.revoke(self.e,self.payload(new));self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
    again=duration.prepare_reauthorization(self.e,{'previousApprovalId':new['id'],'targetFingerprint':new['target_fingerprint'],'taskFingerprint':new['task_fingerprint'],'confirmed':True});self.assertEqual(again['approvalId'],'DEV-PERSISTENT-003')
+ def test_approve_and_resume_records_both_decisions_and_verifies_activation(self):
+  import hashlib,importlib.util
+  from engine import Engine
+  a=self.approve();manifest=read_json(self.e.owner_root/activation.review(a['id'])['manifest']);scheduler=(self.e.owner_root/manifest['scheduler']['path']).read_bytes();destination=self.e.runtime/'owned-scheduler.plist';destination.write_bytes(scheduler)
+  atomic_json(self.e.runtime/'standing-installation.json',{'status':'installed','label':standing.previous.LABEL,'destination':str(destination),'sha256':hashlib.sha256(scheduler).hexdigest(),'target_fingerprint':a['target_fingerprint']})
+  duration.revoke(self.e,self.payload(a));prepared=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
+  path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('combined_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  payload={'action':'approveAndResumeDevelopment','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True,'resumeConfirmed':True}
+  with self.assertRaises(SafetyError):bridge.control(self.e.owner_root,{**payload,'resumeConfirmed':False})
+  self.assertEqual(next(x for x in self.e.approvals()['approvals'] if x['id']==prepared['approvalId'])['status'],'pending')
+  original_git=Engine.git
+  def clean_status(engine,*args,**kwargs):return b'' if args[:2]==('status','--porcelain=v1') else original_git(engine,*args,**kwargs)
+  with mock.patch.object(Engine,'git',clean_status),mock.patch.object(standing.previous,'_destination',return_value=destination),mock.patch.object(standing.previous,'_job_loaded',return_value=True),mock.patch('authorization_persistence.pending',return_value={'commit':'fixture','approval_id':prepared['approvalId'],'operation':'approve','push_pending':False}):
+   result=bridge.control(self.e.owner_root,payload)
+  self.assertTrue(result['resumed']);self.assertFalse(result['ownerPause']);self.assertEqual(result['mode'],'development_autonomous');self.assertTrue(duration.status(self.e)['active'])
+  recorded=next(x for x in self.e.approvals()['approvals'] if x['id']==prepared['approvalId']);self.assertEqual(recorded['status'],'approved');self.assertEqual(recorded['decision']['actor'],'project_owner')
+  self.assertFalse(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+ def test_approve_and_resume_reports_recorded_approval_when_resume_cannot_verify(self):
+  import importlib.util
+  a=self.approve();duration.revoke(self.e,self.payload(a));prepared=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
+  path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('partial_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  with mock.patch('authorization_persistence.pending',return_value={'commit':'fixture','approval_id':prepared['approvalId'],'operation':'approve','push_pending':False}):
+   result=bridge.control(self.e.owner_root,{'action':'approveAndResumeDevelopment','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True,'resumeConfirmed':True})
+  self.assertEqual(result['approvalStatus'],'approved');self.assertFalse(result['resumed']);self.assertTrue(result['ownerPause']);self.assertTrue(result['pausedVerified']);self.assertEqual(next(x for x in self.e.approvals()['approvals'] if x['id']==prepared['approvalId'])['status'],'approved');self.assertTrue(read_json(self.e.runtime/'workspace/lifecycle.json')['ownerPause'])
+ def test_approve_and_resume_exposes_emergency_when_failed_pause_cannot_be_verified(self):
+  import importlib.util
+  from workspace import Workspace
+  a=self.approve();duration.revoke(self.e,self.payload(a));prepared=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
+  path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('emergency_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  def failed_resume(*args):
+   atomic_json(self.e.runtime/'workspace/lifecycle.json',{'ownerPause':False})
+   atomic_json(self.e.control_path,{'version':1,'mode':'development_autonomous'})
+   raise SafetyError('Activation verification failed.')
+  with mock.patch.object(duration,'resume_development',side_effect=failed_resume),mock.patch.object(Workspace,'action',side_effect=SafetyError('Pause unavailable.')),mock.patch('authorization_persistence.pending',return_value={'commit':'fixture','approval_id':prepared['approvalId'],'operation':'approve','push_pending':False}):
+   result=bridge.control(self.e.owner_root,{'action':'approveAndResumeDevelopment','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True,'resumeConfirmed':True})
+  self.assertEqual(result['approvalStatus'],'approved');self.assertFalse(result['resumed']);self.assertFalse(result['pausedVerified']);self.assertTrue(result['emergencyActionRequired']);self.assertIn('Emergency Stop',result['reason'])
+ def test_approve_and_resume_waits_for_verified_authorization_publication(self):
+  import importlib.util
+  a=self.approve();duration.revoke(self.e,self.payload(a));prepared=duration.prepare_reauthorization(self.e,{'previousApprovalId':a['id'],'targetFingerprint':a['target_fingerprint'],'taskFingerprint':a['task_fingerprint'],'confirmed':True})
+  path=Path(__file__).resolve().parents[2]/'control-center/bridge.py';spec=importlib.util.spec_from_file_location('publication_bridge',path);bridge=importlib.util.module_from_spec(spec);spec.loader.exec_module(bridge)
+  with mock.patch('authorization_persistence.pending',return_value={'commit':'fixture','approval_id':prepared['approvalId'],'operation':'approve','push_pending':True}),mock.patch.object(duration,'resume_development',side_effect=AssertionError('No resume before publication')):
+   result=bridge.control(self.e.owner_root,{'action':'approveAndResumeDevelopment','approvalId':prepared['approvalId'],'targetFingerprint':prepared['targetFingerprint'],'taskFingerprint':prepared['taskFingerprint'],'duration':'until_revoked','confirmed':True,'resumeConfirmed':True})
+  self.assertFalse(result['resumed']);self.assertTrue(result['pausedVerified']);self.assertIn('publication is pending',result['reason']);self.assertEqual(next(x for x in self.e.approvals()['approvals'] if x['id']==prepared['approvalId'])['status'],'approved')
  def test_expired_authorization_can_prepare_successor_without_erasing_expiry(self):
   a=self.approve('temporary','1h');approvals=self.e.approvals();old=next(row for row in approvals['approvals'] if row['id']==a['id']);old['expires_at']=stamp(now()-dt.timedelta(seconds=1));atomic_json(self.e.approval_path,approvals)
   before=copy.deepcopy(old);self.assertEqual(duration.status(self.e)['status'],'expired')

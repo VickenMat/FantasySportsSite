@@ -1,6 +1,6 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {ArrowRight, CheckCheck} from 'lucide-react';
-import type {ProductSnapshot,ProductNotification} from './product.types';
+import type {ProductSnapshot,ProductRequest} from './product.types';
 import type {Approval, Section, State} from './types';
 import {cleanTaskTitle, statusLabel} from './owner-language';
 
@@ -14,33 +14,42 @@ export function attentionItems(data: State, product: ProductSnapshot | null) {
  const packets = (product?.manualPackets ?? []).filter(p => p.status === 'pending' && p.implementationVerified === true && !product?.requests?.some(r => r.id === p.requestId && r.verificationOnly));
  const approvals = (data.approvals ?? []).filter(currentApproval);
  // A retained notification alone cannot prove that a problem still exists.
- const problems = (product?.notifications ?? []).filter(n => {
-  if (!['critical','error'].includes(n.severity ?? '') || !n.requiredAction?.trim()) return false;
-  if (n.requestId && !requests.some(r => r.id === n.requestId && !['completed','owner_accepted','deferred'].includes(r.status ?? ''))) return false;
-  if (n.packetId && !packets.some(p => p.id === n.packetId)) return false;
-  if (n.taskId && product?.requests?.some(r => r.verificationOnly && r.taskIds?.includes(n.taskId!))) return false;
-  if (n.taskId) return (data.automation?.tasks ?? []).some(t => t.id === n.taskId && ['failed','interrupted'].includes(t.status ?? ''));
-  if (n.kind === 'failed_recovery') return data.expansion?.recovery?.interventionRequired === true;
-  if (n.kind === 'service_degradation') return false; // Project the latest service fact below; do not duplicate retained notices.
-  return false;
- });
- const serviceProblems:ProductNotification[]=(data.workspace?.services??[]).filter(s=>['failed','critical','unhealthy'].includes(s.status??'')||(['postgres','fantasy-web','fantasy-stack'].includes(s.id)&&['unavailable','stopped'].includes(s.status??''))).map(s=>({id:'current-service:'+s.id,kind:'service_degradation',severity:'critical',title:(s.name??s.id)+' needs attention',summary:'The latest supported service observation reports '+statusLabel(s.status).toLowerCase()+'.',requiredAction:'Review the current service details before making changes. Opening the details does not restart services or change data.'}));
- return {decisions, packets, approvals, problems:[...problems,...serviceProblems]};
+ const problems = (product?.notifications ?? []).filter(n => n.kind==='failed_recovery'&&data.expansion?.recovery?.interventionRequired===true&&Boolean(n.requiredAction?.trim()));
+ return {decisions, packets, approvals, problems};
 }
 export function attentionCount(data: State, product: ProductSnapshot | null) {
  const items = attentionItems(data, product);
  return items.decisions.length + items.packets.length + items.approvals.length + items.problems.length + (data.automation?.mode === 'emergency_stop' ? 1 : 0);
 }
-type Props = {data: State; product: ProductSnapshot | null; productError?: string; approvals: React.ReactNode; onNavigate: (section: Section, requestId?: string, productView?: string) => void};
+type Props = {data: State; product: ProductSnapshot | null; productError?: string; approvals: React.ReactNode; onNavigate: (section: Section, requestId?: string, productView?: string) => void; onProductDecision?: (request:ProductRequest,answer:string,approvePlan:boolean)=>Promise<boolean>};
+export function canApproveRecommendedPlan(request:ProductRequest){const plan=request.plan??request.plans?.at(-1);return Boolean(plan?.fingerprint&&['plan_ready','managed_plan_ready'].includes(request.status??'')&&!(plan.questions??[]).length);}
 function Group({title, count, children, empty}: {title: string; count: number; children: React.ReactNode; empty: string}) {
- return <section className="panel attention-group"><header className="panel-heading"><div><h2>{title}</h2><p>{count} current {count === 1 ? 'item' : 'items'}</p></div></header><div className="v2-content">{count ? children : <p className="muted"><CheckCheck size={16} aria-hidden="true"/> {empty}</p>}</div></section>;
+ if(!count)return null;
+ return <section className="panel attention-group"><header className="panel-heading"><div><h2>{title}</h2><p>{count} current {count === 1 ? 'item' : 'items'}</p></div></header><div className="v2-content">{children}</div></section>;
 }
-export function NeedsAttention({data, product, productError, approvals, onNavigate}: Props) {
+export function productDecisionChoices(request:ProductRequest){
+ const plan=request.plan??request.plans?.at(-1),raw=plan?.design?.ownerDecisionOptions;
+ if(!Array.isArray(raw))return [];
+ return raw.filter((item):item is {label:string;consequence:string;recommended?:boolean}=>Boolean(item&&typeof item==='object'&&typeof item.label==='string'&&item.label.trim()&&typeof item.consequence==='string'&&item.consequence.trim())).slice(0,5);
+}
+function ProductDecision({request,onNavigate,onProductDecision}:{request:ProductRequest;onNavigate:Props['onNavigate'];onProductDecision?:Props['onProductDecision']}){
+ const plan=request.plan??request.plans?.at(-1),questions=plan?.questions??[],options=productDecisionChoices(request);
+ const [selected,setSelected]=useState(options.find(option=>option.recommended)?.label??''),[custom,setCustom]=useState(''),[busy,setBusy]=useState(false);
+ const canApprovePlan=canApproveRecommendedPlan(request)&&questions.length===0;
+ async function submit(answer:string,approvePlan:boolean){if(!onProductDecision)return;setBusy(true);try{await onProductDecision(request,answer,approvePlan);}finally{setBusy(false);}}
+ return <article className="attention-item"><h3>{cleanTaskTitle(request.title)}</h3><p>{plan?.interpretation||request.description||'A product decision is ready for your review.'}</p>{questions.map((question,index)=><p key={index}><strong>{index===0?'Decide: ':''}</strong>{question}</p>)}
+  {options.length>0&&<fieldset className="owner-product-options"><legend>Choose an answer</legend>{options.map(option=><label key={option.label}><input type="radio" name={`decision-${request.id}`} checked={selected===option.label} onChange={()=>setSelected(option.label)}/><span><strong>{option.label}{option.recommended?' · Recommended':''}</strong><small>{option.consequence}</small></span></label>)}</fieldset>}
+  <label className="stacked-form" htmlFor={`product-answer-${request.id}`}>Your answer or changes</label><textarea id={`product-answer-${request.id}`} value={custom} onChange={e=>setCustom(e.target.value)} maxLength={4000} rows={3} placeholder="Describe the outcome you want…"/>
+  <div className="button-row">{options.length>0&&<button className="button button-primary" disabled={busy||!selected} onClick={()=>void submit(selected,false)}>Send selected answer</button>}{custom.trim()&&<button className="button button-primary" disabled={busy} onClick={()=>void submit(custom.trim(),false)}>Send custom answer</button>}{canApprovePlan&&<button className="button" disabled={busy} onClick={()=>void submit(plan?.recommendedApproach??plan?.interpretation??'Approve the proposed requirements.',true)}>Approve proposed requirements</button>}<button className="button" onClick={()=>onNavigate('Product Management',request.id,'Requests')}>Review full request <ArrowRight size={16}/></button></div><small className="muted">An answer informs the next plan. Execution still requires exact authorization.</small>
+ </article>;
+}
+export function NeedsAttention({data, product, productError, approvals, onNavigate,onProductDecision}: Props) {
  const items = attentionItems(data, product), stopped = data.automation?.mode === 'emergency_stop';
  return <div className="attention-groups">{productError && <p className="form-error" role="alert">{productError} Product items below reflect the last observation.</p>}{!product && !productError && <p role="status">Loading current product decisions and testing requests…</p>}
-  <Group title="Decisions required" count={items.decisions.length} empty="No current product decisions need your response.">{items.decisions.map(r => <article className="attention-item" key={r.id}><div className="attention-item-heading"><h3>{cleanTaskTitle(r.title)}</h3><span className="badge badge-warn">{statusLabel(r.status)}</span></div><p>{r.plan?.interpretation || r.plans?.at(-1)?.interpretation || r.description || 'A product request is ready for your review.'}</p><p><strong>Next step:</strong> Open the request, review the proposal and reply to any questions.</p><p className="muted">Approving a plan records your intended requirements. Execution still requires its exact authorization. Requesting changes retains the conversation and leaves the proposal unapproved.</p><button className="button button-primary" onClick={() => onNavigate('Product Management', r.id, 'Requests')}>Review request <ArrowRight size={16}/></button></article>)}</Group>
-  <section className="panel attention-group"><header className="panel-heading"><div><h2>Approvals required</h2><p>{items.approvals.length} current exact {items.approvals.length === 1 ? 'proposal' : 'proposals'}. Review consequences before approving or declining.</p></div></header><div className="v2-content">{approvals}</div></section>
-  <Group title="Ready for testing" count={items.packets.length} empty="No verified features are waiting for your testing.">{items.packets.map(p => <article className="attention-item" key={p.id}><div className="attention-item-heading"><h3>{cleanTaskTitle(p.title || p.featureName)}</h3><span className="badge badge-review">Ready for you to test</span></div><p>{p.whatChanged || p.description || 'A verified implementation has a pending manual testing packet.'}</p><p><strong>Why it matters:</strong> {p.why || p.whyChanged || 'Automated checks are complete; your acceptance is still needed.'}</p><p><strong>Next step:</strong> Follow the existing test steps and record Pass, Fail, Request changes or Defer. Passing records owner acceptance; failing or requesting changes records feedback for a separately scoped follow-up.</p><button className="button button-primary" onClick={() => onNavigate('Product Management', p.requestId, 'Manual Testing')}>Open testing instructions <ArrowRight size={16}/></button></article>)}</Group>
-  <Group title="Critical problems" count={items.problems.length + (stopped ? 1 : 0)} empty="No current critical problems require your action.">{stopped && <article className="attention-item"><h3>Development stopped for safety</h3><p>The emergency stop prevents new managed work. Review the workspace state before choosing whether to resume.</p><p>Resuming permits eligible authorized work to continue; keeping the stop preserves the current halt.</p><button className="button" onClick={() => onNavigate('Overview')}>Review workspace controls <ArrowRight size={16}/></button></article>}{items.problems.map(n => <article className="attention-item" key={n.id}><div className="attention-item-heading"><h3>{n.title || 'A current problem needs review'}</h3><span className="badge badge-bad">Needs action</span></div><p>{n.summary}</p><p><strong>Recommended action:</strong> {n.requiredAction}</p><p className="muted">Review the current evidence before taking action. Leaving this unresolved can keep affected work waiting; inspection itself changes no permissions.</p><button className="button" onClick={() => n.requestId ? onNavigate('Product Management', n.requestId, 'Requests') : onNavigate(n.taskId ? 'Tasks' : 'Infrastructure')}>Review current evidence <ArrowRight size={16}/></button></article>)}</Group>
+  <Group title="Product decisions" count={items.decisions.length} empty="">{items.decisions.map(r=><ProductDecision key={r.id} request={r} onNavigate={onNavigate} onProductDecision={onProductDecision}/>)}</Group>
+  {items.approvals.length>0&&<section className="panel attention-group"><header className="panel-heading"><div><h2>Development authorization</h2><p>One exact decision can cover related authorized work.</p></div></header><div className="v2-content">{approvals}</div></section>}
+  <Group title="Ready for testing" count={items.packets.length} empty="">{items.packets.map(p => <article className="attention-item" key={p.id}><h3>{cleanTaskTitle(p.title || p.featureName)}</h3><p>{p.whatChanged || p.description || 'A verified implementation is ready for your testing.'}</p><p>{p.why || p.whyChanged || 'Your acceptance is still needed.'}</p><button className="button button-primary" onClick={() => onNavigate('Product Management', p.requestId, 'Manual Testing')}>Test this change <ArrowRight size={16}/></button></article>)}</Group>
+  <Group title="Needs your attention" count={items.problems.length + (stopped ? 1 : 0)} empty="">{stopped && <article className="attention-item"><h3>Development stopped for safety</h3><p>An emergency stop prevents new work. You must decide whether to acknowledge it before resuming.</p><button className="button" onClick={() => onNavigate('Overview')}>Review development controls <ArrowRight size={16}/></button></article>}{items.problems.map(n => <article className="attention-item" key={n.id}><h3>{n.title || 'A current problem needs review'}</h3><p>{n.summary}</p><p><strong>Decision:</strong> {n.requiredAction}</p><button className="button" onClick={() => n.requestId ? onNavigate('Product Management', n.requestId, 'Requests') : onNavigate(n.taskId ? 'Tasks' : 'Infrastructure')}>Review current evidence <ArrowRight size={16}/></button></article>)}</Group>
+  {!items.decisions.length&&!items.approvals.length&&!items.packets.length&&!items.problems.length&&!stopped&&<p className="owner-inbox-empty"><CheckCheck size={18}/> No decisions need your attention.</p>}
  </div>;
 }

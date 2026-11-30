@@ -25,7 +25,7 @@ RELIABILITY_ID='DEV-PERSISTENT-008'
 AGENTS_UI_ID='DEV-PERSISTENT-009'
 PRODUCT_BATCH_ID='DEV-PERSISTENT-010'
 FEATURE_FIRST_TASKS=['APP-FEATURE-021','APP-FEATURE-022','APP-FEATURE-023','APP-FEATURE-024','APP-FEATURE-025']
-PRODUCT_BATCH_TASKS=['APP-BATCH-A1-001','APP-BATCH-A2-002','APP-BATCH-B1-003','APP-BATCH-B2-004','APP-BATCH-C-005','APP-BATCH-D-006']
+PRODUCT_BATCH_TASKS=['APP-BATCH-A1-001','APP-BATCH-A2-002','APP-BATCH-B1-003','APP-BATCH-B2-004','APP-BATCH-C-005','APP-BATCH-D-006','PH-004','PH-005','PH-006']
 
 def assert_feature_first_grants(engine,previous,proposed):
  old=previous['parentGrants'];new=proposed['parentGrants']
@@ -47,7 +47,7 @@ def assert_feature_first_grants(engine,previous,proposed):
 def assert_product_batch_grants(engine,previous,proposed):
  old=previous['parentGrants'];new=proposed['parentGrants']
  if new[:len(old)]!=old or [row['taskId'] for row in new[len(old):]]!=PRODUCT_BATCH_TASKS:
-  raise SafetyError('Product batch successor may only append the exact six reviewed tasks; prior grants must remain unchanged.')
+  raise SafetyError('Product batch successor may only append the exact nine reviewed tasks; prior grants must remain unchanged.')
  from development import validate_development
  grants=read_json(engine.owner_root/'docs/automation/DEVELOPMENT_TASKS.json',{}).get('tasks',{})
  tasks={task['id']:task for task in engine.queue()['tasks']}
@@ -57,9 +57,9 @@ def assert_product_batch_grants(engine,previous,proposed):
    raise SafetyError('Product batch executable task exceeds the bounded local application profile.')
   if grants.get(task_id)!={'task_fingerprint':task_fingerprint(task),'development':development}:
    raise SafetyError('Product batch executable task lacks its exact owner-maintained development grant.')
- for task_id,classification in [(PRODUCT_BATCH_TASKS[1],'TRUSTED_DB_BROWSER_PERFORMANCE_PROFILE_UNAVAILABLE'),(PRODUCT_BATCH_TASKS[5],'TRADE_VALUATION_METHODOLOGY_DECISION_REQUIRED')]:
+ for task_id,classification,role in [(PRODUCT_BATCH_TASKS[1],'TRUSTED_DB_BROWSER_PERFORMANCE_PROFILE_UNAVAILABLE','independent_reviewer'),(PRODUCT_BATCH_TASKS[5],'TRADE_VALUATION_METHODOLOGY_DECISION_REQUIRED','independent_reviewer'),('PH-004','TRUSTED_DB_BROWSER_SECURITY_PROFILE_UNAVAILABLE','independent_reviewer'),('PH-005','PROTECTED_SCORING_PROFILING_REVIEW_REQUIRED','simulation_scientist'),('PH-006','TRUSTED_LOAD_PROFILE_UNAVAILABLE','operations_engineer')]:
   task=tasks[task_id]
-  if task['status']!='blocked' or task['blocker_classification']!=classification or task.get('development') is not None or task_id in grants:
+  if task['status']!='blocked' or task['blocker_classification']!=classification or task.get('development') is not None or task_id in grants or task['assigned_role']!=role or task['execution_kind']!='implementation_handoff' or task['authorization_scope']!={'actions':['read_files','review_code'],'target_fingerprint':None,'approval_id':None}:
    raise SafetyError('Product batch capability and methodology holds must remain non-executable.')
 
 
@@ -192,13 +192,13 @@ def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
     a['affected_resources']=['Control Center Agents page','Standing successor review generator','Unchanged feature-first task grants and 64 rolling reservations']
     a['expected_consequences']='After an exact owner decision and separate Resume Development, existing eligible tasks may continue under the same limits. This preparation starts no model.'
    if approval_id==PRODUCT_BATCH_ID:
-    t['title']='Review the product feature batch and local capacity repair'
-    t['description']='Exact review of FE-001 through FE-009 intake, four bounded application tasks, two non-executable holds, and the current persistent local-limit lookup repair. Preserve the approved 64 rolling reservations, historical grants, scheduler, counters, owner pause and $0 additional spending. Preparation does not approve or resume.'
-    t['acceptance_criteria']=['Exact authenticated owner review of changed bound sources and six appended task records','Only four exact application worktree grants; performance and trade methodology remain holds','Approved 64-reservation limit, prior grants, counters and scheduler remain unchanged']
-    a['exact_proposed_action']='Authorize Product Feature Batch 001 and the narrow local 64-reservation lookup repair under the existing standing development policy.'
-    a['why_approval_required']='New exact application file/check grants and protected controller sources change the authorized target; the approved predecessor cannot authorize their new bytes.'
-    a['affected_resources']=['Four bounded application tasks','Two non-executable capability/methodology holds','Current persistent authorization limit lookup','Unchanged owned scheduler and 64 rolling local reservations']
-    a['expected_consequences']='After an exact owner decision and separate Resume Development, eligible work may be admitted under existing provider and $0 spending limits. No counter resets or models start from preparation.'
+    t['title']='Review product features, performance planning and owner controls'
+    t['description']='Exact review of FE-001 through FE-009 intake, four bounded application tasks, five non-executable holds, the persistent 64-limit lookup repair, performance/hardening planning and the concise authenticated owner Inbox/control flow. Preserve historical grants, scheduler, counters, owner pause and $0 additional spending. Preparation does not approve or resume.'
+    t['acceptance_criteria']=['Exact authenticated owner review of changed bound sources and nine appended task records','Only four exact application worktree grants; trusted performance, security, scoring and trade methodology remain holds','Approved 64-reservation limit, prior grants, counters and scheduler remain unchanged','Authenticated approve-and-resume records both explicit owner choices and verifies actual activation']
+    a['exact_proposed_action']='Authorize Product Feature Batch 001, performance/hardening planning, and the reviewed Control Center decision experience under the existing standing development policy.'
+    a['why_approval_required']='New exact application file/check grants and protected controller and owner-interface sources change the authorized target; the approved predecessor cannot authorize their new bytes.'
+    a['affected_resources']=['Four bounded application tasks','Five non-executable capability/methodology holds','Current persistent authorization limit lookup','Control Center Inbox and development controls','Unchanged owned scheduler and 64 rolling local reservations']
+    a['expected_consequences']='After an exact owner decision, Approve Only keeps development paused. An explicit Approve & Resume Development choice also records a distinct resume decision and verifies activation under existing provider and $0 spending limits. No counter resets or models start from preparation.'
   atomic_json(engine.queue_path,queue)
   old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})

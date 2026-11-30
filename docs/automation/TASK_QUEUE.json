@@ -2326,8 +2326,8 @@
     },
     {
       "id": "AUTO-PERSISTENT-010",
-      "title": "Review the product feature batch and local capacity repair",
-      "description": "Exact review of FE-001 through FE-009 intake, four bounded application tasks, two non-executable holds, and the current persistent local-limit lookup repair. Preserve the approved 64 rolling reservations, historical grants, scheduler, counters, owner pause and $0 additional spending. Preparation does not approve or resume.",
+      "title": "Review product features, performance planning and owner controls",
+      "description": "Exact review of FE-001 through FE-009 intake, four bounded application tasks, five non-executable holds, the persistent 64-limit lookup repair, performance/hardening planning and the concise authenticated owner Inbox/control flow. Preserve historical grants, scheduler, counters, owner pause and $0 additional spending. Preparation does not approve or resume.",
       "milestone": "AUTOMATION",
       "priority": 500,
       "dependencies": [],
@@ -2341,21 +2341,119 @@
           "enable_historical_acquisition",
           "enable_product_management"
         ],
-        "target_fingerprint": "d01e1ca0b718394967be904dac465896ecb1e1372cd20621f1879f06c07802f7",
+        "target_fingerprint": "55dea003f6fd20e8d53aadc3ea06d5ac1695f6fa42a07382b7717075c1a13001",
         "approval_id": "DEV-PERSISTENT-010"
       },
       "execution_kind": "implementation_handoff",
       "expected_deliverable": "Exact bounded maintenance runtime approval",
       "acceptance_criteria": [
-        "Exact authenticated owner review of changed bound sources and six appended task records",
-        "Only four exact application worktree grants; performance and trade methodology remain holds",
-        "Approved 64-reservation limit, prior grants, counters and scheduler remain unchanged"
+        "Exact authenticated owner review of changed bound sources and nine appended task records",
+        "Only four exact application worktree grants; trusted performance, security, scoring and trade methodology remain holds",
+        "Approved 64-reservation limit, prior grants, counters and scheduler remain unchanged",
+        "Authenticated approve-and-resume records both explicit owner choices and verifies actual activation"
       ],
       "status": "approval_required",
       "attempt_count": 0,
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "PH-004",
+      "title": "Verify gameplay authorization and transaction concurrency",
+      "description": "Performance and Hardening Initiative. This is a non-executable capability hold until the trusted isolated profile and exact source grants are reviewed. Preserve existing gameplay, ownership, scoring and scientific gates.",
+      "milestone": "MAINTENANCE",
+      "priority": 4,
+      "dependencies": [
+        "APP-BATCH-B2-004",
+        "APP-FEATURE-022"
+      ],
+      "assigned_role": "independent_reviewer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Measured trusted acceptance and independently reviewed results",
+      "acceptance_criteria": [
+        "Isolated relational fixtures prove unauthorized draft, waiver, trade, roster and league deletion attempts cannot mutate state.",
+        "Contested assets have exactly one durable winner, no double ownership, no partial deletion and actionable conflict feedback.",
+        "Record latency, retries, isolation and unaffected account, league and global-data counts."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_SECURITY_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "PH-005",
+      "title": "Profile scoring corrections and season lifecycle reliability",
+      "description": "Performance and Hardening Initiative. This is a non-executable capability hold until the trusted isolated profile and exact source grants are reviewed. Preserve existing gameplay, ownership, scoring and scientific gates.",
+      "milestone": "MAINTENANCE",
+      "priority": 5,
+      "dependencies": [
+        "APP-FEATURE-023"
+      ],
+      "assigned_role": "simulation_scientist",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Measured trusted acceptance and independently reviewed results",
+      "acceptance_criteria": [
+        "Measure worker lag, retries, contention, correction replay, finalization and rollover in a trusted isolated profile.",
+        "Before and after score totals, V9 weights, ledger ordering and historical evidence gates match exactly.",
+        "Only separately reviewed protected-source changes may follow measured bottlenecks."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "PROTECTED_SCORING_PROFILING_REVIEW_REQUIRED"
+    },
+    {
+      "id": "PH-006",
+      "title": "Repeat production-build load and security regression measurements",
+      "description": "Performance and Hardening Initiative. This is a non-executable capability hold until the trusted isolated profile and exact source grants are reviewed. Preserve existing gameplay, ownership, scoring and scientific gates.",
+      "milestone": "MAINTENANCE",
+      "priority": 6,
+      "dependencies": [
+        "APP-BATCH-A1-001",
+        "APP-BATCH-C-005",
+        "PH-004",
+        "PH-005"
+      ],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Measured trusted acceptance and independently reviewed results",
+      "acceptance_criteria": [
+        "Repeat identical fixture and build measurements at 100, 500 and 1000 isolated accounts and 16-manager conflicts.",
+        "Report p50/p95/p99, throughput, error class, peak connections, bundle transfer, mobile click feedback and resource use.",
+        "Automated regressions target demonstrated failures without treating incomparable historical runs as before/after evidence."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_LOAD_PROFILE_UNAVAILABLE"
     }
   ]
 }
