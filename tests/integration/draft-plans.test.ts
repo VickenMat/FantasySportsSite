@@ -1,13 +1,48 @@
 import "dotenv/config";
 import { randomUUID } from "node:crypto";
-import { afterAll, expect, it } from "vitest";
+import { afterAll, expect, it, vi } from "vitest";
 import { getDatabase } from "@/lib/db";
 import { createLeague } from "@/server/league";
-import { autoPickExpiredDraft, makePick, queuePlayer } from "@/server/draft";
+import { autoPick, autoPickExpiredDraft, createDraft, makePick, queuePlayer } from "@/server/draft";
 import { configureDraftPlan, draftRoomState, processScheduledDrafts } from "@/server/draft-plans";
 
 const db = getDatabase();
 afterAll(() => db.$disconnect());
+it("appends after a removed queue rank without reusing the PostgreSQL unique rank", async () => {
+  const owner = await db.user.findUniqueOrThrow({ where: { email: process.env.DEMO_EMAIL } });
+  const league = await createLeague(owner.id, { name: `Queue rank fixture ${randomUUID()}`, sports: ["NFL"], maxTeams: 2, fillWithComputers: true, historical: true, seasonYear: 2089 });
+  const ids = Array.from({ length: 4 }, () => randomUUID());
+  await db.player.createMany({ data: ids.map((id, index) => ({ id, sport: "NFL", displayName: `Queue rank ${index} ${id}`, isDemo: true })) });
+  try {
+    const draft = await createDraft(owner.id, league.id, "NFL");
+    for (const id of ids.slice(0, 3)) await queuePlayer(owner.id, draft.id, id);
+    await db.draftQueueEntry.delete({ where: { draftId_teamId_playerId: { draftId: draft.id, teamId: draft.order[0], playerId: ids[0] } } });
+    await queuePlayer(owner.id, draft.id, ids[3]);
+    expect((await db.draftQueueEntry.findMany({ where: { draftId: draft.id, teamId: draft.order[0] }, orderBy: { rank: "asc" } })).map(({ rank }) => rank)).toEqual([2, 3, 4]);
+  } finally { await db.league.delete({ where: { id: league.id } }); await db.player.deleteMany({ where: { id: { in: ids } } }); }
+});
+
+it("rejects a commissioner auto pick when the turn advances during candidate selection", async () => {
+  const owner = await db.user.findUniqueOrThrow({ where: { email: process.env.DEMO_EMAIL } });
+  const league = await createLeague(owner.id, { name: `Stale auto pick fixture ${randomUUID()}`, sports: ["NFL"], maxTeams: 2, fillWithComputers: true, historical: true, seasonYear: 2090 });
+  const firstId = randomUUID(); const secondId = randomUUID();
+  await db.player.createMany({ data: [firstId, secondId].map((id) => ({ id, sport: "NFL", displayName: `Stale auto ${id}`, isDemo: true })) });
+  try {
+    await db.leagueSport.updateMany({ where: { leagueId: league.id }, data: { draftRounds: 2 } });
+    const draft = await createDraft(owner.id, league.id, "NFL");
+    const original = db.draft.findUniqueOrThrow.bind(db.draft);
+    const spy = vi.spyOn(db.draft, "findUniqueOrThrow").mockImplementationOnce((args) => (async () => {
+      const stale = await original(args);
+      await makePick({ userId: owner.id, draftId: draft.id, playerId: firstId, automatic: true });
+      return stale;
+    })() as ReturnType<typeof db.draft.findUniqueOrThrow>);
+    try {
+      await expect(autoPick(owner.id, draft.id)).rejects.toThrow(/pick changed before selection/i);
+    } finally { spy.mockRestore(); }
+    expect((await db.draft.findUniqueOrThrow({ where: { id: draft.id } })).currentPick).toBe(2);
+    expect(await db.draftPick.count({ where: { draftId: draft.id } })).toBe(1);
+  } finally { await db.league.delete({ where: { id: league.id } }); await db.player.deleteMany({ where: { id: { in: [firstId, secondId] } } }); }
+});
 it("opens preparation exactly one hour before a persisted UTC start and atomically starts once with queue-first selection", async () => {
   const user = await db.user.findUniqueOrThrow({ where: { email: process.env.DEMO_EMAIL } });
   const league = await createLeague(user.id, { name: `Scheduled fixture ${randomUUID()}`, sports: ["NFL"], maxTeams: 2, fillWithComputers: true, historical: true, seasonYear: 2071 });

@@ -1,11 +1,58 @@
-import { describe, expect, it } from "vitest";
-import type { Sport } from "@/generated/prisma/client";
-import { buildPickOrder, chooseAutomaticPlayer, teamForPick } from "@/server/draft";
+import { describe, expect, it, vi } from "vitest";
+import type { Prisma, Sport } from "@/generated/prisma/client";
+import { getDatabase } from "@/lib/db";
+import { buildPickOrder, chooseAutomaticPlayer, makePick, queuePlayer, teamForPick } from "@/server/draft";
+import { hasGameplayTable } from "@/server/gameplay-storage";
 import { createLeagueSchema, historicalReplayAuthorized, seasonMetadata } from "@/server/league";
 import { roundRobinPairings } from "@/server/matchups";
 import { configSchema, defaultSlots } from "@/simulation/config";
 
 const sports = ["NFL", "NBA", "MLB", "NHL"] as const;
+
+vi.mock("@/lib/db", () => ({ getDatabase: vi.fn() }));
+vi.mock("@/server/gameplay-storage", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@/server/gameplay-storage")>(),
+  hasGameplayTable: vi.fn(),
+}));
+
+describe("Sport draft mutations", () => {
+  it.each(["NFL", "NBA"] as const)("appends to the private %s queue after earlier ranks are removed", async (sport) => {
+    const tx = {
+      draft: { findUniqueOrThrow: vi.fn().mockResolvedValue({ leagueId: "league", sport, status: "ACTIVE" }) },
+      leagueMember: { findUnique: vi.fn().mockResolvedValue({ fantasyTeam: { id: "team" } }) },
+      player: { findUniqueOrThrow: vi.fn().mockResolvedValue({ sport }) },
+      draftQueueEntry: {
+        findFirst: vi.fn().mockResolvedValue({ rank: 2 }),
+        upsert: vi.fn(),
+      },
+    };
+    const database = { $transaction: vi.fn((work: (client: typeof tx) => Promise<unknown>) => work(tx)) };
+    await vi.mocked(getDatabase).withImplementation(() => database as unknown as ReturnType<typeof getDatabase>, async () => {
+      await vi.mocked(hasGameplayTable).withImplementation(async () => false, async () => {
+        await queuePlayer("manager", "draft", "player");
+      });
+    });
+    expect(tx.draftQueueEntry.findFirst).toHaveBeenCalledWith({
+      where: { draftId: "draft", teamId: "team" }, orderBy: { rank: "desc" }, select: { rank: true },
+    });
+    expect(tx.draftQueueEntry.upsert).toHaveBeenCalledWith(expect.objectContaining({
+      create: { draftId: "draft", teamId: "team", playerId: "player", rank: 3 },
+    }));
+  });
+
+  it("rejects an automatic selection for an earlier turn before writing it", async () => {
+    const tx = {
+      draft: { findUniqueOrThrow: vi.fn().mockResolvedValue({ currentPick: 2, status: "ACTIVE" }) },
+    };
+    await expect(makePick({
+      userId: "commissioner",
+      draftId: "b1476438-5350-4824-b79d-4c2886736300",
+      playerId: "dc584484-0a54-42a8-8ed3-13cc40572047",
+      automatic: true,
+      expectedPick: 1,
+    }, tx as unknown as Prisma.TransactionClient)).rejects.toThrow("The draft pick changed before selection");
+  });
+});
 
 describe("M3.6 league configuration", () => {
   it("restricts Historical Replay to tests and allowlisted non-production administrators", () => {

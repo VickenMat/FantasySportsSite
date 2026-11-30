@@ -186,7 +186,7 @@ export async function automaticCandidate(draftId: string, teamId: string) {
 }
 
 export async function makePick(input: { userId?: string; draftId: string; playerId: string; automatic?: boolean; system?: boolean; now?: Date; expectedPick?: number }, transaction?: Prisma.TransactionClient) {
-  z.uuid().parse(input.draftId); z.uuid().parse(input.playerId); const database = getDatabase();
+  z.uuid().parse(input.draftId); z.uuid().parse(input.playerId);
   const work = async (tx: Prisma.TransactionClient) => {
     const draft = await tx.draft.findUniqueOrThrow({ where: { id: input.draftId }, include: { leagueSport: true } });
     if (input.expectedPick !== undefined && input.expectedPick !== draft.currentPick) throw new Error("The draft pick changed before selection; refresh the current pick.");
@@ -273,14 +273,14 @@ export async function makePick(input: { userId?: string; draftId: string; player
     }
     return pick;
   };
-  return transaction ? work(transaction) : database.$transaction(work, { isolationLevel: "Serializable" });
+  return transaction ? work(transaction) : getDatabase().$transaction(work, { isolationLevel: "Serializable" });
 }
 
 export async function autoPick(userId: string, draftId: string) {
   const draft = await getDatabase().draft.findUniqueOrThrow({ where: { id: draftId } }); const teamId = draft.pickOrder[draft.currentPick - 1];
   const candidate = await automaticCandidate(draftId, teamId);
   if (!candidate) throw new Error(`No available ${draft.sport} players remain.`);
-  return makePick({ userId, draftId, playerId: candidate.id, automatic: true });
+  return makePick({ userId, draftId, playerId: candidate.id, automatic: true, expectedPick: draft.currentPick });
 }
 
 export async function autoPickExpiredDraft(draftId: string, now = new Date(), expectedPick?: number) {
@@ -317,18 +317,26 @@ export async function setDraftPaused(userId: string, draftId: string, paused: bo
 }
 
 export async function queuePlayer(userId: string, draftId: string, playerId: string, at = new Date()) {
-  const database = getDatabase(); const draft = await database.draft.findUniqueOrThrow({ where: { id: draftId } });
-  await assertQueueRoomAccess(database, draftId, at);
-  if (!["SCHEDULED", "ACTIVE", "PAUSED"].includes(draft.status)) throw new Error("This draft queue is closed.");
-  const membership = await database.leagueMember.findUnique({ where: { leagueId_userId: { leagueId: draft.leagueId, userId } }, include: { fantasyTeam: true } });
-  if (!membership?.fantasyTeam) throw new Error("You do not manage a franchise in this league.");
-  const player = await database.player.findUniqueOrThrow({ where: { id: playerId } });
-  if (player.sport !== draft.sport) {
-    const plan = await hasGameplayTable("DraftPlan") ? await database.draftPlan.findUnique({ where: { draftId } }) : null;
-    if (plan?.scope !== "UNIVERSAL" || !await database.leagueSport.findUnique({ where: { leagueId_sport: { leagueId: draft.leagueId, sport: player.sport } } })) throw new Error(`Only included draft sports can be queued here.`);
-  }
-  const rank = await database.draftQueueEntry.count({ where: { draftId, teamId: membership.fantasyTeam.id } }) + 1;
-  return database.draftQueueEntry.upsert({ where: { draftId_teamId_playerId: { draftId, teamId: membership.fantasyTeam.id, playerId } }, update: {}, create: { draftId, teamId: membership.fantasyTeam.id, playerId, rank } });
+  return getDatabase().$transaction(async (tx) => {
+    const draft = await tx.draft.findUniqueOrThrow({ where: { id: draftId } });
+    await assertQueueRoomAccess(tx, draftId, at);
+    if (!["SCHEDULED", "ACTIVE", "PAUSED"].includes(draft.status)) throw new Error("This draft queue is closed.");
+    const membership = await tx.leagueMember.findUnique({ where: { leagueId_userId: { leagueId: draft.leagueId, userId } }, include: { fantasyTeam: true } });
+    if (!membership?.fantasyTeam) throw new Error("You do not manage a franchise in this league.");
+    const player = await tx.player.findUniqueOrThrow({ where: { id: playerId } });
+    if (player.sport !== draft.sport) {
+      const plan = await hasGameplayTable("DraftPlan", tx) ? await tx.draftPlan.findUnique({ where: { draftId } }) : null;
+      if (plan?.scope !== "UNIVERSAL" || !await tx.leagueSport.findUnique({ where: { leagueId_sport: { leagueId: draft.leagueId, sport: player.sport } } })) throw new Error("Only included draft sports can be queued here.");
+    }
+    const teamId = membership.fantasyTeam.id;
+    const lastEntry = await tx.draftQueueEntry.findFirst({
+      where: { draftId, teamId },
+      orderBy: { rank: "desc" },
+      select: { rank: true },
+    });
+    const rank = (lastEntry?.rank ?? 0) + 1;
+    return tx.draftQueueEntry.upsert({ where: { draftId_teamId_playerId: { draftId, teamId, playerId } }, update: {}, create: { draftId, teamId, playerId, rank } });
+  }, { isolationLevel: "Serializable" });
 }
 
 export async function changeQueue(userId: string, draftId: string, entryId: string, operation: "UP" | "DOWN" | "REMOVE") {
