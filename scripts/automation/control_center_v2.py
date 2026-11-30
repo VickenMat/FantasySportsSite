@@ -23,7 +23,8 @@ def local_budget(engine,at=None):
   try:began=parse_time(value)
   except (ValueError,TypeError,SafetyError):unknown+=1;continue
   if began>at-dt.timedelta(days=1):valid.append({'at':stamp(began),'expiresAt':stamp(began+dt.timedelta(days=1))})
- valid.sort(key=lambda x:x['expiresAt']);limit=CONFIGURATION['daily_model_launch_limit'];control=engine.control();reason=control.get('reason');tasks=engine.merged(engine.queue(),state);active=read_json(engine.run_path,{})
+ from development import authorized_model_limit
+ valid.sort(key=lambda x:x['expiresAt']);limit=authorized_model_limit(engine);control=engine.control();reason=control.get('reason');tasks=engine.merged(engine.queue(),state);active=read_json(engine.run_path,{})
  deadline=None;remaining=[]
  for task in tasks:
   remaining.append({'taskId':task['id'],'attemptsUsed':task.get('attempt_count',0),'attemptsAvailable':max(0,3-task.get('attempt_count',0)),'status':task['status']})
@@ -32,7 +33,7 @@ def local_budget(engine,at=None):
     seconds=task.get('development',{}).get('test_seconds',CONFIGURATION['budgets']['local']) if active.get('phase')=='testing' else min(task.get('development',{}).get('model_seconds',180),300) if active.get('phase')=='review' else task.get('development',{}).get('model_seconds',180)
     deadline=stamp(parse_time(active['started_at'])+dt.timedelta(seconds=seconds))
    except (ValueError,TypeError,SafetyError):pass
- return {'at':stamp(at),'limit':limit,'used':len(valid),'available':max(0,limit-len(valid)) if not unknown else None,'reservations':valid,'unknownReservationTimestamps':unknown,'earliestNextEligibleLaunch':valid[max(0,len(valid)-limit)]['expiresAt'] if len(valid)>=limit else stamp(at),'pause':{'local':reason if reason=='MODEL_LAUNCH_BUDGET' else None,'provider':reason if reason=='CODEX_USAGE_LIMIT' else None,'owner':reason if control.get('mode') in {'paused','emergency_stop'} and reason not in {'MODEL_LAUNCH_BUDGET','CODEX_USAGE_LIMIT'} else None},'activeDeadline':deadline,'remainingRetries':remaining,'policy':{**CONFIGURATION,'supported_revisions_per_attempt':1},'historyReset':False}
+ return {'at':stamp(at),'limit':limit,'used':len(valid),'available':max(0,limit-len(valid)) if not unknown else None,'reservations':valid,'unknownReservationTimestamps':unknown,'earliestNextEligibleLaunch':valid[max(0,len(valid)-limit)]['expiresAt'] if len(valid)>=limit else stamp(at),'pause':{'local':reason if reason=='MODEL_LAUNCH_BUDGET' else None,'provider':reason if reason=='CODEX_USAGE_LIMIT' else None,'owner':reason if control.get('mode') in {'paused','emergency_stop'} and reason not in {'MODEL_LAUNCH_BUDGET','CODEX_USAGE_LIMIT'} else None},'activeDeadline':deadline,'remainingRetries':remaining,'policy':{**CONFIGURATION,'daily_model_launch_limit':limit,'supported_revisions_per_attempt':1},'historyReset':False}
 
 def approval_details(engine,approval):
  if approval.get('id') in {'DEV-EXPANSION-001','DEV-MAINTENANCE-001','DEV-USABILITY-001'} or re.fullmatch(r'DEV-PERSISTENT-\d{3}',str(approval.get('id',''))):

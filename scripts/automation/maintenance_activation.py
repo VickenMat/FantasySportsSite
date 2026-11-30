@@ -21,6 +21,7 @@ def review(approval_id):
 def persistent(approval_id):return bool(re.fullmatch(r'DEV-PERSISTENT-\d{3}',approval_id))
 
 FEATURE_FIRST_ID='DEV-PERSISTENT-007'
+RELIABILITY_ID='DEV-PERSISTENT-008'
 FEATURE_FIRST_TASKS=['APP-FEATURE-021','APP-FEATURE-022','APP-FEATURE-023','APP-FEATURE-024','APP-FEATURE-025']
 
 def assert_feature_first_grants(engine,previous,proposed):
@@ -60,8 +61,12 @@ def candidate(engine,approval_id=APPROVAL_ID):
   if not prior or not prior.get('expires_at'):raise SafetyError('Existing approved maintenance expiry required for UI continuation.')
   approved=read_json(previous._rooted(engine,MANIFEST))
   if fingerprint(approved)!=prior.get('target_fingerprint'):raise SafetyError('Previously approved maintenance manifest must remain exact.')
+  if approval_id==RELIABILITY_ID:
+   if value['configuration'].get('daily_model_launch_limit')!=16 or approved['configuration'].get('daily_model_launch_limit')!=16:raise SafetyError('Exact current 16-reservation baseline required.')
+   value['configuration']={**value['configuration'],'daily_model_launch_limit':64}
   for field in ['configuration','policy','preservesPreviousApproval']:
-   if value.get(field)!=approved.get(field):raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
+   baseline={**approved['configuration'],'daily_model_launch_limit':64} if field=='configuration' and approval_id==RELIABILITY_ID else approved.get(field)
+   if value.get(field)!=baseline:raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
   if approval_id==FEATURE_FIRST_ID:
    assert_feature_first_grants(engine,approved,value)
   elif persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>7:
@@ -137,6 +142,14 @@ def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
     a['why_approval_required']='The owner requested a feature-first successor with new exact application file/check grants; prior standing decisions cannot authorize changed task targets.'
     a['affected_resources']=['Four exact application worktree tasks','One trusted database/browser capability hold','Unchanged existing canonical tasks, worktrees and scheduler']
     a['expected_consequences']='Only the exact reviewed offline application tasks may be admitted after a separate owner Resume Development action; browser/database, protected scoring, scientific and spending limits remain unchanged.'
+   if approval_id==RELIABILITY_ID:
+    t['title']='Review operational reliability and local capacity successor'
+    t['description']='Exact review of deterministic dependency preparation, checkpoint recovery, actionable bounded failures and the proposed 64 rolling local model reservations. Preserve feature-first grants, provider limits, $0 spending, histories and all scientific gates. Preparation neither approves nor resumes.'
+    t['acceptance_criteria']=['Exact authenticated review of protected source changes and 64 rolling local reservations','No provider bypass, spending change, counter reset or broader task/data grant','Owner pause, independent review and trusted acceptance remain authoritative']
+    a['exact_proposed_action']='Authorize the reviewed operational recovery changes and raise the rolling local model reservation ceiling from 16 to 64 until revoked, with unchanged provider and $0 additional-spending limits.'
+    a['why_approval_required']='Controller and dashboard security sources changed, and a higher local reservation ceiling requires a separate exact owner decision.'
+    a['affected_resources']=['Existing feature-first development scheduler','Deterministic checkpoint and dependency recovery','Rolling local reservations: 16 to 64']
+    a['expected_consequences']='After an explicit owner decision, arming and resume, at most 64 rolling local model starts remain subject to provider allowance and existing task grants. Prior counters and history remain intact.'
   atomic_json(engine.queue_path,queue)
   old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})

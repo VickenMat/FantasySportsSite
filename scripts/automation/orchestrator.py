@@ -20,6 +20,7 @@ activate=commands.add_parser('activate');activate.add_argument('--approval-id',r
 review=commands.add_parser('review');review.add_argument('--task-id',required=True);review.add_argument('--task-fingerprint',required=True);review.add_argument('--reviewer',choices=['project_owner','orchestrator','independent_reviewer'],required=True);review.add_argument('--reviewer-run-id',required=True);review.add_argument('--evidence',required=True);review.add_argument('--decision',choices=['accept','reject'],required=True);review.add_argument('--associated-commit')
 develop=commands.add_parser('develop');develop.add_argument('--max-tasks',type=int,default=2);develop.add_argument('--dry-run',action='store_true')
 recover=commands.add_parser('recover-development');recover.add_argument('--task-id',required=True);recover.add_argument('--worktree',required=True);recover.add_argument('--head',required=True)
+reconcile=commands.add_parser('reconcile-feature-021');reconcile.add_argument('--commit',required=True);reconcile.add_argument('--reviewer-run-id',required=True)
 for name in ['development-plan','prepare-development','activate-development','install-development','uninstall-development']:
  sub=commands.add_parser(name);sub.add_argument('--approval-id',default='DEV-ACTIVATION-001')
 for name in ['prepare-standing','standing-plan','activate-standing','install-standing']:
@@ -42,7 +43,7 @@ try:
  elif args.command=='recover-service':
   from service_recovery import run
   result=run(engine,args.service)
- elif args.command in {'develop','recover-development','development-plan','prepare-development','activate-development','install-development','uninstall-development'}:
+ elif args.command in {'develop','recover-development','reconcile-feature-021','development-plan','prepare-development','activate-development','install-development','uninstall-development'}:
   from development import DevEngine
   engine=DevEngine(args.repo,args.runtime,args.queue,args.approvals)
   if args.command=='develop':
@@ -54,6 +55,7 @@ try:
    result=engine.develop(not args.dry_run,remaining) if remaining>0 else {'executed':0,'reason':'Cycle capacity used by the existing product planning stage'}
    if operations:result['deterministic_operations']=operations
   elif args.command=='recover-development':result=engine.recover_checkpoint(args.task_id,args.worktree,args.head)
+  elif args.command=='reconcile-feature-021':result=engine.reconcile_integrated_feature_021(args.commit,args.reviewer_run_id)
   else:
    import development_activation as activation
    if args.command=='development-plan':result=engine.activation_plan(args.approval_id)

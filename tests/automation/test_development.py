@@ -41,7 +41,45 @@ class DevelopmentTests(unittest.TestCase):
   with mock.patch.object(self.dev,'model',side_effect=UsageUnavailable('exhausted')):self.dev.develop(True,checker=self.checker)
   self.assertEqual(self.dev.control()['mode'],'paused');self.assertTrue(Path(self.dev.state()['tasks']['A']['worktree_path']).exists())
  def test_failed_checks_never_review_or_integrate(self):
-  r=self.dev.develop(True,executor=self.implement,checker=lambda *a:[{'exitCode':1}]);self.assertEqual(r['results'][0]['status'],'blocked');self.assertFalse((self.root/'examples/A.py').exists());self.assertEqual(len(self.dev.state()['tasks']['A']['execution_history']),1)
+  r=self.dev.develop(True,executor=self.implement,checker=lambda *a:[{'exitCode':1}],max_tasks=1);self.assertEqual(r['results'][0]['status'],'ready');self.assertFalse((self.root/'examples/A.py').exists());self.assertEqual(len(self.dev.state()['tasks']['A']['execution_history']),1)
+ def test_completed_implementation_checkpoint_reuses_work_and_only_launches_review(self):
+  state=self.dev.state();state['tasks']['A']={'status':'ready','automatic_recovery_count':1};self.dev.save(state)
+  self.dev.develop(True,executor=self.implement,checker=lambda *a: (_ for _ in ()).throw(SafetyError('TEST_ASSERTION_FAILURE: fixture check')))
+  row=self.dev.state()['tasks']['A'];self.assertEqual(row['blocker_classification'],'TEST_ASSERTION_FAILURE');self.assertEqual(row['failure_phase'],'testing')
+  row['execution_history'][0]['native_turn_completed']=True;state=self.dev.state();state['tasks']['A']=row;self.dev.save(state)
+  tree=Path(row['worktree_path']);head=self.git('rev-parse','HEAD',tree=tree).decode().strip();self.dev.recover_checkpoint('A',str(tree),head)
+  before=len(self.dev.state()['executions']);phases=[]
+  def review_only(*args):
+   phases.append(args[2]);return self.implement(*args)
+  result=self.dev.develop(True,executor=review_only,checker=self.checker)
+  self.assertEqual(result['results'][0]['status'],'completed');self.assertEqual(phases,['review']);self.assertEqual(len(self.dev.state()['executions']),before+1)
+ def test_failed_test_schedules_one_bounded_model_revision_with_feedback(self):
+  calls=[]
+  def executor(*args):
+   calls.append((args[2],args[-1]));return self.implement(*args)
+  first=self.dev.develop(True,executor=executor,checker=lambda *a:[{'exitCode':1}],max_tasks=1)
+  self.assertEqual(first['results'][0]['status'],'ready');self.assertEqual(calls,[('implementation',None)])
+  row=self.dev.state()['tasks']['A'];self.assertEqual(row['automatic_recovery_count'],1);self.assertTrue(Path(row['worktree_path']).exists())
+  second=self.dev.develop(True,executor=executor,checker=self.checker,max_tasks=1)
+  self.assertEqual(second['results'][0]['status'],'completed');self.assertEqual(calls[1][0],'implementation');self.assertIn('TEST_ASSERTION_FAILURE',calls[1][1][0]);self.assertEqual(calls[2][0],'review')
+ def test_trusted_reconciliation_requires_exact_preserved_files_and_commit(self):
+  task=self.task('APP-FEATURE-021');task['development']['writable_paths']=['src/server/draft.ts','tests/unit/multi-sport-leagues.test.ts'];task['development']['checks']=[{'kind':'python_script','path':'src/server/draft.ts'}]
+  self.set_tasks([task]);self.git('add','.');self.git('commit','-qm','feature grant fixture')
+  def implement(t,tree,phase,*rest):
+   if phase=='implementation':
+    for name in t['development']['writable_paths']:
+     path=tree/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('assert True\n')
+    return {'task_id':t['id'],'summary':'Preserved fixture','requires_owner_decision':False,'changed_files':t['development']['writable_paths']}
+   return self.implement(t,tree,phase,*rest)
+  self.dev.develop(True,executor=implement,checker=lambda *a:(_ for _ in ()).throw(SafetyError('TEST_ASSERTION_FAILURE: fixture')))
+  state=self.dev.state();row=state['tasks'][task['id']];row['execution_history'][0]['native_turn_completed']=True;self.dev.save(state)
+  for name in task['development']['writable_paths']:
+   path=self.root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((Path(row['worktree_path'])/name).read_bytes())
+  extra=self.root/'tests/integration/draft-plans.test.ts';extra.parent.mkdir(parents=True,exist_ok=True);extra.write_text('assert True\n')
+  self.git('add','.');self.git('commit','-qm','reviewed feature integration');commit=self.git('rev-parse','HEAD').decode().strip()
+  before=len(self.dev.state()['executions']);result=self.dev.reconcile_integrated_feature_021(commit,'independent-review-fixture')
+  self.assertEqual(result['status'],'completed');self.assertEqual(len(self.dev.state()['executions']),before);self.assertTrue(Path(row['worktree_path']).exists())
+  with self.assertRaises(SafetyError):self.dev.reconcile_integrated_feature_021(commit,'independent-review-fixture')
  def test_failed_independent_review_preserves_work(self):
   def reject(*args):
    r=self.implement(*args)
@@ -187,6 +225,12 @@ class DevelopmentTests(unittest.TestCase):
   self.assertEqual(self.dev.control()['mode'],'paused')
   with mock.patch.object(self.dev,'quota_check',return_value=None):self.assertEqual(self.run_cycle()['results'][0]['status'],'completed')
   self.assertEqual(self.dev.control()['mode'],'assisted')
+ def test_stale_capacity_pause_clears_even_when_no_task_is_ready(self):
+  self.set_tasks([self.task('A',status='blocked')]);state=self.dev.state();self.dev.save(state)
+  atomic_json(self.dev.control_path,{'version':1,'mode':'paused','reason':'MODEL_LAUNCH_BUDGET','resume_mode':'assisted'})
+  with mock.patch.object(self.dev,'quota_check',return_value=None):
+   self.assertTrue(self.dev.maybe_resume_managed_pause(state))
+  self.assertEqual(self.dev.control()['mode'],'assisted');self.assertEqual(state['executions'],[])
  def test_owner_pause_or_emergency_is_not_auto_resumed_or_overwritten(self):
   self.dev.pause(True);self.dev.pause_for_limit(True);self.assertEqual(self.dev.control()['mode'],'emergency_stop')
   with mock.patch.object(self.dev,'quota_check') as quota:
