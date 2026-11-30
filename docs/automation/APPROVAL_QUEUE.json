@@ -502,6 +502,36 @@
         "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
       },
       "duration": "until_revoked"
+    },
+    {
+      "id": "DEV-PERSISTENT-011",
+      "exact_proposed_action": "Approve one-click product development within the reviewed ordinary UI and read-model policy, preserving existing exact task grants and the 64 rolling reservation ceiling.",
+      "why_approval_required": "The owner workflow and security-critical admission sources changed. The new bounded ordinary project policy is a material new authority and requires this exact review.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "One Approve & Build choice records product and exact standing consent, then the trusted controller admits only prepared scoped tasks and schedules verified implementation. Sensitive operations still require separate owner review.",
+      "affected_resources": [
+        "Authenticated Product Management and Inbox workflow",
+        "Bounded ordinary UI/read-model task policy",
+        "Existing exact application task grants",
+        "Unchanged scheduler, provider limits and $0 additional spending"
+      ],
+      "target_fingerprint": "02f7a208f4c7eef08600f9959016c3c076af0b147b771c73a3830569c069968a",
+      "task_fingerprint": "513529398743213b043afce6d231f0eacab382ebde27440d2cef1a35dfc461d9",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }
