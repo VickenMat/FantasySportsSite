@@ -20,6 +20,26 @@ def review(approval_id):
 
 def persistent(approval_id):return bool(re.fullmatch(r'DEV-PERSISTENT-\d{3}',approval_id))
 
+FEATURE_FIRST_ID='DEV-PERSISTENT-007'
+FEATURE_FIRST_TASKS=['APP-FEATURE-021','APP-FEATURE-022','APP-FEATURE-023','APP-FEATURE-024','APP-FEATURE-025']
+
+def assert_feature_first_grants(engine,previous,proposed):
+ old=previous['parentGrants'];new=proposed['parentGrants']
+ if new[:len(old)]!=old or [row['taskId'] for row in new[len(old):]]!=FEATURE_FIRST_TASKS:
+  raise SafetyError('Feature-first successor may only append the exact five reviewed tasks; prior grants must remain unchanged.')
+ from development import validate_development
+ grants=read_json(engine.owner_root/'docs/automation/DEVELOPMENT_TASKS.json',{})
+ tasks={task['id']:task for task in engine.queue()['tasks']}
+ for task_id in FEATURE_FIRST_TASKS[:4]:
+  task=tasks[task_id];development=validate_development(task['development'])
+  if task['milestone']!='MAINTENANCE' or task['status']!='ready' or task['execution_kind']!='writable_implementation' or task['assigned_role']!='software_engineer' or task['authorization_scope']!={'actions':['read_files','implement','run_tests','git_commit','git_push'],'target_fingerprint':None,'approval_id':None} or development['datasets'] or development['model_seconds']>900 or development['test_seconds']>600 or not development['push']:
+   raise SafetyError('Feature-first executable task exceeds the exact bounded local application profile.')
+  if grants.get('tasks',{}).get(task_id)!={'task_fingerprint':task_fingerprint(task),'development':development}:
+   raise SafetyError('Feature-first executable task lacks its exact owner-maintained development grant.')
+ hold=tasks[FEATURE_FIRST_TASKS[-1]]
+ if hold['status']!='blocked' or hold['blocker_classification']!='TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE' or hold.get('development') is not None:
+  raise SafetyError('Trusted acceptance must remain a non-executable capability hold.')
+
 
 def task(engine,approval_id=APPROVAL_ID):
  cfg=review(approval_id)
@@ -40,8 +60,17 @@ def candidate(engine,approval_id=APPROVAL_ID):
   if not prior or not prior.get('expires_at'):raise SafetyError('Existing approved maintenance expiry required for UI continuation.')
   approved=read_json(previous._rooted(engine,MANIFEST))
   if fingerprint(approved)!=prior.get('target_fingerprint'):raise SafetyError('Previously approved maintenance manifest must remain exact.')
-  for field in ['configuration','policy','parentGrants','preservesPreviousApproval']:
+  for field in ['configuration','policy','preservesPreviousApproval']:
    if value.get(field)!=approved.get(field):raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
+  if approval_id==FEATURE_FIRST_ID:
+   assert_feature_first_grants(engine,approved,value)
+  elif persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>7:
+   feature=next((a for a in engine.approvals()['approvals'] if a['id']==FEATURE_FIRST_ID and a['status']=='approved'),None)
+   baseline=read_json(engine.owner_root/review(FEATURE_FIRST_ID)['manifest'],{})
+   if not feature or fingerprint(baseline)!=feature['target_fingerprint'] or value.get('parentGrants')!=baseline.get('parentGrants'):
+    raise SafetyError('The approved feature-first grants changed; a separate expanded review is required.')
+  elif value.get('parentGrants')!=approved.get('parentGrants'):
+   raise SafetyError('Interface continuation cannot change maintenance parentGrants.')
   if value['files'].get('docs/automation/MAINTENANCE_BATCH.json')!=approved['files'].get('docs/automation/MAINTENANCE_BATCH.json'):raise SafetyError('Interface continuation cannot change the approved maintenance batch.')
   if {k:v for k,v in value['scheduler'].items() if k!='path'}!={k:v for k,v in approved['scheduler'].items() if k!='path'}:raise SafetyError('Interface continuation cannot change scheduler authority.')
   value['previousMaintenanceTarget']=fingerprint(approved)
@@ -100,6 +129,14 @@ def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
    a.update(duration='until_revoked',expires_at=None)
    a['exact_proposed_action']='Authorize the unchanged maintenance development scope until revoked, with explicit one-time and temporary alternatives.'
    a['why_approval_required']='The owner requested a new duration policy. Existing temporary approvals remain temporary; persistent runtime authority requires this separate exact decision.'
+   if approval_id==FEATURE_FIRST_ID:
+    t['title']='Review feature-first standing development successor'
+    t['description']='Exact owner review of four bounded application implementation tasks and one trusted acceptance hold, appended to unchanged historical grants. Preserve existing decisions, worktrees, attempts, counters, scheduler limits, scoring weights, scientific gates and $0 additional spending. Preparation does not approve or resume.'
+    t['acceptance_criteria']=['Exact authenticated owner review of the five added feature tasks','Prior grants and scheduler/usage limits remain unchanged','Trusted database/browser acceptance and protected scoring operations remain separately gated']
+    a['exact_proposed_action']='Authorize the feature-first playable league reliability task queue until revoked, including four bounded application tasks and one non-executable trusted acceptance hold.'
+    a['why_approval_required']='The owner requested a feature-first successor with new exact application file/check grants; prior standing decisions cannot authorize changed task targets.'
+    a['affected_resources']=['Four exact application worktree tasks','One trusted database/browser capability hold','Unchanged existing canonical tasks, worktrees and scheduler']
+    a['expected_consequences']='Only the exact reviewed offline application tasks may be admitted after a separate owner Resume Development action; browser/database, protected scoring, scientific and spending limits remain unchanged.'
   atomic_json(engine.queue_path,queue)
   old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})

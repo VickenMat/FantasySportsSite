@@ -129,8 +129,13 @@ def prepare_reauthorization(engine,payload,persist_owner=False):
  new_id=f'DEV-PERSISTENT-{number:03d}'
  previous=read_json(engine.owner_root/review(old['id'])['manifest'])
  proposed=candidate(engine,new_id)
- for field in ('configuration','policy','parentGrants'):
+ for field in ('configuration','policy'):
   if previous.get(field)!=proposed.get(field):raise SafetyError('Standing scope or limits changed; a separate expanded review is required.')
+ if new_id=='DEV-PERSISTENT-007':
+  from maintenance_activation import assert_feature_first_grants
+  assert_feature_first_grants(engine,previous,proposed)
+ elif previous.get('parentGrants')!=proposed.get('parentGrants'):
+  raise SafetyError('Standing task grants changed; a separate expanded review is required.')
  if {k:v for k,v in previous['scheduler'].items() if k!='path'}!={k:v for k,v in proposed['scheduler'].items() if k!='path'}:raise SafetyError('Scheduler authority changed; a separate review is required.')
  result=prepare(engine,new_id,persist_owner=persist_owner)
  engine.event('standing_reauthorization_prepared',previous_approval_id=old['id'],approval_id=new_id,history_preserved=True)

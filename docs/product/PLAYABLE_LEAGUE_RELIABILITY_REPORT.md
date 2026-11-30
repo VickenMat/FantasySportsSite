@@ -1,5 +1,7 @@
 # Playable league reliability transition — November 29, 2026
 
+November 30 continuation: the owner gave direct authorization and League1 was recreated. The original report below remains the November 29 checkpoint; see [the verified recreation and feature-first queue](FEATURE_FIRST_TRANSITION.md) for current status.
+
 ## Decision and implementation
 
 The owner confirmed that League1 is disposable local development data, that roster compliance is transaction-aware and sport-specific while shared capacities remain global, and that starter eligibility requires accepted current position evidence. These decisions are recorded in the M4 master and decision log. No scientific acceptance gate, V9 weight, D1–D6 policy, spending authority or professional data was changed.

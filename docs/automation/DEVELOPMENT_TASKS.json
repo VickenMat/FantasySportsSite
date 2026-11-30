@@ -425,6 +425,131 @@
         "test_seconds": 300,
         "push": true
       }
+    },
+    "APP-FEATURE-021": {
+      "task_fingerprint": "e61986e69615a4e987b1ebd065414a5e09cc98c81dfcb60cab0637619d1ce669",
+      "development": {
+        "writable_paths": [
+          "src/server/draft.ts",
+          "src/server/draft-plans.ts",
+          "src/server/draft-corrections.ts",
+          "src/server/league.ts",
+          "src/server/league-administration.ts",
+          "src/components/draft-configuration.tsx",
+          "src/components/draft-queue.tsx",
+          "src/components/invite-link-form.tsx",
+          "tests/unit/simulation-draft.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/simulation-draft.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    "APP-FEATURE-022": {
+      "task_fingerprint": "12b184c7a303235ce3ac273c34d2ee2e3fbcda63a447ea00237b1ce502d4282d",
+      "development": {
+        "writable_paths": [
+          "src/server/rosters.ts",
+          "src/server/waivers.ts",
+          "src/server/trades.ts",
+          "src/server/advanced-trades.ts",
+          "src/server/positions.ts",
+          "src/rosters/compliance.ts",
+          "src/components/roster-position-editor.tsx",
+          "src/components/acquisition-flow.tsx",
+          "src/components/advanced-trade-builder.tsx",
+          "tests/unit/roster-compliance.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/roster-compliance.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    "APP-FEATURE-023": {
+      "task_fingerprint": "4c607041de0eadda95827ec70a4add53a1ff4c225d45ad1d2b354cecd0a985d8",
+      "development": {
+        "writable_paths": [
+          "src/server/operational-lineup-lock.ts",
+          "src/server/game-lock-review.ts",
+          "src/server/competition.ts",
+          "src/server/sport-offseason.ts",
+          "src/server/lineup-snapshots.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts",
+          "tests/unit/season-date-policy.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/season-date-policy.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    "APP-FEATURE-024": {
+      "task_fingerprint": "2324cc9105e4078b22984046cc696ae282615970b280329bca0edc31ea4d9265",
+      "development": {
+        "writable_paths": [
+          "src/app/globals.css",
+          "src/app/leagues/new/page.tsx",
+          "src/components/league-nav.tsx",
+          "src/components/invite-link-form.tsx",
+          "src/components/draft-configuration.tsx",
+          "src/components/roster-position-editor.tsx",
+          "src/components/trade-builder.tsx",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
     }
   }
 }

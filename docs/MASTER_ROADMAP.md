@@ -1,5 +1,7 @@
 # Roadmap index
 
+November 30 feature-first continuation: [ordered playable league queue and verified League1 recreation](product/FEATURE_FIRST_TRANSITION.md). Four exact application tasks precede a trusted two-account acceptance hold; the new standing successor awaits an authenticated owner decision and separate resume. M4/M5/M6 accounting and frozen scientific gates remain unchanged.
+
 Current product transition (November 29): [playable league reliability report](product/PLAYABLE_LEAGUE_RELIABILITY_REPORT.md). Sport-specific transaction compliance and accepted current starter eligibility are implemented and verified in isolated tests. League1 recreation and the direct pick-11 replay await exact native database approval; further two-account and real-data acceptance remains open. Existing M4/M5/M6 accounting and scientific gates below are unchanged.
 
 This index points to authoritative milestone documents; it adds no gameplay specification.

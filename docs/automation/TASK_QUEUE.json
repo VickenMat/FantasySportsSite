@@ -1653,6 +1653,287 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "APP-FEATURE-021",
+      "title": "Complete NFL/NBA draft and league-entry reliability",
+      "description": "Build on commit 658ee81 and the new empty League1. Verify account joining, invitations, commissioner settings, NFL/NBA draft start/resume/pick completion and correction behavior. Implement only reproducible application defects within these exact server and component files. Run deterministic dependency preflight before model work; do not recreate League1, rerun APP-COMP-006 or APP-STATE-011, or treat unit tests as browser acceptance.",
+      "milestone": "MAINTENANCE",
+      "priority": 1,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed application change and exact test evidence; state remaining database/browser acceptance honestly",
+      "acceptance_criteria": [
+        "NFL and NBA draft decisions preserve exact sport, turn, deadline and ownership rules",
+        "Invitation and commissioner settings changes retain permissions and existing memberships",
+        "Independent gameplay review; database/browser journey remains a separate trusted acceptance gate"
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/draft.ts",
+          "src/server/draft-plans.ts",
+          "src/server/draft-corrections.ts",
+          "src/server/league.ts",
+          "src/server/league-administration.ts",
+          "src/components/draft-configuration.tsx",
+          "src/components/draft-queue.tsx",
+          "src/components/invite-link-form.tsx",
+          "tests/unit/simulation-draft.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/simulation-draft.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-FEATURE-022",
+      "title": "Roster eligibility, waivers and cross-sport transactions",
+      "description": "Continue after the reviewed sport-specific compliance implementation; do not repeat it. Test and fix only reproducible defects in placement, verified current eligibility, shared capacity, waivers, free agency and same/cross-sport settlement. Preserve ownership, salary, locks and transaction atomicity. The managed profile has no development database or browser credentials; trusted acceptance remains separate.",
+      "milestone": "MAINTENANCE",
+      "priority": 2,
+      "dependencies": [
+        "APP-FEATURE-021"
+      ],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed application change and exact test evidence; state remaining database/browser acceptance honestly",
+      "acceptance_criteria": [
+        "Unrelated sport violations do not independently block legal actions; shared limits remain enforced",
+        "No move worsens an existing breach; cross-sport settlement checks every affected sport and both teams",
+        "Accepted current position evidence is required for starters; independent gameplay review and trusted database/browser acceptance are required"
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/rosters.ts",
+          "src/server/waivers.ts",
+          "src/server/trades.ts",
+          "src/server/advanced-trades.ts",
+          "src/server/positions.ts",
+          "src/rosters/compliance.ts",
+          "src/components/roster-position-editor.tsx",
+          "src/components/acquisition-flow.tsx",
+          "src/components/advanced-trade-builder.tsx",
+          "tests/unit/roster-compliance.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/roster-compliance.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-FEATURE-023",
+      "title": "Player locks, standings, playoffs and season rollover",
+      "description": "Test and repair reproducible application defects in player locking, competition results, ties, playoffs and sport-specific rollover. Preserve confirmed competition hierarchy, exact awards, source corrections and finalized history. Scoring ledger/administration sources are protected and outside this grant; any needed correction there is a separate owner decision.",
+      "milestone": "MAINTENANCE",
+      "priority": 3,
+      "dependencies": [
+        "APP-FEATURE-022"
+      ],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed application change and exact test evidence; state remaining database/browser acceptance honestly",
+      "acceptance_criteria": [
+        "Locks and corrections never rewrite finalized outcomes without separately authorized policy",
+        "Three-, five- and seven-team opponent rotation, byes, tie order and awards stay correct",
+        "Sport-specific finalization and rollover need trusted fixture/browser acceptance; independent gameplay review is required"
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/operational-lineup-lock.ts",
+          "src/server/game-lock-review.ts",
+          "src/server/competition.ts",
+          "src/server/sport-offseason.ts",
+          "src/server/lineup-snapshots.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts",
+          "tests/unit/season-date-policy.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/season-date-policy.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-FEATURE-024",
+      "title": "Playable website usability, accessibility and mobile flow",
+      "description": "Improve the existing league creation, invitation, draft, roster and trade components only where reproducible usability or accessibility defects remain. Preserve user-facing gameplay decisions; verify keyboard labels, focus and narrow-screen behavior in trusted browser acceptance outside the managed unit-only profile. Read the installed Next.js guide before any Next component edit.",
+      "milestone": "MAINTENANCE",
+      "priority": 4,
+      "dependencies": [
+        "APP-FEATURE-021"
+      ],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed application change and exact test evidence; state remaining database/browser acceptance honestly",
+      "acceptance_criteria": [
+        "Creation, invitation, draft and roster controls remain usable with keyboard and screen reader labels",
+        "Desktop and mobile layout require observed browser checks, not unit-only completion",
+        "Independent review verifies any substantive gameplay change"
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/app/globals.css",
+          "src/app/leagues/new/page.tsx",
+          "src/components/league-nav.tsx",
+          "src/components/invite-link-form.tsx",
+          "src/components/draft-configuration.tsx",
+          "src/components/roster-position-editor.tsx",
+          "src/components/trade-builder.tsx",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-FEATURE-025",
+      "title": "Trusted two-account feature acceptance and remaining defect triage",
+      "description": "Run one isolated two-account NFL/NBA journey across creation, invitations, settings, drafts, rosters, waivers, trades, locks, scoring corrections, standings, playoffs, finalization, rollover and desktop/mobile presentation. Reuse existing fixture-backed evidence and identify only unobserved or failing steps. The managed profile has no trusted database/browser executor, so this is a capability hold, not a model task or permission grant.",
+      "milestone": "MAINTENANCE",
+      "priority": 5,
+      "dependencies": [
+        "APP-FEATURE-021",
+        "APP-FEATURE-022",
+        "APP-FEATURE-023",
+        "APP-FEATURE-024"
+      ],
+      "assigned_role": "independent_reviewer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Observed two-account acceptance packet separating fixtures, live data, manual checks and real-source scientific acceptance",
+      "acceptance_criteria": [
+        "Every requested feature step is observed or explicitly marked open",
+        "Fixture results are not promoted to real professional-data acceptance",
+        "No protected scoring or database operation is inferred from this task"
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
     }
   ]
 }

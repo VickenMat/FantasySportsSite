@@ -1,4 +1,4 @@
-Current owner control: DEV-PERSISTENT-005 was approved before the November 29 authorization persistence repair. Owner pause is persisted for changed security sources; DEV-PERSISTENT-006 is the published pending successor; its exact owner decision and separate Resume Development action are required before development resumes. Authorization queue decisions now receive exact Git persistence through the authenticated dashboard, with private retry receipts for commit or push failure.
+Current owner control (November 30): DEV-PERSISTENT-006 received an authenticated owner decision and remains historical authority for its exact prior task grants. Owner pause is persisted. DEV-PERSISTENT-007 is the feature-first successor prepared for separate authenticated owner review; it adds four bounded application tasks and one non-executable trusted acceptance hold. No agent grant or Resume Development action is implied. Authorization queue decisions receive exact Git persistence through the authenticated dashboard, with private retry receipts for commit or push failure.
 
 # Current development workflow
 

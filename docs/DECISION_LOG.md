@@ -1,5 +1,11 @@
 # Current decision index
 
+## November 30 — direct local League1 recreation and feature-first priorities
+
+The owner directly authorized deletion and controlled recreation of exact disposable local League1 `c82622f1-fcd9-4fa3-b1b0-21f616fb742c` after backup and preservation checks. It was replaced by `da3a4094-2b2a-41b4-94ff-b5bb35db58c3` with the confirmed 2026 NFL/NBA dynasty configuration, User0/User1 memberships and empty fresh rosters/drafts. Unrelated league identities, user accounts, player catalogue, player-game statistics and scoring weights were verified unchanged. Private backup and receipt are indexed in [the transition report](product/FEATURE_FIRST_TRANSITION.md).
+
+The owner directed an ordered feature-first autonomous queue: NFL/NBA drafts; league creation/invitations/settings; rosters/eligibility; waivers/free agency/cross-sport trades; locks/scoring corrections; standings/playoffs/finalization/rollover; and usability/accessibility/mobile. This authorizes preparing exact bounded application tasks, not granting changed runtime authority, expanding the managed database/browser profile, altering protected scoring sources or resuming the paused scheduler. Existing scientific acceptance, spending and reservation limits remain in force.
+
 ## November 29 — playable league reliability decisions
 
 The owner designated exact development League1 (`c82622f1-fcd9-4fa3-b1b0-21f616fb742c`) as disposable and authorized controlled recreation after an exact local-development target check, configuration/membership/dependency capture, recoverable backup, worker coordination and preservation verification. This does not authorize deleting League0, accounts, global player data, historical datasets or unrelated leagues.
