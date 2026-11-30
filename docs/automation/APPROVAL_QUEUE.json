@@ -432,6 +432,35 @@
         "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
       },
       "duration": "until_revoked"
+    },
+    {
+      "id": "DEV-PERSISTENT-009",
+      "exact_proposed_action": "Authorize the reviewed Agents page presentation and narrow successor-review repair under the unchanged standing development scope.",
+      "why_approval_required": "Bound owner interface and exact review-generator sources changed; the prior standing target cannot authorize these source bytes.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "After an exact owner decision and separate Resume Development, existing eligible tasks may continue under the same limits. This preparation starts no model.",
+      "affected_resources": [
+        "Control Center Agents page",
+        "Standing successor review generator",
+        "Unchanged feature-first task grants and 64 rolling reservations"
+      ],
+      "target_fingerprint": "862cea4c1c68e916cf105d4670e21b6a1de8c04d95cbccd7c31c5f9888b7f8fd",
+      "task_fingerprint": "15442cc7dbd55e79095a48d49d65f692a38f4bbcb099989248296d9761151582",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }

@@ -22,6 +22,7 @@ def persistent(approval_id):return bool(re.fullmatch(r'DEV-PERSISTENT-\d{3}',app
 
 FEATURE_FIRST_ID='DEV-PERSISTENT-007'
 RELIABILITY_ID='DEV-PERSISTENT-008'
+AGENTS_UI_ID='DEV-PERSISTENT-009'
 FEATURE_FIRST_TASKS=['APP-FEATURE-021','APP-FEATURE-022','APP-FEATURE-023','APP-FEATURE-024','APP-FEATURE-025']
 
 def assert_feature_first_grants(engine,previous,proposed):
@@ -64,8 +65,14 @@ def candidate(engine,approval_id=APPROVAL_ID):
   if approval_id==RELIABILITY_ID:
    if value['configuration'].get('daily_model_launch_limit')!=16 or approved['configuration'].get('daily_model_launch_limit')!=16:raise SafetyError('Exact current 16-reservation baseline required.')
    value['configuration']={**value['configuration'],'daily_model_launch_limit':64}
+  elif persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>8:
+   reliability=next((a for a in engine.approvals()['approvals'] if a['id']==RELIABILITY_ID and a['status']=='approved'),None)
+   reviewed=read_json(engine.owner_root/review(RELIABILITY_ID)['manifest'],{})
+   if not reliability or fingerprint(reviewed)!=reliability['target_fingerprint'] or reviewed.get('configuration',{}).get('daily_model_launch_limit')!=64 or value['configuration'].get('daily_model_launch_limit')!=16:
+    raise SafetyError('The approved 64-reservation predecessor must remain exact.')
+   value['configuration']={**value['configuration'],'daily_model_launch_limit':64}
   for field in ['configuration','policy','preservesPreviousApproval']:
-   baseline={**approved['configuration'],'daily_model_launch_limit':64} if field=='configuration' and approval_id==RELIABILITY_ID else approved.get(field)
+   baseline={**approved['configuration'],'daily_model_launch_limit':64} if field=='configuration' and persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>=8 else approved.get(field)
    if value.get(field)!=baseline:raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
   if approval_id==FEATURE_FIRST_ID:
    assert_feature_first_grants(engine,approved,value)
@@ -150,6 +157,14 @@ def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
     a['why_approval_required']='Controller and dashboard security sources changed, and a higher local reservation ceiling requires a separate exact owner decision.'
     a['affected_resources']=['Existing feature-first development scheduler','Deterministic checkpoint and dependency recovery','Rolling local reservations: 16 to 64']
     a['expected_consequences']='After an explicit owner decision, arming and resume, at most 64 rolling local model starts remain subject to provider allowance and existing task grants. Prior counters and history remain intact.'
+   if approval_id==AGENTS_UI_ID:
+    t['title']='Review the human-readable Agents page successor'
+    t['description']='Exact review of the Agents page presentation and the narrow successor-review generator repair. Preserve the approved 64 rolling reservations, feature-first grants, scheduler, task history, owner pause and $0 additional spending. Preparation does not approve or resume.'
+    t['acceptance_criteria']=['Exact authenticated owner review of changed bound UI and review-generator sources','Approved 64-reservation limit, grants and scheduler remain unchanged','Owner pause and separate Resume Development remain required']
+    a['exact_proposed_action']='Authorize the reviewed Agents page presentation and narrow successor-review repair under the unchanged standing development scope.'
+    a['why_approval_required']='Bound owner interface and exact review-generator sources changed; the prior standing target cannot authorize these source bytes.'
+    a['affected_resources']=['Control Center Agents page','Standing successor review generator','Unchanged feature-first task grants and 64 rolling reservations']
+    a['expected_consequences']='After an exact owner decision and separate Resume Development, existing eligible tasks may continue under the same limits. This preparation starts no model.'
   atomic_json(engine.queue_path,queue)
   old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})

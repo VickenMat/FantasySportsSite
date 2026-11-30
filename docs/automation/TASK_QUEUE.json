@@ -2000,6 +2000,39 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "AUTO-PERSISTENT-009",
+      "title": "Review the human-readable Agents page successor",
+      "description": "Exact review of the Agents page presentation and the narrow successor-review generator repair. Preserve the approved 64 rolling reservations, feature-first grants, scheduler, task history, owner pause and $0 additional spending. Preparation does not approve or resume.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "862cea4c1c68e916cf105d4670e21b6a1de8c04d95cbccd7c31c5f9888b7f8fd",
+        "approval_id": "DEV-PERSISTENT-009"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact authenticated owner review of changed bound UI and review-generator sources",
+        "Approved 64-reservation limit, grants and scheduler remain unchanged",
+        "Owner pause and separate Resume Development remain required"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }
