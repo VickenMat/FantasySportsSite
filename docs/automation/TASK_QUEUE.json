@@ -1967,6 +1967,39 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "AUTO-PERSISTENT-008",
+      "title": "Review operational reliability and local capacity successor",
+      "description": "Exact review of deterministic dependency preparation, checkpoint recovery, actionable bounded failures and the proposed 64 rolling local model reservations. Preserve feature-first grants, provider limits, $0 spending, histories and all scientific gates. Preparation neither approves nor resumes.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "8c7d2a74773b74e945c34eaf2dfcd1cd5dd4e993352f6ed8439aa2b1fea26850",
+        "approval_id": "DEV-PERSISTENT-008"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact authenticated review of protected source changes and 64 rolling local reservations",
+        "No provider bypass, spending change, counter reset or broader task/data grant",
+        "Owner pause, independent review and trusted acceptance remain authoritative"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }

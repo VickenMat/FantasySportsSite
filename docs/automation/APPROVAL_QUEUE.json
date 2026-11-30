@@ -398,6 +398,35 @@
         "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
       },
       "duration": "until_revoked"
+    },
+    {
+      "id": "DEV-PERSISTENT-008",
+      "exact_proposed_action": "Authorize the reviewed operational recovery changes and raise the rolling local model reservation ceiling from 16 to 64 until revoked, with unchanged provider and $0 additional-spending limits.",
+      "why_approval_required": "Controller and dashboard security sources changed, and a higher local reservation ceiling requires a separate exact owner decision.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "After an explicit owner decision, arming and resume, at most 64 rolling local model starts remain subject to provider allowance and existing task grants. Prior counters and history remain intact.",
+      "affected_resources": [
+        "Existing feature-first development scheduler",
+        "Deterministic checkpoint and dependency recovery",
+        "Rolling local reservations: 16 to 64"
+      ],
+      "target_fingerprint": "8c7d2a74773b74e945c34eaf2dfcd1cd5dd4e993352f6ed8439aa2b1fea26850",
+      "task_fingerprint": "f3ae6d085d5f5697345f8fe9c3e47103eb835cabf9521c3f5375a221afabc9fa",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }
