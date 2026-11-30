@@ -3,9 +3,25 @@ import type { Sport } from '@/generated/prisma/enums';
 import { getEligiblePositions } from './positions';
 import {currentPositionStatus} from '@/positions/current-position-status';
 import { professionalTeamHistory } from './professional-team-history';
+import { readProfessionalObservationPages } from './professional-calendar';
 
 type ProjectionWhere = { category?: string; OR?: ProjectionWhere[]; publishedAt?: { lte: Date }; effectiveAt?: { lte: Date }; observedAt?: { lte: Date }; decisions?: { some?: { outcome?: string; targets?: { path?: string[]; equals?: unknown } } } };
 type ProjectionQuery = { where?: ProjectionWhere; include?: { decisions?: { where?: { outcome?: string; decidedAt?: { lte: Date } }; take?: number } } };
+
+const idBatchSize = 1_000;
+async function readIdBatches<Row>(ids: ReadonlySet<string>, read: (ids: string[]) => Promise<Row[]>): Promise<Row[]> {
+  const keys = [...ids];
+  const rows: Row[] = [];
+  for (let start = 0; start < keys.length; start += idBatchSize) {
+    for (const row of await read(keys.slice(start, start + idBatchSize))) rows.push(row);
+  }
+  return rows;
+}
+
+function descendingNullsFirst<T extends bigint | number>(a: T | null, b: T | null) {
+  if (a === b) return 0;
+  return a === null || (b !== null && a > b) ? -1 : 1;
+}
 /** Materialize the existing read models once per sport/pool. The in-memory clients
  * implement only their read selectors; both services retain their own policy rules.
  */
@@ -13,12 +29,17 @@ export async function currentPlayerEvidence(input: { playerIds: readonly string[
   const ids = new Set(input.playerIds), database = getDatabase();
   if (!ids.size) return new Map<string, { positions: string[]; positionsAvailable: boolean; positionStatus: 'SUPPORTED'|'UNKNOWN'|'KNOWN_UNSUPPORTED_ROLE'|'CONFLICT'; professionalPositions:string[]; positionSource: string | null; currentTeam: { code: string | null; displayName: string } | null; teamStatus: string }>();
   const [positions, observations] = await Promise.all([
-    database.playerPositionEvidence.findMany({ where: { playerId: { in: [...ids] }, knownAt: { lte: input.asOf }, effectiveAt: { lte: input.asOf }, season: { sport: input.sport, startYear: { in: input.sport === 'MLB' ? [input.seasonYear-1,input.seasonYear] : [input.seasonYear] } } }, include: { season: { select: { startYear: true } }, position: { select: { code: true } } } }),
-    database.professionalDataObservation.findMany({ where: { sport: input.sport, OR: [
+    readIdBatches(ids, batch => database.playerPositionEvidence.findMany({ where: { playerId: { in: batch }, knownAt: { lte: input.asOf }, effectiveAt: { lte: input.asOf }, season: { sport: input.sport, startYear: { in: input.sport === 'MLB' ? [input.seasonYear-1,input.seasonYear] : [input.seasonYear] } } }, include: { season: { select: { startYear: true } }, position: { select: { code: true } } } })),
+    readProfessionalObservationPages(page => database.professionalDataObservation.findMany({ ...page, where: { ...page.where, sport: input.sport, OR: [
       { category: { in: ['POSITION_REVISION','POSITION_AGGREGATE','TEAM_ASSIGNMENT'] }, publishedAt: { lte: input.asOf }, effectiveAt: { lte: input.asOf } },
       { category: { in: ['NBA_POSITION_SNAPSHOT','PLAYER_SNAPSHOT'] }, observedAt: { lte: input.asOf } },
-    ] }, include: { decisions: { orderBy: { version: 'desc' } } }, orderBy: [{ revisionOrdinal: 'desc' },{ publishedAt: 'desc' },{ id: 'asc' }] }),
+    ] }, include: { decisions: { orderBy: { version: 'desc' } } } })),
   ]);
+  // Restore PostgreSQL's revision/publication precedence after paging by ID.
+  // The stable sort keeps the database's ascending ID order for ties.
+  observations.sort((a, b) =>
+    descendingNullsFirst(a.revisionOrdinal, b.revisionOrdinal) ||
+    descendingNullsFirst(a.publishedAt?.getTime() ?? null, b.publishedAt?.getTime() ?? null));
   const positionsByPlayer = new Map<string, typeof positions>();
   for (const row of positions) positionsByPlayer.set(row.playerId,[...(positionsByPlayer.get(row.playerId) ?? []),row]);
   const observationsByPlayer = new Map<string, typeof observations>();
@@ -31,7 +52,7 @@ export async function currentPlayerEvidence(input: { playerIds: readonly string[
     }
     for (const playerId of players) observationsByPlayer.set(playerId,[...(observationsByPlayer.get(playerId) ?? []),row]);
   }
-  const teams = teamIds.size ? await database.proTeam.findMany({ where: { id: { in: [...teamIds] }, sport: input.sport }, select: { id: true, code: true, displayName: true } }) : [];
+  const teams = await readIdBatches(teamIds, batch => database.proTeam.findMany({ where: { id: { in: batch }, sport: input.sport }, select: { id: true, code: true, displayName: true } }));
   type Row = typeof observations[number];
   const matches = (row: Row, where: ProjectionWhere = {}): boolean => {
     if (where.category && row.category !== where.category || where.OR && !where.OR.some(value => matches(row,value))) return false;

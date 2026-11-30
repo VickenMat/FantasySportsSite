@@ -4,6 +4,7 @@ import type { CompetitionType, Prisma, Sport } from "@/generated/prisma/client";
 import { getDatabase } from "@/lib/db";
 import { projectSeasonDateSnapshots, calendarDateAt, type SeasonDateSnapshot } from "@/scheduling/season-date-policy";
 import { setCommissionerAuditContext } from "./commissioner-audit";
+import { readProfessionalObservationPages } from "./professional-calendar";
 
 const sports = ["NFL", "NBA", "MLB", "NHL"] as const satisfies readonly Sport[];
 const DAY = 86_400_000;
@@ -103,8 +104,10 @@ export async function previewSelectedSeasons(client: ScheduleClient, input: {
   const now = input.now ?? new Date();
   const revisions = await client.professionalSeasonScheduleRevision.findMany({ where: { season: { sport: { in: [...input.sports] } }, retrievedAt: { lte: now } }, include: { season: true }, orderBy: [{ retrievedAt: "desc" }, { importedAt: "desc" }] });
   const seasons = await client.season.findMany({ where: { sport: { in: [...input.sports] } } });
-  const dateObservations = await client.professionalDataObservation.findMany({ where: { sport: { in: [...input.sports] }, category: "SEASON_DATE_SNAPSHOT", observedAt: { lte: now } },
-    include: { decisions: { where: { decidedAt: { lte: now } }, orderBy: { version: "desc" }, take: 1 } } });
+  const dateObservations = await readProfessionalObservationPages(page => client.professionalDataObservation.findMany({
+    ...page, where: { ...page.where, sport: { in: [...input.sports] }, category: "SEASON_DATE_SNAPSHOT", observedAt: { lte: now } },
+    include: { decisions: { where: { decidedAt: { lte: now } }, orderBy: { version: "desc" }, take: 1 } },
+  }));
   const dateScopes = new Map(seasons.map(season => [season.id, projectSeasonDateSnapshots({ seasonId: season.id, asOf: now, observations: dateObservations.filter(row => row.sport === season.sport) })]));
   return input.sports.map((sport) => {
     const latest = new Map<string, (typeof revisions)[number]>();

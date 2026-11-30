@@ -5,6 +5,8 @@ import { buildPickOrder, chooseAutomaticPlayer, makePick, queuePlayer, teamForPi
 import { hasGameplayTable } from "@/server/gameplay-storage";
 import { createLeagueSchema, historicalReplayAuthorized, seasonMetadata } from "@/server/league";
 import { roundRobinPairings } from "@/server/matchups";
+import { checkDraftBeforeProfessionalStart } from "@/server/professional-calendar";
+import { previewSelectedSeasons } from "@/server/scheduling";
 import { configSchema, defaultSlots } from "@/simulation/config";
 
 const sports = ["NFL", "NBA", "MLB", "NHL"] as const;
@@ -87,6 +89,68 @@ describe("M3.6 league configuration", () => {
 });
 
 describe("M3.6 draft and schedule invariants", () => {
+  it("uses accepted calendar dates from later pages for NFL, NBA, MLB and NHL", async () => {
+    const now = new Date("2026-01-10T00:00:00Z");
+    const openings = { NFL: "2026-09-10", NBA: "2026-10-20", MLB: "2026-03-27", NHL: "2026-10-07" };
+    const seasons = sports.map(sport => ({ id: sport, sport, startYear: 2026, label: "2026" }));
+    const filler = seasons.flatMap(({ id, sport }) => Array.from({ length: 1_000 }, (_, index) => ({
+      id: `${sport}-${String(index).padStart(4, "0")}`, sport, provider: "fixture", entityKey: "unaccepted",
+      observedAt: now, revisionOrdinal: 1n, normalized: {},
+      decisions: [{ version: 1, outcome: "QUARANTINED", decidedAt: now, targets: { seasonId: id } }],
+    })));
+    const calendars = seasons.map(({ id, sport }) => ({
+      id: `calendar-${sport}`, sport, provider: "fixture", entityKey: sport, observedAt: now, revisionOrdinal: 1n,
+      normalized: {
+        kind: "SEASON_DATE_SNAPSHOT", seasonStartYear: 2026, label: "2026",
+        regularSeasonStartsOn: openings[sport], regularSeasonEndsOn: sport === "MLB" ? "2026-09-28" : "2027-04-15",
+        sourceZone: "America/New_York", precision: "DAY", sourceRecordId: sport,
+        reviewedFactsFingerprint: "a".repeat(64), proofKind: "REVIEWED_OFFICIAL_PUBLIC_CALENDAR_FACTS",
+        independentlyVerified: true, firstObservedAt: now.toISOString(), policyAdoptedAt: now.toISOString(),
+        validFrom: now.toISOString(), retracted: false, policyVersion: "approved-season-date-snapshot-1",
+      },
+      decisions: [
+        { version: 2, outcome: "QUARANTINED", decidedAt: new Date("2026-01-11"), targets: { seasonId: id } },
+        { version: 1, outcome: "ACCEPTED", decidedAt: now, targets: { seasonId: id, operationalEffectiveAt: now.toISOString() } },
+      ],
+    }));
+    const observations = [...filler, ...calendars].sort((a, b) => a.id < b.id ? -1 : 1);
+    const findObservations = vi.fn(async (query: {
+      take: number; where: { id?: { gt: string }; decisions?: { some: { targets: { equals: string } } } };
+      include: { decisions: { where: { decidedAt: { lte: Date } }; take: number } };
+    }) => {
+      const seasonId = query.where.decisions?.some.targets.equals;
+      const decisions = query.include.decisions;
+      return observations
+        .filter(row => row.id > (query.where.id?.gt ?? "") &&
+          (!seasonId || row.decisions.some(decision => decision.targets.seasonId === seasonId)))
+        .slice(0, query.take)
+        .map(row => ({ ...row, decisions: row.decisions.filter(decision => decision.decidedAt <= decisions.where.decidedAt.lte).slice(0, decisions.take) }));
+    });
+    const client = {
+      season: { findMany: async () => seasons },
+      professionalSeasonScheduleRevision: { findMany: async () => [], findFirst: async () => null },
+      professionalDataObservation: { findMany: findObservations },
+    } as unknown as Prisma.TransactionClient;
+    const previews = await previewSelectedSeasons(client, { sports, seasonOffset: 0, competitionType: "CUMULATIVE", now });
+    expect(findObservations.mock.calls.length).toBeGreaterThan(1);
+    expect(previews.map(row => row.sport)).toEqual(sports);
+    for (const preview of previews) {
+      const opening = openings[preview.sport];
+      expect(preview).toMatchObject({ status: "PENDING_DATA", seasonStartYear: 2026, draftDeadlineAt: null,
+        firstScoringAt: null, verifiedDateScope: { regularSeasonStartsOn: opening } });
+      const endsBeforeOpening = new Date(`${opening}T03:59:59Z`);
+      const endsOnOpening = new Date(`${opening}T04:00:00Z`);
+      const input = { seasonId: preview.sport, asOf: now };
+      findObservations.mockClear();
+      expect(await checkDraftBeforeProfessionalStart(client, { ...input, endsAt: endsBeforeOpening }))
+        .toMatchObject({ verified: true, allowed: true });
+      expect(findObservations.mock.calls.map(([query]) => query.where.id?.gt))
+        .toEqual([undefined, `${preview.sport}-0999`]);
+      expect(await checkDraftBeforeProfessionalStart(client, { ...input, endsAt: endsOnOpening }))
+        .toMatchObject({ verified: true, allowed: false });
+    }
+  });
+
   it("snakes correctly for every supported league size", () => {
     for (let size = 2; size <= 16; size++) {
       const order = Array.from({ length: size }, (_, index) => `T${index + 1}`);
