@@ -1934,6 +1934,39 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "AUTO-PERSISTENT-007",
+      "title": "Review feature-first standing development successor",
+      "description": "Exact owner review of four bounded application implementation tasks and one trusted acceptance hold, appended to unchanged historical grants. Preserve existing decisions, worktrees, attempts, counters, scheduler limits, scoring weights, scientific gates and $0 additional spending. Preparation does not approve or resume.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "3e31c18bc3ecc43e1ffd6e3335be7fe86f32e86e88df6c72acd7002372a31ba5",
+        "approval_id": "DEV-PERSISTENT-007"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact authenticated owner review of the five added feature tasks",
+        "Prior grants and scheduler/usage limits remain unchanged",
+        "Trusted database/browser acceptance and protected scoring operations remain separately gated"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }

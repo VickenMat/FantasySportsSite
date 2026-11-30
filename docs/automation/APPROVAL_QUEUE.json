@@ -364,6 +364,35 @@
         "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
       },
       "duration": "until_revoked"
+    },
+    {
+      "id": "DEV-PERSISTENT-007",
+      "exact_proposed_action": "Authorize the feature-first playable league reliability task queue until revoked, including four bounded application tasks and one non-executable trusted acceptance hold.",
+      "why_approval_required": "The owner requested a feature-first successor with new exact application file/check grants; prior standing decisions cannot authorize changed task targets.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "Only the exact reviewed offline application tasks may be admitted after a separate owner Resume Development action; browser/database, protected scoring, scientific and spending limits remain unchanged.",
+      "affected_resources": [
+        "Four exact application worktree tasks",
+        "One trusted database/browser capability hold",
+        "Unchanged existing canonical tasks, worktrees and scheduler"
+      ],
+      "target_fingerprint": "3e31c18bc3ecc43e1ffd6e3335be7fe86f32e86e88df6c72acd7002372a31ba5",
+      "task_fingerprint": "d55a4ffeb38791123b97bca713dcbcde0a4aebaca63bc591820280ed957c475f",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }
