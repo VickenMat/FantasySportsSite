@@ -42,7 +42,8 @@ def safe_output(name):
     p=Path(name)
     if any(part in {'AGENTS.md','AGENTS.override.md'} for part in p.parts):raise SafetyError('Project instruction files are protected.')
     if any(part.startswith('.agent-output') or part in {'.agent-review.json','.agent-review.diff'} for part in p.parts):raise SafetyError('Controller scratch/review artifacts are reserved.')
-    if not name or p.is_absolute() or any(x in {'..','.'} for x in p.parts) or '\\' in name or not re.fullmatch(r'[A-Za-z0-9_./-]+',name):raise SafetyError('Unsafe output path.')
+    normalized=name.replace('/[id]/','/route_id/')
+    if not name or p.is_absolute() or any(x in {'..','.'} for x in p.parts) or '\\' in name or not re.fullmatch(r'[A-Za-z0-9_./-]+',normalized):raise SafetyError('Unsafe output path.')
     if any(name==x.rstrip('/') or name.startswith(x) for x in PROTECTED) or any(x.startswith('.env') or x in {'.ssh','.aws','.git','node_modules'} for x in p.parts):raise SafetyError('Protected output path.')
     if p.suffix not in {'.py','.ts','.tsx','.js','.mjs','.json','.md','.css','.txt'}:raise SafetyError('Only reviewed source/report formats may be integrated.')
     return name
@@ -114,11 +115,15 @@ def validate_result(result,task,phase):
 
 def authorized_model_limit(engine):
     receipt=read_json(engine.runtime/'standing-activation.json',{})
-    if receipt.get('approval_id')=='DEV-PERSISTENT-008':
-        from maintenance_activation import verify_armed
-        try:verify_armed(engine,'DEV-PERSISTENT-008')
+    approval_id=receipt.get('approval_id')
+    if isinstance(approval_id,str) and approval_id.startswith('DEV-PERSISTENT-'):
+        from maintenance_activation import persistent,verify_armed
+        if not persistent(approval_id):return DAILY_MODELS
+        try:
+            plan=verify_armed(engine,approval_id)
         except SafetyError:return DAILY_MODELS
-        return 64
+        limit=plan['configuration'].get('daily_model_launch_limit')
+        if limit in {16,64}:return limit
     return DAILY_MODELS
 
 class DevEngine(Engine):

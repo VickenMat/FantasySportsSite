@@ -466,6 +466,36 @@
         "source_reference": "Authenticated local Control Center owner session; explicit exact-target confirmation"
       },
       "duration": "until_revoked"
+    },
+    {
+      "id": "DEV-PERSISTENT-010",
+      "exact_proposed_action": "Authorize Product Feature Batch 001 and the narrow local 64-reservation lookup repair under the existing standing development policy.",
+      "why_approval_required": "New exact application file/check grants and protected controller sources change the authorized target; the approved predecessor cannot authorize their new bytes.",
+      "alternatives": [
+        "Keep the batch paused"
+      ],
+      "recommendation": "One consolidated exact review, then coordinator handles activation and budget-limited scheduling.",
+      "expected_consequences": "After an exact owner decision and separate Resume Development, eligible work may be admitted under existing provider and $0 spending limits. No counter resets or models start from preparation.",
+      "affected_resources": [
+        "Four bounded application tasks",
+        "Two non-executable capability/methodology holds",
+        "Current persistent authorization limit lookup",
+        "Unchanged owned scheduler and 64 rolling local reservations"
+      ],
+      "target_fingerprint": "d01e1ca0b718394967be904dac465896ecb1e1372cd20621f1879f06c07802f7",
+      "task_fingerprint": "f4f7459b1730a4a914308dade0ce21b25bc1ec640167eb55a4c15d907f65a8a1",
+      "scope": [
+        "enable_unattended",
+        "enable_writable_execution",
+        "enable_subtask_creation",
+        "enable_service_recovery",
+        "enable_historical_acquisition",
+        "enable_product_management"
+      ],
+      "expires_at": null,
+      "status": "pending",
+      "decision": null,
+      "duration": "until_revoked"
     }
   ]
 }

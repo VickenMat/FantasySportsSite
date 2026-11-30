@@ -1,0 +1,1017 @@
+{
+  "version": 1,
+  "kind": "REVOCABLE_STANDING_DEVELOPMENT",
+  "configuration": {
+    "mode": "development_autonomous",
+    "execution_profile": "isolated_worktree_development",
+    "max_tasks": 2,
+    "max_specialists": 3,
+    "max_active_model_stages": 1,
+    "interval_seconds": 900,
+    "max_attempts": 3,
+    "daily_model_launch_limit": 64,
+    "budgets": {
+      "review": 300,
+      "research": 900,
+      "implementation": 1800,
+      "local": 7200
+    },
+    "scheduler_label": "com.fantasyevolution.development",
+    "additional_spending_usd": 0
+  },
+  "policy": {
+    "version": 1,
+    "status": "implementation_approved_runtime_pending",
+    "additionalSpendingUsd": 0,
+    "approvedAcquisitionManifestFingerprints": [],
+    "subtasks": {
+      "maxDepth": 1,
+      "maxChildrenPerParent": 4,
+      "maxQueueTasks": 128,
+      "maxAttemptsPerFamily": 3,
+      "maxModelLaunchesPerFamily": 12,
+      "childRetryLimit": 1
+    },
+    "recovery": {
+      "maxAttemptsPer24h": 2,
+      "cooldownSeconds": 1800,
+      "targets": [
+        "fantasy-stack",
+        "draft-timer",
+        "gameplay",
+        "professional-data"
+      ],
+      "mechanism": "verified_existing_supervisor_only"
+    },
+    "acquisition": {
+      "sharedRequestsPerMinute": 60,
+      "sharedRequestsPerHour": 600,
+      "specialistNetwork": false,
+      "newProductsOrSeasonsRequireOwnerApproval": true
+    },
+    "gates": [
+      "new gameplay",
+      "scoring or methodology",
+      "V10",
+      "historical approximations",
+      "new provider/product/season",
+      "broader network",
+      "migrations/backfills",
+      "deployment",
+      "remote exposure",
+      "increased budgets",
+      "security boundaries",
+      "new milestones"
+    ],
+    "prohibited": [
+      "purchases",
+      "topups",
+      "paid fallback",
+      "new paid services",
+      "force-push",
+      "destructive resets",
+      "protected data deletion",
+      "credential disclosure",
+      "security bypass",
+      "fabricated evidence"
+    ],
+    "approvedEvidenceHandoffFingerprints": [],
+    "approvedEvidenceHandoffBindings": [],
+    "productManagement": {
+      "maxPlannerStagesPerCycle": 1,
+      "maxPlanAttemptsPerRequest": 3,
+      "plannerTimeoutSeconds": 180,
+      "maxSourceBytes": 131072,
+      "metadataPollingUsesInference": false,
+      "plannerCanGrantAuthority": false
+    },
+    "standingDuration": {
+      "default": "until_revoked",
+      "supported": [
+        "until_revoked",
+        "one_time",
+        "temporary"
+      ],
+      "temporaryPresetsSeconds": {
+        "1h": 3600,
+        "24h": 86400,
+        "7d": 604800,
+        "30d": 2592000
+      },
+      "oneTimeBoundary": "One complete task attempt, including tests and independent review; capacity waits do not consume it.",
+      "legacyExpiryPreserved": true
+    }
+  },
+  "files": {
+    ".codex/agents/data_engineer.toml": "6cd9c4ec276b2abfab21379567863ff77313fc226958753198abd29532e103be",
+    ".codex/agents/independent_reviewer.toml": "a52d6cbec2d7ea1f1f1e1ed3d19675bb9613bf510d168292eea53f7af9497a13",
+    ".codex/agents/operations_engineer.toml": "9bc8edf43fee3fbfbc73b1b71572e3a5dfb4d44a7eeaa30e857e3bb8907a4e31",
+    ".codex/agents/orchestrator.toml": "f9097ce6db980e15c9a3bd55a02ed61113edbdaa04c9c13e90d5513b962a4e9b",
+    ".codex/agents/simulation_scientist.toml": "d0108d6ac1eb1a5cb4c4ae14055f60e5c5652de3e73f1f42bda221fa2d1c7579",
+    ".codex/agents/software_engineer.toml": "292a1e81650bbd4847df2824089c95f67ea80761a4d1acc03ed45d2f41c1f3c1",
+    ".gitignore": "379834577f946c95c67b29f268efee3c015707c196f487da44fce8e4084a0748",
+    "AGENTS.md": "d7436d2402470e01ed144156e3f7eaa112685686568f6f851283822ef630474e",
+    "control-center/authorization-browser-check.mjs": "2376bdf306f770134338c0f26b87ccedb261e463e2d428aa301d3282f0682988",
+    "control-center/bridge.py": "46dcbaacd0e5826a1889ed68c7a66daf2059fe3b7c2640917e5faf7f11e81278",
+    "control-center/cli.mjs": "5bf6eff6e8285ffdbbb53d49e8de4ab80a10d454061c93a3b016f996b1ba2d22",
+    "control-center/expansion-browser-check.mjs": "fc426ac19cb19b95f5a3a65800156e08f2f10bfd2ea925b6c73f2ce9572cb01d",
+    "control-center/infrastructure.ts": "824f9f889ec1a2bd02698bfc4450d4e930ced05becd4d505e6f00b32094ac03b",
+    "control-center/observations.ts": "843d2119f35ac7d43350c8b2bf96a8b7b824af3e88c15639a4cf52573edd86ca",
+    "control-center/policy.ts": "67da6fdc7cf7944a24f9e7a2327641f48466eb67b0e086de53b15fb1a83c30ab",
+    "control-center/product-browser-check.mjs": "7126789781171e4f97c03c199e6c3614f4f1fc5b52260996f4d629f0f1291dec",
+    "control-center/product.ts": "c35d9497d7bed282754f602066ccb647d08b615101c0453711f7fc86ae635bf7",
+    "control-center/provider-usage.ts": "7b8a4eb3ef5ce7728b88c224a0bf8c96e4198cc8625907e953bb6e564b26c557",
+    "control-center/security.ts": "48483e0becab7bf5e63e6f0c8e0548dbe9b6f6a83b19b0f3fc36fdf0f4c1b277",
+    "control-center/server.ts": "01af879051b6203371d7bb8a1eac3171a5e5991543d0a86f57d45b465dd46294",
+    "control-center/telemetry.ts": "becb9dfc2ffa051f93ca148d0e29cec0ca7796bd8629bfff8093c18dffb7b605",
+    "control-center/timezone.ts": "9cc79b1b0c32b09e85866c60ca312c64b1ddb6463af7c7e21f6b4b26adfb21d8",
+    "control-center/tsconfig.json": "3ff40cbe35b2c5709556c886d61b2f19f72958186e3d11c08f2b852b975d6cf1",
+    "control-center/ui/AgentsPage.tsx": "e6701b04dd92d6a5e9cefeef5019a965ab80aaf804816c37f209864bfe34245b",
+    "control-center/ui/App.tsx": "08b8f9a930096f8fa7e11d2ad593185cae78608c43212e8e1bd00551a94d4db6",
+    "control-center/ui/Expansion.tsx": "9511a3d1a690a5b62faff49681e2fe54ad2e0781cc505956c1ece40205917917",
+    "control-center/ui/NeedsAttention.tsx": "a5aacad1a91db8d0cba41bca578b2cc57530b8479a2172c58457c3a4f5e8883e",
+    "control-center/ui/ProductManagement.tsx": "27254116101d856c9ca61728048105e4af40352df97044ed383c95e104ae7639",
+    "control-center/ui/ProductOverview.tsx": "7b90556367f4fc4d394b223a92c74ebcbd34413aa96a9ecafbcae69694199f32",
+    "control-center/ui/ProviderUsagePanel.tsx": "0442944f503e4e7462ca706ad6eee064d21ea8970cad236ba8697d533812bbba",
+    "control-center/ui/V2.tsx": "cddda2dd090e19f4668b73e3aaecb00121e52a9574f9da03dc7eaf61f6009fe3",
+    "control-center/ui/V3.tsx": "39f15d29dbebdaa2535b9c5b6c3dfd4b9ab29417e9c233b21aef181eaa95b8a5",
+    "control-center/ui/expansion.types.ts": "2260ac2925178fd5d74c0300291aab91bb541a21aabaca72542fc116328de600",
+    "control-center/ui/index.html": "d4a366bb9ea87f720bfe1037ebe4ce24d60b31aea0b82bf09161d1192a0b42db",
+    "control-center/ui/main.tsx": "7630af9412b0806b9194900d1f8d40192214cdcecd6cd8683a2f9da508c8b1d2",
+    "control-center/ui/owner-language.ts": "b6a72a59ce344b334fc437599a8fb97e617501bf043d8d352f7adee543a549e5",
+    "control-center/ui/product.types.ts": "78d825d55f6a8dbb101d379a45d6401c1d787de1270b5ddc3df26bd28cdb45c5",
+    "control-center/ui/project-registry.ts": "95197390aa22ec041c3b1557abdfe893ddbd2db197e06f4b3bea48f73ffc6e33",
+    "control-center/ui/styles.css": "6af8462185d53cb7911c339ffa1f7bd20ba87882f672c99c825ba5da9791f1d5",
+    "control-center/ui/types.ts": "1be2a1360b5caaf05510e7626d05334ef3a0f609d2dd8d69f7235daa0bdb8e60",
+    "control-center/ui/v3.css": "d1b2115c1684b5cb4e6d74c7d18cbd72f294ea5b5037ff05fbc004369ef4eb1c",
+    "control-center/usability-browser-check.mjs": "779a789167b3c7c71a8c33c06058183423b29a72027548b455fc563faa11c9a3",
+    "control-center/usage.ts": "80de33bb56c68bca2415da5ec4fc26139e9b0d7c8d24c26f6e0d5e2e681fabf3",
+    "control-center/v2-browser-check.mjs": "01599d187267f44e904ccaa88bc824c4224d43dd175ed1846a67da222d9a5f63",
+    "control-center/v3-browser-check.mjs": "2905f2323d748bf4c0546471cdc71cb75e6241ad7e7d73ada242f63a36d08383",
+    "control-center/vitest.config.ts": "0b2cd12d4e1b9cf4c6c7eb5011005ecad529a5393e448b1d394b7a897d89d026",
+    "docs/AUTHORIZATION_POLICY.md": "ba3a4a9d979962b8871be1e924bd9950dafc091c75d6dbbf9179f061735d2293",
+    "docs/DECISION_LOG.md": "c44d9670b9e178875899d82c03ef79dae067e37c0ea74a14b701167e6e3e6f95",
+    "docs/automation/AGENT_ROLES.md": "f8624421f80da3d4dbf3e316d2d4cc6e2bb793ffb55ffa90f1a5d7526c755cff",
+    "docs/automation/DEVELOPMENT_TASKS.json": "20577c5f4d4398bd3325e37790487f7e0338c2d021ea031e77aef6c41118846b",
+    "package-lock.json": "c5e5b15dffb77fe043a6700bcfa94bac29bda497dd5a2051d6f18b74d6822c03",
+    "package.json": "bf843cafb529ed67620b06d6ba4af6afeae011524225a11d3691abad9f9225f7",
+    "scripts/automation/approval_duration.py": "8b172cd2f7e98b3a8107f2554530adc4995cc636dfa09d3ff2f4e032e4b4a48e",
+    "scripts/automation/approval_queue.schema.json": "14fd0ba91d839961022c619882399160fb3af8e2483fdcdc87cef4cfc1f142fa",
+    "scripts/automation/authorization_persistence.py": "39657aa02bfbee7149e0a6ce6ac99deca533c25fb8c32a309fc6a9c07215f919",
+    "scripts/automation/com.fantasyevolution.development.plist.in": "c718213dd2f405a3382ebedcb03a1d2da3e05dea070705453bc47e3ed4e0c670",
+    "scripts/automation/context_package.py": "18a2f8fbc55a71dff55d7b0e16c448af62d592a275a469fff05b6f4b52f748eb",
+    "scripts/automation/control_center_v2.py": "9985d054a31ede7883cc87bca36726257b90be77bab3536e85f31d5f7051c48e",
+    "scripts/automation/development.py": "c34a1997268511987b5e6a9fa47a501913e88cc5aa73de90acce1df5e844cd48",
+    "scripts/automation/development_activation.py": "a87190f41b1b03b9ce67a41f1213656c154b8e73e65d92622899e6c0a3191f50",
+    "scripts/automation/engine.py": "65e94cda1688fb38851f5ebce7fecaab0971a4117f222f7b9ca0789f67e3e8d9",
+    "scripts/automation/maintenance_activation.py": "ed5e2305badfd91b3fb78382d77f336a666ae95e58ebbe17107c6f42377ac18e",
+    "scripts/automation/orchestrator.py": "64b73bf5220c827257298cafb026f1ae284524c4b1e8776b46420c12dd494949",
+    "scripts/automation/prepare_activation.py": "cee6ccc80ab78338862eae3d2e8713e5921158e5006a508d52de883c12d4f302",
+    "scripts/automation/product_intake.py": "db7caebe56ac86e8de532d60f652dfc725d9aa1987b10486abb85d96ecc56321",
+    "scripts/automation/product_management.py": "2d1ab4a62cae8e0e559e60aa30bef5665298f10b52022a69191a90b09314d79c",
+    "scripts/automation/service_recovery.py": "ec0818aa68ecb79d42a8c2b79930a4a41f839fccc00074d6c02493c171f5a60b",
+    "scripts/automation/standing_activation.py": "ed961f16af7b545e9961344378dcbd6242557d715f5e661f05883a52b6d55aa3",
+    "scripts/automation/standing_duration.py": "4f94bc090203b0f79d91cfa468ccb148c2d18d81028c72817ac2c36ffdeb4868",
+    "scripts/automation/subtasks.py": "b8eddee11d517a2069f17b7d14a9c19faadb45bb5dd376c0a2f6b8fce93b31fc",
+    "scripts/automation/task_queue.schema.json": "e412d13221d19fba68f9fffb5a0a62f66154c70ce1d080d82ec07a093d3d8ca2",
+    "scripts/automation/workspace.py": "e95034a68b2d937bfc9f7d621c8668643c213cffa27cb62e932ac1e96cba3e3b",
+    "scripts/automation/writable_sandbox.py": "e7c4bfd32ed624558b89f21e29649ec391bdee2509d5aa2dbee3e8b5de85da6e",
+    "docs/automation/STANDING_POLICY.json": "95dc72e447df77e976fa2b3ffd3d690383cc055ecf82da65809b72e1a4d3696a",
+    "docs/product/PRODUCT_OWNER_CONTINUATION_SPEC.md": "dc8efc28de52fcccf332e12a2b4f70e7d998c95a583c4bb7ff8b33c8e5b8e49e",
+    "reports/historical-acquisition-catalogue.json": "f714241c92e3ab7ff8f6d32eb89c648031006f2b58972094eaf3465578b65506",
+    "reports/historical-acquisition-manifests.json": "8a0d96ef0200b88d3841213ab47c34f1be6c9811a59ee15b2f31cec36131d245",
+    "reports/historical-acquisition-target-proposals.json": "50cf5e5bd61093d265b990f72d832dc3efafa084281960dd3a304ee6ba82101f",
+    "src/ingestion/open-data/apply-competitive-stages.ts": "1fc79105bc0cd436f28d9431b1f4da607a9b6986d7cdd313fa820cd1b10596ba",
+    "src/ingestion/open-data/canonical-player-aliases.ts": "f821b7e6efe936c2558481b6a8995cedfb8b25d7e55d4407653f1920c01d0c29",
+    "src/ingestion/open-data/collect-competitive.ts": "9e9aaf86c59b837539d37bee8c96a4f1ae29e4280acfa421dc4b061bee083294",
+    "src/ingestion/open-data/competition-operations.ts": "eaa92eecfa272e74bb15d245fc548844c0da6f3de3e578fe046577f265d2fe0e",
+    "src/ingestion/open-data/competitive-content.ts": "675d7cc7a0582ead0e544f23e81d7649a8d0d82fbfe51b0b2b374b5321f51458",
+    "src/ingestion/open-data/competitive-records.ts": "22f02120a1c72041fedeba145721c2be7d7acc99b5ef8889ca55de63531603a4",
+    "src/ingestion/open-data/competitive-revision-receipt.ts": "a05748dab3369be125b02fcc85b489351546668dbf7007c8b9f8eefe014ec151",
+    "src/ingestion/open-data/historical-acquisition.ts": "57960852ede1853c9c723532a62a36d583ab3144881276109dfe0d5587999aaf",
+    "src/ingestion/open-data/historical-authority.ts": "1023c47e79ff28c2f7c71663d9c5f91fa50fe7902af20c13758df01c64e5e399",
+    "src/ingestion/open-data/historical-budget.ts": "425fcd28f65c9604ce9d96c4e75c24c198809bfd57d154c914d011b7db8f5e88",
+    "src/ingestion/open-data/historical-contracts.ts": "66ac8e91a98bac86845e4731422c163f06b6b97e864690744b1836faceb9e107",
+    "src/ingestion/open-data/historical-evidence.ts": "8f0c81064896b77fdb1a5f510455ded784ed75fc774994c5b7edea908f8e995d",
+    "src/ingestion/open-data/historical-status.ts": "7412803b5c4a1abadf56402dec81b56d0d17c3e18789d813079a1ab170b1b851",
+    "src/ingestion/open-data/inspection.ts": "e939f1ef84ff0a1551d2cc674d89eeac913b78e59f4c9b2440f8b26cb2e0ed4e",
+    "src/ingestion/open-data/mlb-box-revision.ts": "9f07082b0ec616932625c1a429551b1290cfcef18c56f20462d72f688170100f",
+    "src/ingestion/open-data/mlb-historical-box.ts": "c496290ca63192f20a302126942302291a694e317925ba48dca94b99da260f4e",
+    "src/ingestion/open-data/mlb-play-completeness.ts": "afea48c02404e2ec0cda7d10fa29b1f3da7df93d2232288a9cc714395c21e35a",
+    "src/ingestion/open-data/mlb-role.ts": "d9d067ba17c03a8f33b04eaf911f462d3d545b596be8e38b446d999ca9a103da",
+    "src/ingestion/open-data/mlb-schedule-result.ts": "e7bc77979a066f001ae62bed7983d9d4cbbf257c8ddba99fa2096fbc13381e18",
+    "src/ingestion/open-data/nba-game-binding.ts": "c563f732d2b51f26fcf97b0ff557d6193d280e450955d4edb94f659e15832430",
+    "src/ingestion/open-data/nfl-schedule-result.ts": "6a481a563bbde5b365b871c124a629ba2493f864cd6e2ddcd98ae75a332b6661",
+    "src/ingestion/open-data/nhl-evidence.ts": "b1a0ef3f319a1490bb54d58d0229eed77714ed50082e2aad482bb84ff7e6f0b9",
+    "src/ingestion/open-data/nhl-faceoff-evidence.ts": "ad42e09aa46cb7da9e2e3d16d71cefa90d4865c826ad220355590598254a4ad4",
+    "src/ingestion/open-data/nhl-final-score.ts": "b20213f10f362000ad7dbf1b50f5ad58c9a6a751f347dde6c4cb89c64bb4e927",
+    "src/ingestion/open-data/nhl-goalie-decisions.ts": "ebe19a4763f174349d5aa45069ec2f1847c22531dd003d0742e93186dd3976da",
+    "src/ingestion/open-data/nhl-source-statistics.ts": "2cd67960646a4b73716efbe4f067bab49eb6a34c28fa88e9254c37682023767f",
+    "src/ingestion/open-data/normalization-queue.ts": "ece0a2203b37439e96d3d55618894a3fa72cb8cd54902d0983f21975b4f01136",
+    "src/ingestion/open-data/operations.ts": "119858788374b2b8f9d9e989b4dee102b661c927b8d99b273e89996a056202d7",
+    "src/ingestion/open-data/player-snapshots.ts": "4cb92d1e4b1f8d688766e3a21f884f738f78504a6a8bc4accdd9c41000b22122",
+    "src/ingestion/open-data/polars-assists.ts": "64cc874d32b9029dabb27e3eab4af05e05af5e6fb19b47ae87543ee645301f94",
+    "src/ingestion/open-data/project.ts": "1e37e0f958b9887a41cba969238a360b2bf93b16dd367956a8b43fdd72de12ab",
+    "src/ingestion/open-data/provenance.ts": "7e04ea5ac79c977fab5ca5cfbbb643594463d0e0e822fbbe053b5e37d6264040",
+    "src/ingestion/open-data/read.ts": "ece4c670f7e647e3c5af550a68f312a689282e22800643643eb0748acfb39be4",
+    "src/ingestion/open-data/recurring-competition.ts": "d089e50921eefa1e9a0d79ab7c87a3e554e33a29fe3af90d3ab15c62345f8c1f",
+    "src/ingestion/open-data/recurring-snapshots.ts": "bf5cf25c74e625e32ea0e5fd9814b41532f0d4c52e85d599340fa20b6d75954c",
+    "src/ingestion/open-data/registry.ts": "05b13865b23fabb8c6e15215e9419ea76336dafd58d3c892442236607c010066",
+    "src/ingestion/open-data/scheduler.ts": "ff2afaded7dc6ab4bca01b4322442c4ebf4b7307ef8277d6ba74d681704ccb3b",
+    "src/ingestion/open-data/sources.ts": "2048176d76e2cdf0b84b9ede50bf6b768c0bc28666f3ee0a9c4dfd020088d3ef",
+    "src/ingestion/open-data/state-observations.ts": "26dfe8ac9ea3103440b6f59608e4d4ca49b8f96c1c0bc606842b214ced329028",
+    "src/ingestion/open-data/storage.ts": "e2b9a793366eb48725e312f7c366ef74ad311bfbaecef5c408992f2d081e7162",
+    "src/ingestion/request-budget.ts": "2ca620d11300a234117ab06a0c02363cd21b866b35aa6ffb46a0c543e60dd38f",
+    "src/workers/historical-acquisition-inventory.ts": "3e423fb74efc5480e9419bb77246639e11e44403f7a5c153bd7f006b50153364",
+    "src/workers/historical-acquisition.ts": "65358a8a5e1ef72c6a0ad4369f2995fc1ea744849e035760829f9382298e4308",
+    "docs/automation/MAINTENANCE_BATCH.json": "189deb2a54b0dad872069d11aceacbf8e3a6873cae8342f809ca645f8123b18b",
+    "docs/product/CONTROL_CENTER_USABILITY_SPEC.md": "854be213e064c7c3fe999a11bfc947bb76d6d0c1bd51fe65e058c4575f40fa8c"
+  },
+  "parentGrants": [
+    {
+      "taskId": "AUTO-CONTEXT-001",
+      "fingerprint": "fe83265cf78d8d7327c3be2eb9499c3f4b8194d3c05a4e26a6789df350fa4a14",
+      "development": null
+    },
+    {
+      "taskId": "M62-STARTERS-001",
+      "fingerprint": "40c5ad7a072b45558704a7b2976fe10257c47b949533e3d0ed8e0666b79db6d5",
+      "development": null
+    },
+    {
+      "taskId": "M61-INVENTORY-002",
+      "fingerprint": "d4bf5cff7ee0522816f7b75a766ab20cb90b78d9356dab5b116a51db1df3ee48",
+      "development": {
+        "writable_paths": [
+          "scripts/historical_tasks/inventory.py",
+          "tests/historical_tasks/test_inventory.py"
+        ],
+        "datasets": [
+          {
+            "path": "data/simulation/historical_v1/NFL/2023/records.parquet",
+            "sha256": "afd0bad021c165662dde1edcb80b64030c85a0e7b7b17689ff0721ebd9132749"
+          },
+          {
+            "path": "data/simulation/historical_v1/MLB/2023/records.parquet",
+            "sha256": "3080ece0a09d875fdd4c80662ecd03cc7fc7f4b2f8a5215d6896675dac41b881"
+          },
+          {
+            "path": "data/simulation/historical_v1/NBA/2023/records.parquet",
+            "sha256": "9260fa25cce6ea21cc346cfd6ebd5e7f02274e707df07c465ed4761862587f82"
+          },
+          {
+            "path": "data/simulation/historical_v1/NHL/2023/records.parquet",
+            "sha256": "e69a993ca10c9214a5916990ab0522cfac381fd64bcc1dca75bee40fd622ff21"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/historical_tasks/test_inventory.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "M61-COMPLETION-003",
+      "fingerprint": "ebf5a5d275670c003ab0dba09e7e9090ecd285e07f2c905d6d9deedf553cabde",
+      "development": {
+        "writable_paths": [
+          "scripts/historical_tasks/completion.py",
+          "tests/historical_tasks/test_completion.py"
+        ],
+        "datasets": [
+          {
+            "path": "data/simulation/historical_v1/NFL/2023/records.parquet",
+            "sha256": "afd0bad021c165662dde1edcb80b64030c85a0e7b7b17689ff0721ebd9132749"
+          },
+          {
+            "path": "data/simulation/historical_v1/MLB/2023/records.parquet",
+            "sha256": "3080ece0a09d875fdd4c80662ecd03cc7fc7f4b2f8a5215d6896675dac41b881"
+          },
+          {
+            "path": "data/simulation/historical_v1/NBA/2023/records.parquet",
+            "sha256": "9260fa25cce6ea21cc346cfd6ebd5e7f02274e707df07c465ed4761862587f82"
+          },
+          {
+            "path": "data/simulation/historical_v1/NHL/2023/records.parquet",
+            "sha256": "e69a993ca10c9214a5916990ab0522cfac381fd64bcc1dca75bee40fd622ff21"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/historical_tasks/test_completion.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "M62-PARTICIPATION-004",
+      "fingerprint": "1e2a544a3d9cf6a49fd755a94e9148d449dac0e865d09588f06348a07b7143bf",
+      "development": {
+        "writable_paths": [
+          "scripts/historical_tasks/participation.py",
+          "tests/historical_tasks/test_participation.py"
+        ],
+        "datasets": [
+          {
+            "path": "data/simulation/historical_v1/NFL/2023/records.parquet",
+            "sha256": "afd0bad021c165662dde1edcb80b64030c85a0e7b7b17689ff0721ebd9132749"
+          },
+          {
+            "path": "data/simulation/historical_v1/MLB/2023/records.parquet",
+            "sha256": "3080ece0a09d875fdd4c80662ecd03cc7fc7f4b2f8a5215d6896675dac41b881"
+          },
+          {
+            "path": "data/simulation/historical_v1/NBA/2023/records.parquet",
+            "sha256": "9260fa25cce6ea21cc346cfd6ebd5e7f02274e707df07c465ed4761862587f82"
+          },
+          {
+            "path": "data/simulation/historical_v1/NHL/2023/records.parquet",
+            "sha256": "e69a993ca10c9214a5916990ab0522cfac381fd64bcc1dca75bee40fd622ff21"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/historical_tasks/test_participation.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "M62-NHL-STATS-005",
+      "fingerprint": "a9fb0495a4939de4727b824d0970cddd928eecc6daa911147284c660cbbcb267",
+      "development": {
+        "writable_paths": [
+          "scripts/historical_tasks/nhl_shutouts.py",
+          "tests/historical_tasks/test_nhl_shutouts.py"
+        ],
+        "datasets": [
+          {
+            "path": "data/simulation/historical_v1/NFL/2023/records.parquet",
+            "sha256": "afd0bad021c165662dde1edcb80b64030c85a0e7b7b17689ff0721ebd9132749"
+          },
+          {
+            "path": "data/simulation/historical_v1/MLB/2023/records.parquet",
+            "sha256": "3080ece0a09d875fdd4c80662ecd03cc7fc7f4b2f8a5215d6896675dac41b881"
+          },
+          {
+            "path": "data/simulation/historical_v1/NBA/2023/records.parquet",
+            "sha256": "9260fa25cce6ea21cc346cfd6ebd5e7f02274e707df07c465ed4761862587f82"
+          },
+          {
+            "path": "data/simulation/historical_v1/NHL/2023/records.parquet",
+            "sha256": "e69a993ca10c9214a5916990ab0522cfac381fd64bcc1dca75bee40fd622ff21"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/historical_tasks/test_nhl_shutouts.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "M61-ACCEPT-006",
+      "fingerprint": "bec3f093e57cd7ebadd19fefd0e66e41c458bc73b6cfc91c6faf03a9ef45e41a",
+      "development": null
+    },
+    {
+      "taskId": "M63-BASELINE-007",
+      "fingerprint": "500e0110e36f7b2fc2991875c6e0f3b5a518c6a2af342e692839c6dcf5c6048a",
+      "development": null
+    },
+    {
+      "taskId": "M63-ACCEPT-008",
+      "fingerprint": "bbc2908cfb3d00f6538bd8b6a1520df4cfa668aa988a3606829785f826f161b8",
+      "development": null
+    },
+    {
+      "taskId": "AUTO-UNATTENDED-009",
+      "fingerprint": "585f6a89620872603a48a2c6a895ef5d240f43de85fece7e33b8627d4e8c2ad4",
+      "development": null
+    },
+    {
+      "taskId": "CONTROL-CENTER-DEMO-001",
+      "fingerprint": "0ba35e351bae2e3429efbcf0938b6ab56501261d3e9459f60b13da9ac332500a",
+      "development": null
+    },
+    {
+      "taskId": "DEV-DEMO-001",
+      "fingerprint": "1c219a9eddf38af74615f7838886045d6a79536d271dad338c78d6d83aea1c72",
+      "development": {
+        "writable_paths": [
+          "scripts/tooling/elapsed_duration.py",
+          "tests/tooling/test_elapsed_duration.py"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/tooling/test_elapsed_duration.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "DEV-DEMO-002",
+      "fingerprint": "e36208540306abfa0fb2ab74ab716a4aeee748c24f372cc3c253ff76586b9f38",
+      "development": {
+        "writable_paths": [
+          "scripts/tooling/checkpoint_label.py",
+          "tests/tooling/test_checkpoint_label.py"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/tooling/test_checkpoint_label.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-A11Y-004",
+      "fingerprint": "49df65871d013a625387fb3e214e86a57631babe8c6fff72040ba9b2fff93428",
+      "development": null
+    },
+    {
+      "taskId": "APP-AUTH-005",
+      "fingerprint": "62f6007b430f48c3c058b56f49f42b5ffce44ca6bd03f6cb5d9b68f1e9298bf2",
+      "development": {
+        "writable_paths": [
+          "src/lib/auth.ts",
+          "tests/unit/auth-reset.test.ts",
+          "tests/unit/auth-validation.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-reset.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/auth-validation.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-COMP-006",
+      "fingerprint": "1cd677a2a711c60eb152d6e79891a6eb722c99d6db82ee1a97da387e5ceb09ab",
+      "development": {
+        "writable_paths": [
+          "src/server/competition.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-LOCK-007",
+      "fingerprint": "ae25afd32f658a52d92aa9ce1d5dae6d1fd244a0cdd13a816cf1e2072bfdebda",
+      "development": {
+        "writable_paths": [
+          "src/ingestion/operational-game-events.ts",
+          "tests/unit/operational-game-events.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/operational-game-events.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-FIN-008",
+      "fingerprint": "503ce00df06e8851a20fd52d9ad61b6d95e674c1c0402aaff8cddeaac8c5cb4f",
+      "development": {
+        "writable_paths": [
+          "src/server/finance.ts",
+          "src/server/faab.ts",
+          "src/finance/rules.ts",
+          "tests/unit/finance-transactions.test.ts",
+          "tests/unit/finance.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance-transactions.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/finance.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-PERF-009",
+      "fingerprint": "edef58f8121392282ac127b9c2f0fac7bc96681ea40ae98cd574056b31bbd42c",
+      "development": null
+    },
+    {
+      "taskId": "APP-ACCESS-010",
+      "fingerprint": "e3ed66f51a7dff43da82b8652bb364fd59887e6fa4fdd94e338b6a7023138ee9",
+      "development": null
+    },
+    {
+      "taskId": "APP-STATE-011",
+      "fingerprint": "819eb1d58ad87d298d31a4781429545926f028ce848f2ecde189992a0d86c455",
+      "development": {
+        "writable_paths": [
+          "src/server/player-statistics.ts",
+          "src/server/player-browser.ts",
+          "src/positions/current-position-status.ts",
+          "tests/unit/player-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/player-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-DRAFT-012",
+      "fingerprint": "c607e39bfe178fed304d5c00212be8b0dfe0afdfeb3c581e00334a4a98d750b8",
+      "development": null
+    },
+    {
+      "taskId": "APP-MOBILE-013",
+      "fingerprint": "5ace0a4a36a3c1bf80a69cee0113c630102e5d04d482ffebc2da730ebcfa3c8d",
+      "development": null
+    },
+    {
+      "taskId": "APP-LEAGUE-014",
+      "fingerprint": "ebba4b7a005fd9cba3a40e4958098929384959a8d342d1a2669341346b978f6b",
+      "development": null
+    },
+    {
+      "taskId": "APP-SETTINGS-015",
+      "fingerprint": "fbdb66582ddfd858cf7f6e7f9604792a086c8b50edb08e0371a43a9ac8306b52",
+      "development": null
+    },
+    {
+      "taskId": "APP-ONBOARD-016",
+      "fingerprint": "63b212aa09b607191553a32e6a5015ae6844d935877f5d087c61f2f455c11459",
+      "development": {
+        "writable_paths": [
+          "docs/M4_ACCEPTANCE_GUIDE.md",
+          "docs/product/onboarding-checklist.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_onboarding.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "TRACE-017",
+      "fingerprint": "83a65bf5e8ed159ff8db350ec3e6c77ea3747eab9960a415318237b7b5cf4ce5",
+      "development": {
+        "writable_paths": [
+          "docs/product/requirements.json",
+          "scripts/product_catalogue/reconcile.py",
+          "reports/product-clause-assertions.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_traceability.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "M6-TIME-018",
+      "fingerprint": "614f3b1037cb75493d869835b88b64b447dfb59879b4ce7604fcb645f9fab379",
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-review.md",
+          "reports/product-nfl-clock-review.json"
+        ],
+        "datasets": [
+          {
+            "path": "data/provider_previews/objects/ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d",
+            "sha256": "ab6f14df1fc22df403a57a9dabe6a58b464d0bb5969152e3a3758782f9f56a8d"
+          },
+          {
+            "path": "data/historical_evidence/proposals/completion-targets.json",
+            "sha256": "30b9ff119aa23e167dc2e0413a7937d012813b327fe75164e71ce974686954d9"
+          },
+          {
+            "path": "data/simulation/evidence_closure_v1/game_reconciliation.jsonl",
+            "sha256": "ae4d3836ef16b9f9e83ee52bc681021d2e8e8f5295fe093752fd965c2b2c7042"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_nfl_clock_review.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "M6-SOURCE-019",
+      "fingerprint": "f6d9695851876949c5ecc65dbb7fd18ee13691ba3683d2150ba1bc37c5d08efc",
+      "development": {
+        "writable_paths": [
+          "docs/product/historical-source-proposals.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_source_proposal.py"
+          }
+        ],
+        "budget_kind": "research",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "RELEASE-020",
+      "fingerprint": "8ba84b0f6303296aefbd1f9354799e501bbf26cae69da5196ea0aa771c73cc16",
+      "development": {
+        "writable_paths": [
+          "docs/product/manual-acceptance.md",
+          "docs/product/release-acceptance-packet.json"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "python_unittest",
+            "path": "tests/maintenance/test_release_packet.py"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 300,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-FEATURE-021",
+      "fingerprint": "e61986e69615a4e987b1ebd065414a5e09cc98c81dfcb60cab0637619d1ce669",
+      "development": {
+        "writable_paths": [
+          "src/server/draft.ts",
+          "src/server/draft-plans.ts",
+          "src/server/draft-corrections.ts",
+          "src/server/league.ts",
+          "src/server/league-administration.ts",
+          "src/components/draft-configuration.tsx",
+          "src/components/draft-queue.tsx",
+          "src/components/invite-link-form.tsx",
+          "tests/unit/simulation-draft.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/simulation-draft.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-FEATURE-022",
+      "fingerprint": "12b184c7a303235ce3ac273c34d2ee2e3fbcda63a447ea00237b1ce502d4282d",
+      "development": {
+        "writable_paths": [
+          "src/server/rosters.ts",
+          "src/server/waivers.ts",
+          "src/server/trades.ts",
+          "src/server/advanced-trades.ts",
+          "src/server/positions.ts",
+          "src/rosters/compliance.ts",
+          "src/components/roster-position-editor.tsx",
+          "src/components/acquisition-flow.tsx",
+          "src/components/advanced-trade-builder.tsx",
+          "tests/unit/roster-compliance.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/roster-compliance.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-FEATURE-023",
+      "fingerprint": "4c607041de0eadda95827ec70a4add53a1ff4c225d45ad1d2b354cecd0a985d8",
+      "development": {
+        "writable_paths": [
+          "src/server/operational-lineup-lock.ts",
+          "src/server/game-lock-review.ts",
+          "src/server/competition.ts",
+          "src/server/sport-offseason.ts",
+          "src/server/lineup-snapshots.ts",
+          "tests/unit/competition.test.ts",
+          "tests/unit/competition-operations.test.ts",
+          "tests/unit/season-date-policy.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/competition-operations.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/season-date-policy.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-FEATURE-024",
+      "fingerprint": "2324cc9105e4078b22984046cc696ae282615970b280329bca0edc31ea4d9265",
+      "development": {
+        "writable_paths": [
+          "src/app/globals.css",
+          "src/app/leagues/new/page.tsx",
+          "src/components/league-nav.tsx",
+          "src/components/invite-link-form.tsx",
+          "src/components/draft-configuration.tsx",
+          "src/components/roster-position-editor.tsx",
+          "src/components/trade-builder.tsx",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-FEATURE-025",
+      "fingerprint": "4a78bf32e0e84c1cae770c119d167a8c5b91897d61a3936e06007ca37e52eae1",
+      "development": null
+    },
+    {
+      "taskId": "APP-BATCH-A1-001",
+      "fingerprint": "b51e4750d758f2e0135891807a07de6745d098206af171b1c81f8e2e8aeb7643",
+      "development": {
+        "writable_paths": [
+          "src/server/current-player-evidence.ts",
+          "src/server/professional-calendar.ts",
+          "src/server/scheduling.ts",
+          "src/server/draft.ts",
+          "src/server/draft-plans.ts",
+          "tests/unit/current-player-evidence.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/current-player-evidence.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-BATCH-A2-002",
+      "fingerprint": "459c847507fdff28788d440855267cabecd079c4bc0eec172a90e67368290177",
+      "development": null
+    },
+    {
+      "taskId": "APP-BATCH-B1-003",
+      "fingerprint": "7d3e92c0d21df5cf9cf6986f2b6fd0cff3a7726893fc9e083ddd5fddc772958d",
+      "development": {
+        "writable_paths": [
+          "src/app/leagues/[id]/settings/page.tsx",
+          "src/components/dashboard-header.tsx",
+          "src/app/dashboard/page.tsx",
+          "src/server/dashboard.ts",
+          "src/scheduling/season-display.ts",
+          "src/app/globals.css",
+          "tests/unit/season-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/season-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-BATCH-B2-004",
+      "fingerprint": "b340b330b0223b126ae0bae39f3769d605cddfe275743760e30604304cb88bb2",
+      "development": {
+        "writable_paths": [
+          "src/server/league-administration.ts",
+          "src/app/actions/leagues.ts",
+          "src/app/leagues/[id]/settings/page.tsx",
+          "src/components/delete-league-form.tsx",
+          "tests/unit/league-deletion.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/league-deletion.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-BATCH-C-005",
+      "fingerprint": "a50d4f00f3bf0cf63703fa61644b5f83df4ecb01e569117df10e26b98484d3ac",
+      "development": {
+        "writable_paths": [
+          "src/app/leagues/[id]/draft/page.tsx",
+          "src/app/leagues/[id]/draft/room/page.tsx",
+          "src/app/leagues/[id]/page.tsx",
+          "src/components/draft-configuration.tsx",
+          "src/components/draft-queue.tsx",
+          "src/app/globals.css",
+          "tests/unit/draft-room.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/draft-room.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "taskId": "APP-BATCH-D-006",
+      "fingerprint": "db3c79e02b550a440f1f645e6eba0165a0bcb88571f209426c6780cc60e32b08",
+      "development": null
+    }
+  ],
+  "scheduler": {
+    "label": "com.fantasyevolution.development",
+    "path": ".automation/launchd/persistent/com.fantasyevolution.development.plist",
+    "sha256": "bf8545279c524aafec75a8ad600aa19553080a0e21cf32daf2337e2accf8c2e9"
+  },
+  "preservesPreviousApproval": "DEV-ACTIVATION-001",
+  "approvalId": "DEV-PERSISTENT-010",
+  "preservesPreviousApprovals": [
+    "DEV-ACTIVATION-001",
+    "DEV-EXPANSION-001",
+    "DEV-MAINTENANCE-001",
+    "DEV-USABILITY-001"
+  ],
+  "previousMaintenanceTarget": "e5a6c5f148b97d91f51ef3a30b03769f26fc5c750f33265135437793605779a5"
+}

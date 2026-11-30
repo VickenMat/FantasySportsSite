@@ -23,7 +23,9 @@ def persistent(approval_id):return bool(re.fullmatch(r'DEV-PERSISTENT-\d{3}',app
 FEATURE_FIRST_ID='DEV-PERSISTENT-007'
 RELIABILITY_ID='DEV-PERSISTENT-008'
 AGENTS_UI_ID='DEV-PERSISTENT-009'
+PRODUCT_BATCH_ID='DEV-PERSISTENT-010'
 FEATURE_FIRST_TASKS=['APP-FEATURE-021','APP-FEATURE-022','APP-FEATURE-023','APP-FEATURE-024','APP-FEATURE-025']
+PRODUCT_BATCH_TASKS=['APP-BATCH-A1-001','APP-BATCH-A2-002','APP-BATCH-B1-003','APP-BATCH-B2-004','APP-BATCH-C-005','APP-BATCH-D-006']
 
 def assert_feature_first_grants(engine,previous,proposed):
  old=previous['parentGrants'];new=proposed['parentGrants']
@@ -41,6 +43,24 @@ def assert_feature_first_grants(engine,previous,proposed):
  hold=tasks[FEATURE_FIRST_TASKS[-1]]
  if hold['status']!='blocked' or hold['blocker_classification']!='TRUSTED_DB_BROWSER_EXECUTION_PROFILE_UNAVAILABLE' or hold.get('development') is not None:
   raise SafetyError('Trusted acceptance must remain a non-executable capability hold.')
+
+def assert_product_batch_grants(engine,previous,proposed):
+ old=previous['parentGrants'];new=proposed['parentGrants']
+ if new[:len(old)]!=old or [row['taskId'] for row in new[len(old):]]!=PRODUCT_BATCH_TASKS:
+  raise SafetyError('Product batch successor may only append the exact six reviewed tasks; prior grants must remain unchanged.')
+ from development import validate_development
+ grants=read_json(engine.owner_root/'docs/automation/DEVELOPMENT_TASKS.json',{}).get('tasks',{})
+ tasks={task['id']:task for task in engine.queue()['tasks']}
+ for task_id in [PRODUCT_BATCH_TASKS[i] for i in (0,2,3,4)]:
+  task=tasks[task_id];development=validate_development(task['development'])
+  if task['milestone']!='MAINTENANCE' or task['status']!='ready' or task['execution_kind']!='writable_implementation' or task['assigned_role']!='software_engineer' or task['authorization_scope']!={'actions':['read_files','implement','run_tests','git_commit','git_push'],'target_fingerprint':None,'approval_id':None} or development['datasets'] or development['model_seconds']>900 or development['test_seconds']>600 or not development['push']:
+   raise SafetyError('Product batch executable task exceeds the bounded local application profile.')
+  if grants.get(task_id)!={'task_fingerprint':task_fingerprint(task),'development':development}:
+   raise SafetyError('Product batch executable task lacks its exact owner-maintained development grant.')
+ for task_id,classification in [(PRODUCT_BATCH_TASKS[1],'TRUSTED_DB_BROWSER_PERFORMANCE_PROFILE_UNAVAILABLE'),(PRODUCT_BATCH_TASKS[5],'TRADE_VALUATION_METHODOLOGY_DECISION_REQUIRED')]:
+  task=tasks[task_id]
+  if task['status']!='blocked' or task['blocker_classification']!=classification or task.get('development') is not None or task_id in grants:
+   raise SafetyError('Product batch capability and methodology holds must remain non-executable.')
 
 
 def task(engine,approval_id=APPROVAL_ID):
@@ -76,11 +96,17 @@ def candidate(engine,approval_id=APPROVAL_ID):
    if value.get(field)!=baseline:raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
   if approval_id==FEATURE_FIRST_ID:
    assert_feature_first_grants(engine,approved,value)
+  elif approval_id==PRODUCT_BATCH_ID:
+   predecessor=next((a for a in engine.approvals()['approvals'] if a['id']==AGENTS_UI_ID and a['status']=='approved'),None)
+   baseline=read_json(engine.owner_root/review(AGENTS_UI_ID)['manifest'],{})
+   if not predecessor or fingerprint(baseline)!=predecessor['target_fingerprint']:raise SafetyError('The approved Agents-page predecessor must remain exact.')
+   assert_product_batch_grants(engine,baseline,value)
   elif persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>7:
-   feature=next((a for a in engine.approvals()['approvals'] if a['id']==FEATURE_FIRST_ID and a['status']=='approved'),None)
-   baseline=read_json(engine.owner_root/review(FEATURE_FIRST_ID)['manifest'],{})
-   if not feature or fingerprint(baseline)!=feature['target_fingerprint'] or value.get('parentGrants')!=baseline.get('parentGrants'):
-    raise SafetyError('The approved feature-first grants changed; a separate expanded review is required.')
+   grants_id=PRODUCT_BATCH_ID if int(approval_id.rsplit('-',1)[1])>10 else FEATURE_FIRST_ID
+   grants_approval=next((a for a in engine.approvals()['approvals'] if a['id']==grants_id and a['status']=='approved'),None)
+   baseline=read_json(engine.owner_root/review(grants_id)['manifest'],{})
+   if not grants_approval or fingerprint(baseline)!=grants_approval['target_fingerprint'] or value.get('parentGrants')!=baseline.get('parentGrants'):
+    raise SafetyError('The approved standing task grants changed; a separate expanded review is required.')
   elif value.get('parentGrants')!=approved.get('parentGrants'):
    raise SafetyError('Interface continuation cannot change maintenance parentGrants.')
   if value['files'].get('docs/automation/MAINTENANCE_BATCH.json')!=approved['files'].get('docs/automation/MAINTENANCE_BATCH.json'):raise SafetyError('Interface continuation cannot change the approved maintenance batch.')
@@ -165,6 +191,14 @@ def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
     a['why_approval_required']='Bound owner interface and exact review-generator sources changed; the prior standing target cannot authorize these source bytes.'
     a['affected_resources']=['Control Center Agents page','Standing successor review generator','Unchanged feature-first task grants and 64 rolling reservations']
     a['expected_consequences']='After an exact owner decision and separate Resume Development, existing eligible tasks may continue under the same limits. This preparation starts no model.'
+   if approval_id==PRODUCT_BATCH_ID:
+    t['title']='Review the product feature batch and local capacity repair'
+    t['description']='Exact review of FE-001 through FE-009 intake, four bounded application tasks, two non-executable holds, and the current persistent local-limit lookup repair. Preserve the approved 64 rolling reservations, historical grants, scheduler, counters, owner pause and $0 additional spending. Preparation does not approve or resume.'
+    t['acceptance_criteria']=['Exact authenticated owner review of changed bound sources and six appended task records','Only four exact application worktree grants; performance and trade methodology remain holds','Approved 64-reservation limit, prior grants, counters and scheduler remain unchanged']
+    a['exact_proposed_action']='Authorize Product Feature Batch 001 and the narrow local 64-reservation lookup repair under the existing standing development policy.'
+    a['why_approval_required']='New exact application file/check grants and protected controller sources change the authorized target; the approved predecessor cannot authorize their new bytes.'
+    a['affected_resources']=['Four bounded application tasks','Two non-executable capability/methodology holds','Current persistent authorization limit lookup','Unchanged owned scheduler and 64 rolling local reservations']
+    a['expected_consequences']='After an exact owner decision and separate Resume Development, eligible work may be admitted under existing provider and $0 spending limits. No counter resets or models start from preparation.'
   atomic_json(engine.queue_path,queue)
   old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})

@@ -134,6 +134,9 @@ def prepare_reauthorization(engine,payload,persist_owner=False):
  if new_id=='DEV-PERSISTENT-007':
   from maintenance_activation import assert_feature_first_grants
   assert_feature_first_grants(engine,previous,proposed)
+ elif new_id=='DEV-PERSISTENT-010':
+  from maintenance_activation import assert_product_batch_grants
+  assert_product_batch_grants(engine,previous,proposed)
  elif previous.get('parentGrants')!=proposed.get('parentGrants'):
   raise SafetyError('Standing task grants changed; a separate expanded review is required.')
  if {k:v for k,v in previous['scheduler'].items() if k!='path'}!={k:v for k,v in proposed['scheduler'].items() if k!='path'}:raise SafetyError('Scheduler authority changed; a separate review is required.')

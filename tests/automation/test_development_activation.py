@@ -107,6 +107,17 @@ class DevelopmentActivationTests(unittest.TestCase):
         self.assertFalse(plist['RunAtLoad'])
         self.assertEqual(plist['StartInterval'], 900)
 
+    def test_current_exact_persistent_successor_retains_approved_local_limit(self):
+        from development import authorized_model_limit, safe_output
+        self.assertEqual(safe_output('src/app/leagues/[id]/settings/page.tsx'), 'src/app/leagues/[id]/settings/page.tsx')
+        with self.assertRaises(SafetyError):safe_output('src/app/leagues/[slug]/settings/page.tsx')
+        atomic_json(self.engine.runtime / 'standing-activation.json', {'approval_id': 'DEV-PERSISTENT-009'})
+        with mock.patch('maintenance_activation.verify_armed', return_value={'configuration': {'daily_model_launch_limit': 64}}) as verified:
+            self.assertEqual(authorized_model_limit(self.engine), 64)
+            verified.assert_called_once_with(self.engine, 'DEV-PERSISTENT-009')
+        with mock.patch('maintenance_activation.verify_armed', side_effect=SafetyError('stale source')):
+            self.assertEqual(authorized_model_limit(self.engine), 16)
+
     def test_old_readonly_approval_and_pending_development_cannot_arm(self):
         self.prepare()
         with self.assertRaises(SafetyError):

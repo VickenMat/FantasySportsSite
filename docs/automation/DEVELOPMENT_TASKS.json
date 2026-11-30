@@ -550,6 +550,118 @@
         "test_seconds": 600,
         "push": true
       }
+    },
+    "APP-BATCH-A1-001": {
+      "task_fingerprint": "b51e4750d758f2e0135891807a07de6745d098206af171b1c81f8e2e8aeb7643",
+      "development": {
+        "writable_paths": [
+          "src/server/current-player-evidence.ts",
+          "src/server/professional-calendar.ts",
+          "src/server/scheduling.ts",
+          "src/server/draft.ts",
+          "src/server/draft-plans.ts",
+          "tests/unit/current-player-evidence.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/current-player-evidence.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    "APP-BATCH-B1-003": {
+      "task_fingerprint": "7d3e92c0d21df5cf9cf6986f2b6fd0cff3a7726893fc9e083ddd5fddc772958d",
+      "development": {
+        "writable_paths": [
+          "src/app/leagues/[id]/settings/page.tsx",
+          "src/components/dashboard-header.tsx",
+          "src/app/dashboard/page.tsx",
+          "src/server/dashboard.ts",
+          "src/scheduling/season-display.ts",
+          "src/app/globals.css",
+          "tests/unit/season-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/season-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    "APP-BATCH-B2-004": {
+      "task_fingerprint": "b340b330b0223b126ae0bae39f3769d605cddfe275743760e30604304cb88bb2",
+      "development": {
+        "writable_paths": [
+          "src/server/league-administration.ts",
+          "src/app/actions/leagues.ts",
+          "src/app/leagues/[id]/settings/page.tsx",
+          "src/components/delete-league-form.tsx",
+          "tests/unit/league-deletion.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/league-deletion.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    "APP-BATCH-C-005": {
+      "task_fingerprint": "a50d4f00f3bf0cf63703fa61644b5f83df4ecb01e569117df10e26b98484d3ac",
+      "development": {
+        "writable_paths": [
+          "src/app/leagues/[id]/draft/page.tsx",
+          "src/app/leagues/[id]/draft/room/page.tsx",
+          "src/app/leagues/[id]/page.tsx",
+          "src/components/draft-configuration.tsx",
+          "src/components/draft-queue.tsx",
+          "src/app/globals.css",
+          "tests/unit/draft-room.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/draft-room.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
     }
   }
 }

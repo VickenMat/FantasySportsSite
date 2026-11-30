@@ -115,7 +115,7 @@
     },
     {
       "id": "M6",
-      "title": "Multi-season time-safe draft/waiver/daily lineup simulator, 2016\u20132025 validation, cross-sport optimizer, admin charts and reproducibility.",
+      "title": "Multi-season time-safe draft/waiver/daily lineup simulator, 2016–2025 validation, cross-sport optimizer, admin charts and reproducibility.",
       "status": "PARTIAL_ORIGINAL_ACCEPTANCE",
       "source": {
         "path": "fantasy_evolution_codex_v9_website_md/15_IMPLEMENTATION_MILESTONES.md",
@@ -260,7 +260,7 @@
       "tests": [
         "tests/unit/m61-methodology.test.ts"
       ],
-      "acceptanceNote": "D1\u2013D6 approved;0 acceptedfour-sport cohorts; no officialbaseline."
+      "acceptanceNote": "D1–D6 approved;0 acceptedfour-sport cohorts; no officialbaseline."
     },
     {
       "id": "FEATURE-OPERATIONS",
@@ -533,7 +533,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -730,7 +730,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -988,7 +988,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -1203,7 +1203,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -1446,7 +1446,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -1597,7 +1597,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -1748,7 +1748,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -1949,7 +1949,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -2129,7 +2129,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -2259,7 +2259,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -2378,7 +2378,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -2529,7 +2529,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -2642,7 +2642,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -2846,7 +2846,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates.",
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates.",
           "Running the full catalogue validator additionally needs all exact listed retained-data grants and its report output path; until reviewed it is a trusted-owner verification command, not an admitted specialist check."
         ],
         "readOnlyDatasetsProposed": [
@@ -3065,7 +3065,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates.",
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates.",
           "The retained dataset fingerprints are exact proposals only; current parent grants do not automatically include them."
         ],
         "readOnlyDatasetsProposed": [
@@ -3221,7 +3221,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -3349,7 +3349,7 @@
           "Confirm exact changed files and explicit file-creation entries.",
           "Bind an exact approved parent/file/data/check/budget grant before admission.",
           "Use only the disposable test database for any trusted integration/browser phase; no agent database access is added.",
-          "Preserve fixed V9, D1\u2013D6, existing data, owner pause and all restricted gates."
+          "Preserve fixed V9, D1–D6, existing data, owner pause and all restricted gates."
         ],
         "readOnlyDatasetsProposed": [],
         "currentControllerOutputPathsSupported": true,
@@ -3378,6 +3378,291 @@
         "status": "APPROVED_PRODUCT_WORK",
         "reference": "docs/product/MAINTENANCE_AUTHORIZATION.md"
       }
+    },
+    {
+      "id": "FE-001",
+      "title": "Fix Schedule Draft parameter-limit error",
+      "priority": 0,
+      "type": "BUG",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-A1-001",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Reproduce the exact oversized query with a realistically large inventory.",
+        "Preserve complete ordered results, current eligibility and professional-data rules.",
+        "Scheduling succeeds across NFL, NBA, MLB and NHL."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-002",
+      "title": "Measure and improve website responsiveness",
+      "priority": 1,
+      "type": "PERFORMANCE",
+      "status": "OWNER_REQUESTED_CAPABILITY_OR_METHODOLOGY_HOLD",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-A2-002",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Record representative navigation, server, database, render and bundle baselines.",
+        "Implement only improvements supported by query and render evidence.",
+        "Repeat the measurements and preserve account-private cache isolation."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": false,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-005",
+      "title": "Organize league settings into six clear groups",
+      "priority": 2,
+      "type": "REDESIGN",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-B1-003",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "General, Rosters, Scoring, Draft, Transactions and Competition contain every existing setting.",
+        "Save behavior and gameplay rules remain unchanged.",
+        "Keyboard and mobile layouts are observed."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-008",
+      "title": "Show the username in account navigation",
+      "priority": 2,
+      "type": "FEATURE",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-B1-003",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Authenticated username replaces the generic Account label.",
+        "Account settings and sign-out remain reachable.",
+        "Long names and mobile widths do not break navigation."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-009",
+      "title": "Show source-backed sport season spans",
+      "priority": 2,
+      "type": "FEATURE",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-B1-003",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "NFL/NBA/NHL labels use actual season identity and calendar metadata.",
+        "MLB single-year seasons remain single-year.",
+        "Historical and upcoming season selection remains correct."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-006",
+      "title": "Add commissioner-only Delete League",
+      "priority": 3,
+      "type": "FEATURE",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [
+        "FE-005"
+      ],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-B2-004",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Exact league-name confirmation and server-side commissioner check are required.",
+        "Transaction-safe deletion touches only an isolated fixture league in tests.",
+        "Users, global players, professional data, scoring definitions and unrelated leagues remain intact."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-003",
+      "title": "Separate Draft Center from a dedicated Draft Room",
+      "priority": 4,
+      "type": "FEATURE",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [
+        "FE-001"
+      ],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-C-005",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Draft Center retains scheduling, configuration, order and history.",
+        "Dedicated room preserves timer, pool, queue, My Team, board and results.",
+        "Direct link, refresh, reconnect, authorization and persisted state work."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-004",
+      "title": "Finish custom draft-order controls",
+      "priority": 4,
+      "type": "FEATURE",
+      "status": "OWNER_REQUESTED_SCOPE_PENDING",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [
+        "FE-001"
+      ],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-C-005",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "Drag/drop and keyboard ordering show positions and saved/unsaved state.",
+        "Randomize, reset, undo and snake-round preview work.",
+        "Missing/duplicate validation and commissioner-only persistence remain enforced."
+      ],
+      "ownerAction": "No individual small-change approval; execute only after the consolidated exact successor and supported capability gates.",
+      "executionNeeded": true,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
+    },
+    {
+      "id": "FE-007",
+      "title": "Add an evidence-led cross-sport trade evaluator",
+      "priority": 5,
+      "type": "METHODOLOGY_HOLD",
+      "status": "OWNER_REQUESTED_CAPABILITY_OR_METHODOLOGY_HOLD",
+      "milestone": "EXISTING_APPROVED_APPLICATION_MAINTENANCE",
+      "rationale": "Direct owner request in Product Feature Batch 001; reconcile against existing behavior before changing code.",
+      "dependencies": [],
+      "effortHours": {
+        "low": null,
+        "high": null,
+        "confidence": "NOT_ESTIMATED"
+      },
+      "proposedGrant": {
+        "taskId": "APP-BATCH-D-006",
+        "network": "DENIED",
+        "developmentDatabaseWrites": false,
+        "migrations": false,
+        "productionDeployment": false,
+        "requiresControllerReview": true
+      },
+      "acceptanceCriteria": [
+        "A single owner-reviewed valuation methodology precedes numeric estimates.",
+        "Player, pick, FAAB and salary assets are represented when applicable.",
+        "Estimated value is separate from transaction legality and unsupported evidence is explicit."
+      ],
+      "ownerAction": "One consolidated exact standing successor review; FE-007 additionally needs one valuation-methodology decision.",
+      "executionNeeded": false,
+      "source": "docs/product/PRODUCT_FEATURE_BATCH_001.md"
     }
   ],
   "investigations": [
@@ -3391,7 +3676,7 @@
     },
     {
       "id": "INV-SRC-NHL-SO-2024",
-      "title": "NHL 2023\u201324 explicit credited-shutout product inspection",
+      "title": "NHL 2023–24 explicit credited-shutout product inspection",
       "status": "METADATA_REVIEW_ONLY_NOT_EXECUTABLE",
       "sourceProposalId": "SRC-NHL-SO-2024",
       "dependencies": [],
@@ -3437,7 +3722,7 @@
     },
     {
       "id": "INV-SRC-NHL-INVENTORY-2024",
-      "title": "Hockey-Reference 2023\u201324 regular-season game-log metadata review",
+      "title": "Hockey-Reference 2023–24 regular-season game-log metadata review",
       "status": "METADATA_ACCESS_DENIED_NO_DATA_RETRIEVAL",
       "sourceProposalId": "SRC-NHL-INVENTORY-2024",
       "dependencies": [],
@@ -3653,7 +3938,7 @@
       "expectedCoverage": "Candidate2430 MLBinventory keys and subset7565 MLBassignments; no quantified successful match yet.",
       "remainingUnknowns": [
         "Exact2023 asset URL/hash/size not inspected",
-        "Retrosheet\u2194MLBAM ID bridge not verified",
+        "Retrosheet↔MLBAM ID bridge not verified",
         "Complete game coverage and zero-appearance category proof unknown",
         "Local dates do not resolve MLB3 missingUTCdays alone"
       ],
@@ -3678,7 +3963,7 @@
     },
     {
       "id": "SRC-NHL-SO-2024",
-      "title": "NHL 2023\u201324 explicit credited-shutout product inspection",
+      "title": "NHL 2023–24 explicit credited-shutout product inspection",
       "provider": "SportsDataverse",
       "season": 2023,
       "purpose": [
@@ -3835,7 +4120,7 @@
         "status": "RETAINED_CC_BY_4_0_SCOPE_ONLY"
       },
       "lineage": "ESPN-derived game rows, canonical NBA Stats inventory independently compared to ESPN V5.",
-      "expectedCoverage": "1 missinggame401585363;2501 unresolvedNBA assignments; terminalPDF95\u2013118 has no endclock.",
+      "expectedCoverage": "1 missinggame401585363;2501 unresolvedNBA assignments; terminalPDF95–118 has no endclock.",
       "remainingUnknowns": [
         "Truly terminal wallclock absent for exceptional game",
         "Crosswalk ambiguity/retraction and category completeness"
@@ -3859,7 +4144,7 @@
     },
     {
       "id": "SRC-NHL-INVENTORY-2024",
-      "title": "Hockey-Reference 2023\u201324 regular-season game-log metadata review",
+      "title": "Hockey-Reference 2023–24 regular-season game-log metadata review",
       "provider": "Sports Reference / Hockey-Reference",
       "season": 2023,
       "purpose": [

@@ -2033,6 +2033,329 @@
       "last_execution_time": null,
       "associated_commit": null,
       "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "APP-BATCH-A1-001",
+      "title": "FE-001 · Repair Schedule Draft observation query",
+      "description": "Reproduce the reported Prisma professionalDataObservation.findMany parameter-limit failure with a realistically large synthetic player/observation inventory. Identify the exact oversized query before changing it. Bound or move the read database-side while preserving complete ordered results, current eligibility, accepted professional evidence and four-sport scheduling behavior. Run deterministic dependency preflight before inference; no migration, provider or development database write.",
+      "milestone": "MAINTENANCE",
+      "priority": 0,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed implementation and exact test evidence",
+      "acceptance_criteria": [
+        "Exact oversized query and parameter growth demonstrated before repair.",
+        "Large-inventory regression preserves completeness, ordering and current eligibility.",
+        "NFL, NBA, MLB and NHL scheduling checks pass; trusted browser/database acceptance remains open."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/current-player-evidence.ts",
+          "src/server/professional-calendar.ts",
+          "src/server/scheduling.ts",
+          "src/server/draft.ts",
+          "src/server/draft-plans.ts",
+          "tests/unit/current-player-evidence.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/current-player-evidence.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-BATCH-A2-002",
+      "title": "FE-002 · Profile website responsiveness",
+      "description": "Measure representative navigation, server, query, render and bundle time before code optimization, then repeat the same measurements. Current managed profile cannot access trusted accounts, database timing or browser traces. This is a non-executable capability hold.",
+      "milestone": "MAINTENANCE",
+      "priority": 1,
+      "dependencies": [],
+      "assigned_role": "independent_reviewer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact owner decision or trusted capability evidence",
+      "acceptance_criteria": [
+        "Actual baseline and follow-up measurements use comparable pages and fixtures.",
+        "Any caching keeps private data isolated by account.",
+        "No unsupported speed claim or cosmetic-only completion."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRUSTED_DB_BROWSER_PERFORMANCE_PROFILE_UNAVAILABLE"
+    },
+    {
+      "id": "APP-BATCH-B1-003",
+      "title": "FE-005/008/009 · Settings, account navigation and season labels",
+      "description": "Group every current league setting under General, Rosters, Scoring, Draft, Transactions or Competition without changing save semantics. Show authenticated username instead of Account with long-name/mobile behavior. Show actual source-backed season spans for NFL/NBA/NHL while MLB remains single-year and historical/upcoming selection works. Read the installed Next.js guide before UI edits. Unit checks are managed; trusted keyboard/mobile browser acceptance remains separate.",
+      "milestone": "MAINTENANCE",
+      "priority": 3,
+      "dependencies": [],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed implementation and exact test evidence",
+      "acceptance_criteria": [
+        "All existing settings remain reachable with clear save behavior and unchanged gameplay.",
+        "Username, account settings and sign-out remain available at long-name/mobile widths.",
+        "Season labels follow actual metadata, including MLB single-year and historical/upcoming cases."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/app/leagues/[id]/settings/page.tsx",
+          "src/components/dashboard-header.tsx",
+          "src/app/dashboard/page.tsx",
+          "src/server/dashboard.ts",
+          "src/scheduling/season-display.ts",
+          "src/app/globals.css",
+          "tests/unit/season-display.test.ts",
+          "tests/unit/ui-refinements.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/season-display.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/ui-refinements.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-BATCH-B2-004",
+      "title": "FE-006 · Commissioner-only Delete League",
+      "description": "Add exact league-name confirmation in settings and server-side commissioner authorization. Implement transaction-safe deletion limited to that league. Never delete an existing owner league during development; synthetic unit checks and separately trusted isolated relational fixtures must verify unrelated accounts, global players, professional data and scoring definitions survive. Read installed Next.js guide before route edits.",
+      "milestone": "MAINTENANCE",
+      "priority": 4,
+      "dependencies": [
+        "APP-BATCH-B1-003"
+      ],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed implementation and exact test evidence",
+      "acceptance_criteria": [
+        "Unauthorized direct action attempts fail.",
+        "Confirmation identifies the exact league and consequences.",
+        "Isolated relational integrity acceptance precedes owner completion; no existing owner league is deleted."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/server/league-administration.ts",
+          "src/app/actions/leagues.ts",
+          "src/app/leagues/[id]/settings/page.tsx",
+          "src/components/delete-league-form.tsx",
+          "tests/unit/league-deletion.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/league-deletion.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-BATCH-C-005",
+      "title": "FE-003/004 · Dedicated Draft Room and custom order controls",
+      "description": "Separate Draft Center scheduling/configuration/history from the live Draft Room route. Preserve timer, player pool, queue, My Team, board, results, direct navigation, refresh, reconnect, authorization and persisted state. Add custom-order reset/undo, saved/unsaved feedback and snake-round preview while preserving drag/drop, keyboard controls, randomize, validation, commissioner rights and established draft rules. Read installed Next.js guide before route edits.",
+      "milestone": "MAINTENANCE",
+      "priority": 5,
+      "dependencies": [
+        "APP-BATCH-A1-001"
+      ],
+      "assigned_role": "software_engineer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "implement",
+          "run_tests",
+          "git_commit",
+          "git_push"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "writable_implementation",
+      "expected_deliverable": "Reviewed implementation and exact test evidence",
+      "acceptance_criteria": [
+        "Dedicated route preserves every live draft panel and persistent reconnect state.",
+        "Center retains configuration, order and history.",
+        "Accessible reordering, randomize, reset, undo and snake preview pass with missing/duplicate validation."
+      ],
+      "status": "ready",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": null,
+      "development": {
+        "writable_paths": [
+          "src/app/leagues/[id]/draft/page.tsx",
+          "src/app/leagues/[id]/draft/room/page.tsx",
+          "src/app/leagues/[id]/page.tsx",
+          "src/components/draft-configuration.tsx",
+          "src/components/draft-queue.tsx",
+          "src/app/globals.css",
+          "tests/unit/draft-room.test.ts",
+          "tests/unit/multi-sport-leagues.test.ts"
+        ],
+        "datasets": [],
+        "checks": [
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/draft-room.test.ts"
+          },
+          {
+            "kind": "vitest_unit",
+            "path": "tests/unit/multi-sport-leagues.test.ts"
+          }
+        ],
+        "budget_kind": "implementation",
+        "model_seconds": 900,
+        "test_seconds": 600,
+        "push": true
+      }
+    },
+    {
+      "id": "APP-BATCH-D-006",
+      "title": "FE-007 · Trade evaluator methodology decision",
+      "description": "Prepare one owner methodology decision before final numeric trade valuation. Define projection source/rights, redraft versus dynasty horizon, replacement baseline, UBP relationship, picks, salary/contracts and uncertainty. Keep transaction legality server-authoritative and missing evidence explicit. No V10 acceptance or cross-sport balance claim is inferred.",
+      "milestone": "MAINTENANCE",
+      "priority": 6,
+      "dependencies": [],
+      "assigned_role": "independent_reviewer",
+      "authorization_scope": {
+        "actions": [
+          "read_files",
+          "review_code"
+        ],
+        "target_fingerprint": null,
+        "approval_id": null
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact owner decision or trusted capability evidence",
+      "acceptance_criteria": [
+        "One product decision covers source rights, horizon, replacement, picks/salary and uncertainty.",
+        "Estimated value is separate from legality.",
+        "No unsupported numeric cross-sport claim is shown."
+      ],
+      "status": "blocked",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "TRADE_VALUATION_METHODOLOGY_DECISION_REQUIRED"
+    },
+    {
+      "id": "AUTO-PERSISTENT-010",
+      "title": "Review the product feature batch and local capacity repair",
+      "description": "Exact review of FE-001 through FE-009 intake, four bounded application tasks, two non-executable holds, and the current persistent local-limit lookup repair. Preserve the approved 64 rolling reservations, historical grants, scheduler, counters, owner pause and $0 additional spending. Preparation does not approve or resume.",
+      "milestone": "AUTOMATION",
+      "priority": 500,
+      "dependencies": [],
+      "assigned_role": "operations_engineer",
+      "authorization_scope": {
+        "actions": [
+          "enable_unattended",
+          "enable_writable_execution",
+          "enable_subtask_creation",
+          "enable_service_recovery",
+          "enable_historical_acquisition",
+          "enable_product_management"
+        ],
+        "target_fingerprint": "d01e1ca0b718394967be904dac465896ecb1e1372cd20621f1879f06c07802f7",
+        "approval_id": "DEV-PERSISTENT-010"
+      },
+      "execution_kind": "implementation_handoff",
+      "expected_deliverable": "Exact bounded maintenance runtime approval",
+      "acceptance_criteria": [
+        "Exact authenticated owner review of changed bound sources and six appended task records",
+        "Only four exact application worktree grants; performance and trade methodology remain holds",
+        "Approved 64-reservation limit, prior grants, counters and scheduler remain unchanged"
+      ],
+      "status": "approval_required",
+      "attempt_count": 0,
+      "last_execution_time": null,
+      "associated_commit": null,
+      "blocker_classification": "CONSOLIDATED_MAINTENANCE_REVIEW_REQUIRED"
     }
   ]
 }
