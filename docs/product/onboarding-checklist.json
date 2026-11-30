@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "baseUrl": "http://localhost:3101",
+  "fixtureScope": "DISPOSABLE_TEST_SCHEMA",
+  "developmentDatabaseWrites": false,
+  "ownerAcceptance": "PENDING",
+  "scientificAcceptanceGranted": false,
+  "additionalSpendingUsd": 0,
+  "behaviorRules": {
+    "brandKeepsAuthenticatedSession": true,
+    "signOutRequiresExplicitAction": true,
+    "unknownDatesRemainPending": true,
+    "upcomingAndFollowingDistinct": true
+  },
+  "journeys": [
+    {
+      "id": "authenticated_navigation",
+      "preconditions": [
+        "Use two fresh disposable managers in separate browser contexts."
+      ],
+      "steps": [
+        {
+          "route": "/",
+          "routeSource": "src/app/page.tsx",
+          "action": "On the public landing page choose Register.",
+          "expected": "Signed-out navigation shows Register and Sign in."
+        },
+        {
+          "route": "/sign-up",
+          "routeSource": "src/app/sign-up/page.tsx",
+          "action": "Fill Name, Email and Password and choose Create account in each context.",
+          "expected": "Both managers reach their own dashboards."
+        },
+        {
+          "route": "/dashboard",
+          "routeSource": "src/app/dashboard/page.tsx",
+          "action": "Click the Fantasy Evolution brand and choose Dashboard on the landing page.",
+          "expected": "Dashboard and Account remain visible and the session persists."
+        },
+        {
+          "route": "/account",
+          "routeSource": "src/app/account/page.tsx",
+          "action": "Open Account and check Your profile.",
+          "expected": "The signed-in manager sees their own profile."
+        }
+      ],
+      "edgeCases": [
+        "Keep passwords and session details out of evidence."
+      ]
+    },
+    {
+      "id": "public_join",
+      "preconditions": [
+        "Leave the second franchise vacant and use a unique league name."
+      ],
+      "steps": [
+        {
+          "route": "/leagues/new",
+          "routeSource": "src/app/leagues/new/page.tsx",
+          "action": "Enter a unique League name. Under Included sports deselect MLB and NHL, leaving NFL and NBA selected. Set Teams to 2, Format to Redraft, Competition to Head-to-head and Visibility to Public · discoverable and open. Choose Create league.",
+          "expected": "Overview shows the new league and the selected sports."
+        },
+        {
+          "route": "/leagues/discover",
+          "routeSource": "src/app/leagues/discover/page.tsx",
+          "action": "As the second manager, choose Discover and click Join league beside the unique league name.",
+          "expected": "Both accounts see the two franchises on Overview."
+        }
+      ],
+      "edgeCases": [
+        "A full league offers no additional public seat."
+      ]
+    },
+    {
+      "id": "private_invitation",
+      "preconditions": [
+        "Use a separate league with two registered managers."
+      ],
+      "steps": [
+        {
+          "route": "/leagues/new",
+          "routeSource": "src/app/leagues/new/page.tsx",
+          "action": "Enter a unique League name. Under Included sports deselect MLB and NHL, leaving NFL and NBA selected. Set Teams to 2, Format to Dynasty, Competition to Head-to-head and Visibility to Private · invitation only. Choose Create league.",
+          "expected": "The private league opens on Overview."
+        },
+        {
+          "route": "/leagues/{leagueId}",
+          "routeSource": "src/app/leagues/[id]/page.tsx",
+          "action": "In Invite managers leave Email (optional) blank and choose Create secure link, then Copy Invite Link.",
+          "expected": "The Invitation URL is available for the second context."
+        },
+        {
+          "route": "/join/{inviteToken}",
+          "routeSource": "src/app/join/[token]/page.tsx",
+          "action": "Open the copied link in the signed-in second context and choose Join league.",
+          "expected": "Both managers see two franchises on Overview."
+        }
+      ],
+      "edgeCases": [
+        "Links expire in seven days and can be accepted once. Keep the URL and token out of evidence."
+      ]
+    },
+    {
+      "id": "normal_and_historical",
+      "preconditions": [
+        "Use separate normal leagues for each offset. For replay use a prepared disposable historical league with an explicit year, two memberships and sport-specific fixture pools for the format under review."
+      ],
+      "steps": [
+        {
+          "route": "/leagues/new",
+          "routeSource": "src/app/leagues/new/page.tsx",
+          "action": "Compare Upcoming and Following in Season and record the labels of the included sports. Create separate normal leagues to check both offsets.",
+          "expected": "Each sport retains its selected season. Unknown dates remain schedule pending."
+        },
+        {
+          "route": "/leagues/{leagueId}",
+          "routeSource": "src/app/leagues/[id]/page.tsx",
+          "action": "Open the prepared historical league from the fixture manager’s Dashboard.",
+          "expected": "Overview opens the historical fixture."
+        },
+        {
+          "route": "/leagues/{leagueId}/team?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/team/page.tsx",
+          "action": "Check the My Team sport tabs and season and data status for each fixture sport.",
+          "expected": "The season matches the fixture and data status identifies historical replay."
+        }
+      ],
+      "edgeCases": [
+        "Create league submits normal mode. Upcoming and Following are normal season offsets. Leave replay pending if the disposable fixture is unavailable."
+      ]
+    },
+    {
+      "id": "first_draft",
+      "preconditions": [
+        "Use two participating franchises, compliant rosters, eligible player pools and supported season windows. Use separate sport-specific snake drafts in redraft and traditional dynasty."
+      ],
+      "steps": [
+        {
+          "route": "/leagues/{leagueId}/draft?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/draft/page.tsx",
+          "action": "As commissioner set Draft type to Snake, choose the date, time, timezone, order, rounds and timer, and select Save Draft Schedule.",
+          "expected": "Both accounts see the same schedule and initial order. Custom order includes each participant once."
+        },
+        {
+          "route": "/leagues/{leagueId}/draft?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/draft/page.tsx",
+          "action": "In the hour before the scheduled instant, open Player Pool and choose Queue for a player. After activation each manager selects Draft on their turn. Both managers complete every round before opening Draft Results.",
+          "expected": "Queues stay private. Picks require activation and turn. Once the draft is complete, Draft Results is available and both Draft Board and Draft Results show the completed picks."
+        },
+        {
+          "route": "/leagues/{leagueId}/draft?sport=NBA",
+          "routeSource": "src/app/leagues/[id]/draft/page.tsx",
+          "action": "Switch to NBA and repeat with its own schedule and draft.",
+          "expected": "NBA selections are separate and the NFL season and board persist."
+        }
+      ],
+      "edgeCases": [
+        "Start Draft Now (testing), when exposed, bypasses only waiting. Record blockers and leave dependent steps pending. Before League1 recreation, the NBA draft at pick 11 exposed a legacy NFL bench at 14 of 5 slots. Capture the responsible sport if a similar blocker appears. The direct NBA replay after recreation remains unobserved."
+      ]
+    },
+    {
+      "id": "lineup_and_waivers",
+      "preconditions": [
+        "Use a completed fixture draft, an unlocked player with supported eligibility and a legal destination. Provide an unowned waiver-held candidate, open space or an eligible conditional cut, and sufficient FAAB when applicable."
+      ],
+      "steps": [
+        {
+          "route": "/leagues/{leagueId}/team?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/team/page.tsx",
+          "action": "On My Team click the player’s current position button and choose a highlighted legal destination.",
+          "expected": "The move persists after refresh and the other sport roster is unaffected."
+        },
+        {
+          "route": "/leagues/{leagueId}/waivers?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/waivers/page.tsx",
+          "action": "Use Acquisition status and search to find the candidate. Expand the player, choose Claim, enter Bid if prompted and select Submit.",
+          "expected": "My Team shows the claim preview and Conditional cut. Rostered players offer no claim, and unknown points show N/A."
+        },
+        {
+          "route": "/leagues/{leagueId}/team?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/team/page.tsx",
+          "action": "Choose a legal Conditional cut if required or No cut when offered, then select Submit Claim.",
+          "expected": "The claim is submitted for the selected sport. The cut depends on successful acquisition."
+        },
+        {
+          "route": "/leagues/{leagueId}/waivers?sport=NFL",
+          "routeSource": "src/app/leagues/[id]/waivers/page.tsx",
+          "action": "In My claims verify the pending claim and choose Cancel claim before it comes due. Repeat lineup and claim checks in the other sport.",
+          "expected": "The claim leaves pending status and any reserved FAAB is released."
+        }
+      ],
+      "edgeCases": [
+        "Locked players cannot move. Unknown eligibility or completion evidence retains its gate. Standard claims cover redraft and traditional dynasty. Salary dynasty uses auction nomination and has its own journey."
+      ]
+    },
+    {
+      "id": "explicit_sign_out",
+      "preconditions": [
+        "Finish the walkthrough before ending both disposable sessions."
+      ],
+      "steps": [
+        {
+          "route": "/account",
+          "routeSource": "src/app/account/page.tsx",
+          "action": "Choose Sign out in each context.",
+          "expected": "The public landing page again offers Register and Sign in. A sign-out error offers a retry."
+        },
+        {
+          "route": "/sign-in",
+          "routeSource": "src/app/sign-in/page.tsx",
+          "action": "Revisit Account while signed out, then use Sign in if resuming.",
+          "expected": "Account requires authentication. Signing back in restores Dashboard and Account."
+        }
+      ],
+      "edgeCases": [
+        "Returning to the landing page using the brand preserves the session."
+      ]
+    }
+  ],
+  "sourceReferences": [
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "2b853194425b12f6b4e0ea390479e41bb54efa33322a455df56d19b666c9d04c"
+    },
+    {
+      "path": "src/components/sign-out.tsx",
+      "sha256": "273a1334a0a25c4af10b43e4822d25bc3d7c8aeb3e045a536a4c15d3281f9516"
+    },
+    {
+      "path": "src/app/leagues/new/page.tsx",
+      "sha256": "1b81268f6d159edfe8ef42df9856c775ddc8db69b47e6a3b453e0e8070723d44"
+    },
+    {
+      "path": "src/app/actions/leagues.ts",
+      "sha256": "8ad222cd5506f74887dfa5713185657afb35fb563f1a63b9bb6347748c4e6265"
+    },
+    {
+      "path": "src/components/invite-link-form.tsx",
+      "sha256": "d2d552c19c5f2a47c2efb4764c901e8772b90fb4c4d7027e1e3ce29a355b60ce"
+    },
+    {
+      "path": "src/components/draft-configuration.tsx",
+      "sha256": "f4d0d3f94ef9f09c6b5d17b9536c12509f9adc413df4d094221460800d10293d"
+    },
+    {
+      "path": "src/components/roster-position-editor.tsx",
+      "sha256": "a26ae305808606f1b964aefacb3df322f9d1c14c5ba38da54a529414a72a1178"
+    },
+    {
+      "path": "src/components/acquisition-flow.tsx",
+      "sha256": "b01520ea6bc569628d1c1fc0951c4e153466cbc1d694847ed0b888ae272f3f4c"
+    }
+  ]
+}
