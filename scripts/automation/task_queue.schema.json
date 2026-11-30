@@ -298,6 +298,18 @@
             }
           },
           "additionalProperties": false
+        },
+        "project_policy": {
+          "type": "object",
+          "required": ["policy_fingerprint", "request_id", "request_revision", "plan_fingerprint", "proposal_fingerprint"],
+          "properties": {
+            "policy_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "request_id": {"type": "string", "format": "uuid"},
+            "request_revision": {"type": "integer", "minimum": 1},
+            "plan_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "proposal_fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

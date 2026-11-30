@@ -86,7 +86,18 @@ def control(repo,payload):
    return {'approvalId':payload['approvalId'],'approvalStatus':'approved','resumed':True,'mode':'development_autonomous','ownerPause':False,**resumed}
   except (SafetyError,OSError,ValueError) as error:
    from workspace import Workspace
-   try:Workspace(repo).action('pause',{'confirmed':True})
+   consent=payload.get('buildConsent')
+   recovery_consent=False
+   if isinstance(consent,dict) and set(consent)=={'requestId','proposalFingerprint'}:
+    from product_intake import pending_approved_builds
+    recovery_consent=any(row['requestId']==consent['requestId'] and row['proposalFingerprint']==consent['proposalFingerprint'] and row['standingApprovalId']==payload['approvalId'] and row['standingTargetFingerprint']==payload['targetFingerprint'] and row['standingTaskFingerprint']==payload['taskFingerprint'] for row in pending_approved_builds(engine))
+   try:
+    workspace=Workspace(repo)
+    if recovery_consent:
+     with engine.lock('workspace-control'):
+      workspace._pause('approved_build_recovery')
+      workspace._checkpoint()
+    else:workspace.action('pause',{'confirmed':True})
    except (SafetyError,OSError,ValueError):pass
    lifecycle=read_json(engine.runtime/'workspace/lifecycle.json',{})
    control_state=engine.control()
@@ -110,6 +121,9 @@ def control(repo,payload):
   from product_intake import publish_requirements
   return publish_requirements(engine,payload.get('requestId'))
  if action=='productAdmit':
+  if payload.get('projectPolicy') is True:
+   from product_intake import admit_project_policy
+   return admit_project_policy(engine,payload.get('requestId'),payload.get('planFingerprint'),payload.get('proposalFingerprint'))
   from product_intake import admit
   return admit(engine,payload.get('requestId'),payload.get('planFingerprint'),payload.get('parentTaskId'))
  if action=='expansion':
@@ -226,7 +240,14 @@ def control(repo,payload):
    if approval['id']=='DEV-USABILITY-001' and expires>parse_time(plan['manifest']['continuationExpiresAt']):raise SafetyError('This interface review cannot extend the previously approved maintenance end date.')
    approval.update(status='approved',**fields) if standing_grant else approval.update(status='approved',expires_at=stamp(expires))
   else:approval['status']='rejected'
-  approval['decision']={'actor_kind':'human','actor':'project_owner','recorded_at':stamp(),'source_reference':'Authenticated local Control Center owner session; explicit exact-target confirmation'}
+  source='Authenticated local Control Center owner session; explicit exact-target confirmation'
+  if action=='approve' and payload.get('consentReplay') is not None:
+   replay=payload['consentReplay']
+   if not isinstance(replay,dict) or set(replay)!={'requestId','proposalFingerprint','approvedBuildAt'}:raise SafetyError('Exact authenticated build-consent replay required.')
+   from product_intake import pending_approved_builds
+   if not any(row['requestId']==replay['requestId'] and row['proposalFingerprint']==replay['proposalFingerprint'] and row['approvedBuildAt']==replay['approvedBuildAt'] and row['standingApprovalId']==approval['id'] and row['standingTargetFingerprint']==target and row['standingTaskFingerprint']==task_hash for row in pending_approved_builds(engine)):raise SafetyError('No unchanged authenticated build-consent receipt for standing approval replay.')
+   source='Replay of authenticated Approve & Build consent '+replay['proposalFingerprint']+' at '+replay['approvedBuildAt']
+  approval['decision']={'actor_kind':'human','actor':'project_owner','recorded_at':stamp(),'source_reference':source}
   atomic_json(engine.approval_path,approvals)
   publication=persist(engine,base,before,approval['id'],action)
   # Recording approval NEVER arms the controller or installs a scheduler.

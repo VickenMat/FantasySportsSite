@@ -130,7 +130,11 @@ def prepare_reauthorization(engine,payload,persist_owner=False):
  previous=read_json(engine.owner_root/review(old['id'])['manifest'])
  proposed=candidate(engine,new_id)
  for field in ('configuration','policy'):
-  if previous.get(field)!=proposed.get(field):raise SafetyError('Standing scope or limits changed; a separate expanded review is required.')
+  if field=='policy' and new_id=='DEV-PERSISTENT-011':
+   from development import ORDINARY_DEVELOPMENT_POLICY
+   expected={**previous['policy'],'ordinaryDevelopment':ORDINARY_DEVELOPMENT_POLICY}
+  else:expected=previous.get(field)
+  if expected!=proposed.get(field):raise SafetyError('Standing scope or limits changed; a separate expanded review is required.')
  if new_id=='DEV-PERSISTENT-007':
   from maintenance_activation import assert_feature_first_grants
   assert_feature_first_grants(engine,previous,proposed)

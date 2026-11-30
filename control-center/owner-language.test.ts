@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {ownerSummary,statusTone,statusLabel,waitingReason,executableTasks,readyPackets,requestStage,taskDisplayState} from './ui/owner-language';
+import {ownerSummary,statusTone,statusLabel,waitingReason,executableTasks,readyPackets,requestStage,productJourneyStage,taskDisplayState} from './ui/owner-language';
 import type {State} from './ui/types';
 const at=Date.parse('2026-11-28T20:00:00Z');
 const base=(extra:Partial<State>={}):State=>({generatedAt:new Date(at).toISOString(),automation:{mode:'development_autonomous',tasks:[{id:'AUTH',title:'Password recovery — offline phase',status:'ready',priority:10,execution_kind:'writable_implementation',dependencies:[]}]},workspace:{lifecycle:{ownerPause:false}},agents:[],...extra});
@@ -20,6 +20,8 @@ it('describes startup without inventing an executing AI session',()=>{const s=ow
 it('excludes superseded and stale approvals from the current decision count',()=>{expect(ownerSummary(base({approvals:[{id:'old',status:'pending',stale:true}]}),{},at).pending).toHaveLength(0);});
 
 it('uses only a current request-bound task to describe development',()=>{const r={id:'r',title:'Request',revision:2,status:'queued',taskIds:['t'],approvedPlanFingerprint:'current'};const t={id:'t',title:'Task',status:'running',phase:'implementation',product_request:{requestId:'r',requestRevision:2,planFingerprint:'current'}};expect(requestStage(r,[t])).toBe('implementation');expect(requestStage({...r,revision:3},[t])).toBe('queued');});
+it('keeps proposals separate from admitted tasks in the simple product stages',()=>{const r={id:'r',title:'Request',status:'plan_ready',preparedBuild:{requestId:'r',requestRevision:1,planFingerprint:'a',proposalFingerprint:'b',taskIds:['t'],ready:true}};expect(productJourneyStage(r,[])).toBe('Awaiting Approval');expect(productJourneyStage({...r,status:'awaiting_scope_review',taskIds:['t']},[{id:'t',title:'Task',status:'ready'}])).toBe('Awaiting Approval');expect(productJourneyStage({...r,status:'queued',taskIds:['t'],approvedBuildFingerprint:'b'},[{id:'t',title:'Task',status:'ready'}])).toBe('Queued');expect(productJourneyStage({...r,status:'queued',taskIds:['t'],approvedBuildFingerprint:'b'},[{id:'t',title:'Task',status:'running',phase:'implementation'}])).toBe('In Development');expect(productJourneyStage({...r,status:'ready_for_owner_testing'},[],true)).toBe('Ready to Test');expect(productJourneyStage({...r,status:'owner_accepted'},[])).toBe('Completed');});
+it('does not claim owner testing is ready from a completed task without a verified packet',()=>{const r={id:'r',title:'Request',status:'queued',taskIds:['t']};expect(productJourneyStage(r,[{id:'t',title:'Task',status:'completed'}],false)).toBe('Queued');});
 
 it('labels historical approval without mutating or completing the controller task',()=>{const t={id:'review',title:'Review',status:'approval_required',authorization_scope:{approval_id:'accepted'}};expect(taskDisplayState(t,[{id:'accepted',status:'approved'}])).toBe('approval_recorded');expect(t.status).toBe('approval_required');});
 

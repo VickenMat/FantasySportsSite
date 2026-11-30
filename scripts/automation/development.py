@@ -24,6 +24,19 @@ from engine import (Engine,SafetyError,BusyError,authorize,atomic_json,read_json
 from development_activation import CONFIGURATION
 BUDGETS=CONFIGURATION['budgets']
 DAILY_MODELS=CONFIGURATION['daily_model_launch_limit']
+ORDINARY_DEVELOPMENT_POLICY={
+    'version':1,'maxDerivedTasks':24,'maxFiles':12,'maxModelSeconds':900,'maxTestSeconds':600,
+    'role':'software_engineer','checks':['vitest_unit'],'datasets':[],
+    'actions':['read_files','implement','run_tests','git_commit','git_push'],
+    'pageFiles':['src/app/dashboard/page.tsx','src/app/leagues/page.tsx','src/app/leagues/[id]/page.tsx',
+                 'src/app/leagues/[id]/players/page.tsx','src/app/leagues/[id]/matchups/page.tsx',
+                 'src/app/leagues/[id]/standings/page.tsx','src/app/globals.css'],
+    'readModelFiles':['src/server/dashboard.ts','src/server/player-browser.ts','src/server/current-player-evidence.ts'],
+    'componentPrefix':'src/components/','testPrefix':'tests/unit/',
+    'componentDeniedTerms':['auth','admin','delet','remov','purg','finance','salary','trade','waiver','scor','roster','draft',
+                            'login','logout','signin','signup','session','permission','account','credential','password','token','access','security'],
+    'additionalSpendingUsd':0,
+}
 # These paths never become model writable even if a queue claims otherwise.
 PROTECTED=('data/','Datasets/','.git','.codex/','.automation/','prisma/','src/scoring/','src/server/score-ledger.ts','src/server/score-administration.ts','src/server/competition-scoring.ts','src/simulation/scoring.ts','src/workers/recalculate-score.ts',
            'docs/automation/','control-center/','scripts/automation/',
@@ -96,6 +109,37 @@ def validate_development(value):
     return value
 
 
+def ordinary_project_path(name):
+    safe_output(name)
+    policy=ORDINARY_DEVELOPMENT_POLICY
+    if name in policy['pageFiles'] or name in policy['readModelFiles']:return True
+    if name.startswith(policy['testPrefix']) and name.endswith('.test.ts'):
+        stem=name[len(policy['testPrefix']):].lower()
+        return '/' not in stem and not any(term in stem for term in policy['componentDeniedTerms'])
+    if name.startswith(policy['componentPrefix']) and name.endswith(('.tsx','.css')):
+        stem=name[len(policy['componentPrefix']):].lower()
+        return '/' not in stem and not any(term in stem for term in policy['componentDeniedTerms'])
+    return False
+
+def verify_project_new_files_absent(engine,task,force=False):
+    """Keep owner-reviewed new paths absent until their first isolated checkout."""
+    if not task.get('project_policy'):return
+    row=engine.state().get('tasks',{}).get(task['id'],{})
+    if row.get('worktree_path') and not force:return
+    from product_intake import _approved_receipt,safe_path
+    binding=task['project_policy']
+    _,plan,receipt=_approved_receipt(engine,binding['request_id'],binding['plan_fingerprint'],binding['proposal_fingerprint'])
+    if receipt.get('projectTaskFingerprints',{}).get(task['id'])!=task_fingerprint(task) or task['id'] not in receipt.get('taskIds',[]):raise SafetyError('Exact owner-reviewed project task receipt changed.')
+    index=receipt['taskIds'].index(task['id'])
+    phases=plan.get('phases',[])
+    if index>=len(phases) or not isinstance(phases[index],dict):raise SafetyError('Exact owner-reviewed project phase missing.')
+    new_files=phases[index].get('newFiles')
+    if not isinstance(new_files,list) or len(new_files)>4 or not all(isinstance(name,str) and name.startswith('src/components/') and ordinary_project_path(name) and name in task['development']['writable_paths'] for name in new_files):raise SafetyError('Exact new component paths changed after admission.')
+    for name in new_files:
+        target=safe_path(engine,engine.owner_root/name)
+        if target.exists() or target.is_symlink():raise SafetyError('Proposed new component appeared before its isolated checkout; refresh the exact review.')
+
+
 def result_schema(task,phase):
     props={'task_id':{'type':'string','enum':[task['id']]},'summary':{'type':'string'},'requires_owner_decision':{'type':'boolean'}}
     if phase=='implementation':props['changed_files']={'type':'array','items':{'type':'string','enum':task['development']['writable_paths']}}
@@ -143,6 +187,7 @@ class DevEngine(Engine):
         return development_activation_plan(self)
     def policy(self,task,validate_data=True):
         from product_intake import verify_task_binding
+        if task.get('subtask') and task.get('project_policy'):raise SafetyError('Derived task may use only one reviewed grant mechanism.')
         verify_task_binding(self,task)
         denied,reason=authorize(task,self.approvals())
         if denied:raise SafetyError(reason)
@@ -151,8 +196,21 @@ class DevEngine(Engine):
         if task.get('subtask'):
             from subtasks import authorize_child
             authorize_child(self,task)
+        elif task.get('project_policy'):
+            binding=task['project_policy'];required={'policy_fingerprint','request_id','request_revision','plan_fingerprint','proposal_fingerprint'}
+            if not isinstance(binding,dict) or set(binding)!=required or not all(isinstance(binding[k],str) and re.fullmatch(r'[a-f0-9]{64}',binding[k]) for k in ('policy_fingerprint','plan_fingerprint','proposal_fingerprint')) or type(binding['request_revision']) is not int or binding['request_revision']<1 or not isinstance(binding['request_id'],str) or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',binding['request_id']):raise SafetyError('Exact product-policy task binding required.')
+            from standing_activation import verify_armed
+            current=verify_armed(self)
+            if current['manifest']['policy'].get('ordinaryDevelopment')!=ORDINARY_DEVELOPMENT_POLICY or binding['policy_fingerprint']!=fingerprint(ORDINARY_DEVELOPMENT_POLICY):raise SafetyError('Current reviewed ordinary development policy required.')
+            derived=self.state().get('derived_tasks',{})
+            if task['id'] not in derived or task_fingerprint(derived[task['id']])!=task_fingerprint(task) or sum(bool(x.get('project_policy')) for x in derived.values())>ORDINARY_DEVELOPMENT_POLICY['maxDerivedTasks']:raise SafetyError('Unchanged bounded private project task required.')
+            record=self.state().get('product_task_bindings',{}).get(task['id'])
+            if record!={'requestId':binding['request_id'],'requestRevision':binding['request_revision'],'planFingerprint':binding['plan_fingerprint'],'proposalFingerprint':binding['proposal_fingerprint']}:raise SafetyError('Exact recorded product consent binding required.')
+            if task['assigned_role']!=ORDINARY_DEVELOPMENT_POLICY['role'] or task['status']!='ready' or task['execution_kind']!='writable_implementation' or task['authorization_scope']!={'actions':ORDINARY_DEVELOPMENT_POLICY['actions'],'target_fingerprint':None,'approval_id':None}:raise SafetyError('Ordinary task exceeds reviewed role or action scope.')
+            if value['budget_kind']!='implementation' or value['model_seconds']>ORDINARY_DEVELOPMENT_POLICY['maxModelSeconds'] or value['test_seconds']>ORDINARY_DEVELOPMENT_POLICY['maxTestSeconds'] or not value['push'] or value['datasets'] or len(value['writable_paths'])>ORDINARY_DEVELOPMENT_POLICY['maxFiles'] or not all(ordinary_project_path(p) for p in value['writable_paths']) or not all(c['kind'] in ORDINARY_DEVELOPMENT_POLICY['checks'] and ordinary_project_path(c['path']) and c['path'] in value['writable_paths'] for c in value['checks']):raise SafetyError('Ordinary task exceeds reviewed files, checks or resource limits.')
+            verify_project_new_files_absent(self,task)
         grant=read_json(self.owner_root/'docs/automation/DEVELOPMENT_TASKS.json')
-        if not task.get('subtask') and (grant.get('version')!=1 or grant.get('tasks',{}).get(task['id'])!={'task_fingerprint':task_fingerprint(task),'development':value}):raise SafetyError('Task lacks unchanged exact owner-maintained development grant.')
+        if not task.get('subtask') and not task.get('project_policy') and (grant.get('version')!=1 or grant.get('tasks',{}).get(task['id'])!={'task_fingerprint':task_fingerprint(task),'development':value}):raise SafetyError('Task lacks unchanged exact owner-maintained development grant.')
         for item in value['datasets'] if validate_data else []:
             source=self.owner_root/item['path']
             if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to(self.owner_root/'data') or hashlib.file_digest(source.open('rb'),'sha256').hexdigest()!=item['sha256']:raise SafetyError('Dataset grant missing or changed.')
@@ -189,6 +247,7 @@ class DevEngine(Engine):
         if len(recent)>=self.model_limit():raise ModelBudgetExhausted('Rolling model-launch ceiling reached; no reset or inference polling.')
         state['executions']=state['executions']+[stamp()];self.save(state)
     def worktree_create(self,task,row):
+        verify_project_new_files_absent(self,task,force=True)
         # A real linked Git worktree; models are denied its .git file/common dir.
         branch=f"automation/dev-{task['id']}-{task_fingerprint(task)[:10]}-{row['attempt_count']}"
         destination=self.runtime/'worktrees'/branch.split('/')[-1]

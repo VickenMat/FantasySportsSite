@@ -3,7 +3,7 @@ import {Check, ShieldCheck} from 'lucide-react';
 import type {Approval, ApprovalDuration, ControlAction} from './types';
 import {currentApproval} from './NeedsAttention';
 
-type Props={approvals:Approval[];allowed:(action:string)=>boolean;control:(action:ControlAction,values?:Record<string,unknown>)=>Promise<boolean>};
+type Props={approvals:Approval[];excludedApprovalIds?:string[];allowed:(action:string)=>boolean;control:(action:ControlAction,values?:Record<string,unknown>)=>Promise<boolean>};
 const persistent=(id:string)=>/^DEV-PERSISTENT-\d{3}$/.test(id);
 const hash=(value?:string|null)=>Boolean(value&&/^[a-f0-9]{64}$/.test(value));
 const presets=[['1h','1 hour'],['24h','24 hours'],['7d','7 days'],['30d','30 days']] as const;
@@ -13,9 +13,9 @@ export function requiresTypedApproval(row:Approval){
  const permission=typeof row.changeDetails?.permissionChange==='string'?row.changeDetails.permissionChange.toLowerCase():'';
  return /delete|destroy|migration|backfill|deploy|credential|secret|provider access|purchase|increase.{0,20}spending/.test(`${scope} ${action} ${permission}`)||Boolean(row.spendingImpact&&/\$[1-9]/.test(row.spendingImpact));
 }
-export function ApprovalInbox({approvals,allowed,control}:Props){
+export function ApprovalInbox({approvals,excludedApprovalIds=[],allowed,control}:Props){
  const [selected,setSelected]=useState<Approval|null>(null),[choice,setChoice]=useState<'resume'|'only'|'decline'>('only'),[duration,setDuration]=useState<ApprovalDuration>('until_revoked'),[preset,setPreset]=useState('24h'),[typed,setTyped]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
- const pending=approvals.filter(currentApproval),historical=approvals.filter(row=>!currentApproval(row));
+ const excluded=new Set(excludedApprovalIds),pending=approvals.filter(row=>currentApproval(row)&&!excluded.has(row.id)),historical=approvals.filter(row=>!currentApproval(row));
  function open(row:Approval,next:'resume'|'only'|'decline'){setSelected(row);setChoice(next);setDuration('until_revoked');setPreset('24h');setTyped('');setError('');}
  function close(){if(!busy){setSelected(null);setError('');}}
  async function submit(){

@@ -108,7 +108,57 @@ export function createCenter(options:CenterOptions={}){
    if(url.pathname==='/api/product/request'&&req.method==='GET'){try{send(res,200,product.detail(url.searchParams.get('id'),url.searchParams.has('beforeMessage')?Number(url.searchParams.get('beforeMessage')):undefined,url.searchParams.has('beforePlan')?Number(url.searchParams.get('beforePlan')):undefined));}catch{throw new PublicError('Request/history page unavailable.');}return;}
    if(url.pathname==='/api/product'&&req.method==='GET'){const snapshot=product.snapshot(),expanded=object(await expansionState());snapshot.intakeAuthority.active=expanded.active===true;snapshot.intakeAuthority.reason=expanded.active===true?'Exact active controller authorization is present; every request still requires its own inherited grant and current source checks.':snapshot.intakeAuthority.reason;send(res,200,snapshot);return;}
    if(url.pathname==='/api/product/action'&&req.method==='POST'){
-    let result:Record<string,unknown>;let mutationId='';try{const input=await body(req,65536);mutationId=String(input.mutationId);result=product.mutate(input);}catch(error){throw new PublicError(error instanceof Error?safeText(error.message,240):'Product action refused.');}
+    let result:Record<string,unknown>;let mutationId='';const input=await body(req,65536);
+    if(input.action==='approveAndBuild'){
+     if(Object.keys(input).some(key=>!['action','requestId','proposalFingerprint','mutationId','confirmed'].includes(key))||input.confirmed!==true||typeof input.requestId!=='string'||typeof input.proposalFingerprint!=='string'||!/^[a-f0-9]{64}$/.test(input.proposalFingerprint)||typeof input.mutationId!=='string')throw new PublicError('Select the current exact build proposal.');
+     mutationId=input.mutationId;
+     const prepared=product.preparedBuild(input.requestId);
+     if(!prepared.ready||prepared.proposalFingerprint!==input.proposalFingerprint||!prepared.standingApprovalId||!prepared.standingTargetFingerprint||!prepared.standingTaskFingerprint)throw new PublicError('The exact build scope changed or is still being prepared. Refresh the proposal.');
+     const proposed=object((await ownerControl({action:'proposal'})).plans);
+     const standingPlan=object(proposed[prepared.standingApprovalId]);
+     if(standingPlan.stale!==false||standingPlan.targetFingerprint!==prepared.standingTargetFingerprint||standingPlan.taskFingerprint!==prepared.standingTaskFingerprint)throw new PublicError('The standing authorization target changed. A fresh consolidated proposal is required.');
+     try{result=product.mutate({action:'approveBuild',requestId:input.requestId,proposalFingerprint:input.proposalFingerprint,confirmed:true,mutationId});}catch(error){throw new PublicError(error instanceof Error?safeText(error.message,240):'Build approval refused.');}
+     try{product.verifyApprovedBuild(input.requestId,input.proposalFingerprint);}catch{throw new PublicError('The approval was recorded, but its exact source or task grant changed. Development remains held for a fresh review.');}
+     const approvals=loadJson(join(repo,'docs/automation/APPROVAL_QUEUE.json'),{approvals:[]}) as {approvals:Record<string,unknown>[]};
+     const standing=approvals.approvals.find(row=>row.id===prepared.standingApprovalId);
+     if(!standing||standing.target_fingerprint!==prepared.standingTargetFingerprint||standing.task_fingerprint!==prepared.standingTaskFingerprint)throw new PublicError('The exact standing authorization changed after product consent. Development remains held for a fresh consolidated review.');
+     let activation:Record<string,unknown>={};
+     try{
+      if(standing.status==='pending'){
+       activation=await ownerControl({action:'approveAndResumeDevelopment',approvalId:prepared.standingApprovalId,targetFingerprint:prepared.standingTargetFingerprint,taskFingerprint:prepared.standingTaskFingerprint,duration:'until_revoked',confirmed:true,resumeConfirmed:true,buildConsent:{requestId:prepared.requestId,proposalFingerprint:prepared.proposalFingerprint}});
+      }else if(standing.status==='approved'){
+       const current=await ownerControl({action:'standingAuthorization'});
+       if(current.active!==true||current.sourceValid!==true||current.approvalId!==prepared.standingApprovalId)throw new PublicError('Current standing development authorization is not active.');
+       const workspace=await ownerControl({action:'workspaceStatus'});
+       if(object(workspace.lifecycle).ownerPause===true){
+        await ownerControl({action:'workspace',operation:'resume',confirmed:true});
+        const verified=await ownerControl({action:'standingAuthorization'}),after=await ownerControl({action:'workspaceStatus'}),controller=await ownerControl({action:'status'});
+        if(verified.active!==true||object(after.lifecycle).ownerPause===true||controller.mode!=='development_autonomous')throw new PublicError('Development resume did not verify.');
+        activation={resumed:true,ownerPause:false};
+       }else{
+        const controller=await ownerControl({action:'status'});
+        if(controller.mode!=='development_autonomous')throw new PublicError('Development is not in its reviewed autonomous mode.');
+        activation={resumed:true,ownerPause:false};
+       }
+      }else throw new PublicError('Exact standing authorization is not reviewable.');
+     }catch(error){activation={resumed:false,reason:error instanceof PublicError?error.message:'Exact authorization or safe-boundary activation is awaiting internal recovery.'};}
+     if(activation.resumed===true&&result.admit&&typeof result.requestId==='string'){
+      try{const admission=await ownerControl({action:'productAdmit',...object(result.admit)});product.recordAdmission(result.requestId,admission);result={...result,...admission};}catch(error){result={...result,admitted:false,reason:error instanceof PublicError?error.message:'Task admission is awaiting controller recovery.'};}
+     }
+     if(result.publishRequirements===true&&typeof result.requestId==='string'){
+      try{await ownerControl({action:'productPublish',requestId:result.requestId});}catch{result.publication='awaiting_canonical_lease';}
+     }
+     const observed:Record<string,unknown>=await ownerControl({action:'status'}).catch(()=>({active_run:{}})),run=object(observed.active_run);
+     const linkedGrants=object(prepared.taskFingerprints);
+     const linked=Array.isArray(observed.tasks)&&observed.tasks.some((raw:unknown)=>{const task=object(raw);return typeof task.id==='string'&&Boolean(linkedGrants[task.id])&&task.execution_kind==='writable_implementation'&&['ready','failed','running','verification'].includes(String(task.status));});
+     const claimedIds=[...(Array.isArray(result.taskIds)?result.taskIds:[]),result.taskId];const executionStarted=typeof run.task_id==='string'&&claimedIds.includes(run.task_id)&&Boolean(run.run_id);
+     const admitted=activation.resumed===true&&(result.admitted===true||linked);
+     result={...result,approved:admitted,consentRecorded:true,resumed:activation.resumed===true,admitted:result.admitted===true,linkedExisting:linked,executionStarted:Boolean(executionStarted),pausedVerified:activation.pausedVerified===true,emergencyActionRequired:activation.emergencyActionRequired===true,status:admitted?executionStarted?'in_development':'queued':'awaiting_internal_recovery',...(!admitted?{reason:activation.reason??result.reason??'The recorded approval is waiting for exact controller admission at a safe boundary.'}:{})};
+     product.finishMutation(mutationId,result);
+     audit('product_build_approved',activation.resumed===true?'Authenticated owner approved the exact build and development admission':activation.emergencyActionRequired===true?'Authenticated owner approved the exact build; pause could not be verified':'Authenticated owner approved the exact build; internal admission is pending',activation.emergencyActionRequired===true?'critical':activation.resumed===true?'decision':'warning',{requestId:result.requestId??null,proposalFingerprint:input.proposalFingerprint,standingApprovalId:prepared.standingApprovalId,resumed:activation.resumed===true,admitted:result.admitted===true,pausedVerified:activation.pausedVerified===true});
+     const publicResult={...result};delete publicResult.admit;delete publicResult.publishRequirements;send(res,200,publicResult);return;
+    }
+    try{mutationId=String(input.mutationId);result=product.mutate(input);}catch(error){throw new PublicError(error instanceof Error?safeText(error.message,240):'Product action refused.');}
     if(result.publishRequirements===true&&typeof result.requestId==='string'){
      try{await ownerControl({action:'productPublish',requestId:result.requestId});}catch{result.publication='awaiting_canonical_lease';}
     }

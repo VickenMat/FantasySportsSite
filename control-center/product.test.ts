@@ -3,6 +3,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,realpathSync,rmSync,symlinkSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {afterEach,describe,it,expect} from 'vitest';
 import {ProductStore,productFingerprint,type Json,type ProductRequest} from './product';
 const cleanup:(()=>void)[]=[];
@@ -165,7 +166,7 @@ describe('persistent product intent and exact acceptance boundaries',()=>{
   const f=fixture(),r=f.create(),original=readFileSync(join(f.repo,'src/server/widget.ts'),'utf8');
   f.call('managedAnalysis',{requestId:r.id,confirmed:true});const waiting=f.store.request(r.id),runId='c'.repeat(32),taskId='PMPLAN-FIXTURE';
   f.put('.automation/state.json',{tasks:{[taskId]:{status:'completed',run_id:runId,product_request_id:r.id}}});
-  f.put(`.automation/product-plans/${r.id}-${waiting.revision}.json`,{requestId:r.id,requestRevision:waiting.revision,runId,taskId,executionAuthorityGranted:false,contextFiles:[{path:'src/server/widget.ts',sha256:f.digest()}],summary:'Inspect the verified widget context and retain the current gameplay rules.',findings:['A separate owner decision is required before changing behavior.'],requiresOwnerDecision:true});
+  f.put(`.automation/product-plans/${r.id}-${waiting.revision}.json`,{requestId:r.id,requestRevision:waiting.revision,runId,taskId,executionAuthorityGranted:false,contextFiles:[{path:'src/server/widget.ts',sha256:f.digest()}],summary:'Inspect the verified widget context and retain the current gameplay rules.',findings:['A separate owner decision is required before changing behavior.'],requiresOwnerDecision:true,phases:[]});
   f.put('src/server/widget.ts','export const widget = "changed during planning";\n');
   const stale=f.store.snapshot();expect(f.store.request(r.id).revision).toBe(waiting.revision);expect(f.store.request(r.id).plans.at(-1)?.method).toBe('deterministic_repository_context');
   expect(stale.notifications.some(n=>n.title==='Planning handoff needs inspection')).toBe(true);
@@ -178,3 +179,63 @@ describe('persistent product intent and exact acceptance boundaries',()=>{
 });
 
 it('withdraws ordinary packet readiness when current source proof changes while retaining packet history',()=>{const f=fixture(),r=f.create();f.approve(r);const proof=f.verified(r);f.observe([proof.task]);const original=f.store.snapshot().manualPackets[0];expect(original.implementationVerified).toBe(true);f.put('src/server/widget.ts','changed after verification');const packet=f.store.snapshot().manualPackets.find(p=>p.id===original.id)!;expect(packet.implementationVerified).toBe(false);expect(packet.status).toBe('stale_evidence');expect(()=>f.call('acceptance',{packetId:packet.id,decision:'pass'})).toThrow(/verified evidence/);});
+
+it('prepares one exact standing proposal for an already approved canonical initiative and replays consent safely',()=>{
+ const f=fixture(),created=f.create(),id='863446b7-d18e-48f0-aa76-3137deb6aa15',r={...created,id,approvedPlanFingerprint:f.plan(created).fingerprint};
+ f.db.prepare('DELETE FROM cc_product_requests WHERE id=?').run(created.id);
+ f.db.prepare('INSERT INTO cc_product_requests VALUES(?,?)').run(id,JSON.stringify(r));
+ const taskIds=['APP-BATCH-B1-003','APP-BATCH-B2-004','APP-BATCH-C-005'];
+ const task=(name:string):Json=>({id:name,title:name,description:'Exact canonical fixture',milestone:'MAINTENANCE',dependencies:[],assigned_role:'software_engineer',authorization_scope:{actions:['implement','run_tests']},execution_kind:'writable_implementation',expected_deliverable:'Reviewed change',acceptance_criteria:['Pass focused checks'],development:{writable_paths:['src/server/widget.ts'],checks:[],datasets:[]},status:'ready'});
+ const fp=(t:Json)=>productFingerprint(Object.fromEntries(['id','title','description','milestone','dependencies','assigned_role','authorization_scope','execution_kind','expected_deliverable','acceptance_criteria','development'].map(k=>[k,t[k]??null])));
+ const tasks=taskIds.map(task),standing=task('AUTO-PERSISTENT-011');
+ f.put('docs/automation/TASK_QUEUE.json',{tasks:[...tasks,standing]});
+ f.put('docs/automation/DEVELOPMENT_TASKS.json',{tasks:Object.fromEntries(tasks.map(t=>[t.id,{task_fingerprint:fp(t),development:t.development}]))});
+ f.put(`docs/product/accepted/${id}-${f.plan(r).fingerprint.slice(0,16)}.json`,{requestId:id,planFingerprint:f.plan(r).fingerprint});
+ f.put('AGENTS.md','bounded project instructions');f.put('.automation/launchd/development.plist','scheduler');
+ const hash=(path:string)=>createHash('sha256').update(readFileSync(join(f.repo,path))).digest('hex');
+ const policy={actions:['read_files','implement','run_tests','git_commit','git_push'],maxDerivedTasks:24,maxFiles:12,maxModelSeconds:900,maxTestSeconds:600};
+ const manifest={approvalId:'DEV-PERSISTENT-011',files:{'AGENTS.md':hash('AGENTS.md'),'src/server/widget.ts':f.digest()},scheduler:{path:'.automation/launchd/development.plist',sha256:hash('.automation/launchd/development.plist')},configuration:{daily_model_launch_limit:64,additional_spending_usd:0},policy:{ordinaryDevelopment:policy}};
+ f.put('docs/automation/PERSISTENT_ACTIVATION_MANIFEST-011.json',manifest);
+ f.put('docs/automation/APPROVAL_QUEUE.json',{approvals:[{id:'DEV-PERSISTENT-011',status:'pending',target_fingerprint:productFingerprint(manifest),task_fingerprint:fp(standing)}]});
+ f.store.snapshot();const linked=f.store.request(id);expect(linked.taskIds).toEqual(taskIds);
+ f.store.snapshot();expect(f.store.request(id).thread.filter(m=>m.kind==='canonical_reconciliation')).toHaveLength(1);
+ const prepared=f.store.preparedBuild(id);expect(prepared.ready).toBe(true);expect(prepared.taskIds).toEqual(taskIds);expect(prepared.standingApprovalId).toBe('DEV-PERSISTENT-011');expect(prepared.authorizationSummary?.rollingReservations).toBe(64);
+ const mutationId=randomUUID(),payload={action:'approveBuild',requestId:id,proposalFingerprint:prepared.proposalFingerprint,confirmed:true,mutationId};
+ const approved=f.store.mutate(payload);expect(f.store.mutate(payload)).toEqual(approved);expect(f.store.request(id).approvedBuildReceipt?.proposalFingerprint).toBe(prepared.proposalFingerprint);
+ expect(()=>f.store.mutate({...payload,mutationId:randomUUID()})).toThrow(/already has an owner decision/);
+ f.call('message',{requestId:id,text:'Follow up with a revised widget behavior.'});expect(f.store.request(id).priorBuildReceipts).toHaveLength(1);
+ expect(f.store.preparedBuild(id).ready).toBe(false);
+});
+
+it('prepares bounded exact managed phases and denies stale source or proposal consent',()=>{
+ const f=fixture(),r=f.create({title:'Dashboard and player card',description:'Improve the dashboard and player card views.',expectedBehavior:'Both views show current league details.'});
+ f.put('src/app/dashboard/page.tsx','export default function Dashboard(){return null;}');f.put('src/components/player-card.tsx','export function PlayerCard(){return null;}');
+ const hash=(path:string)=>createHash('sha256').update(readFileSync(join(f.repo,path))).digest('hex');
+ const p=f.plan(r);p.method='managed_orchestrator';p.questions=[];p.dependencies=[];p.authority={status:'within_existing_exact_grant',reason:'Existing parent covers an earlier discovery file.',parentTaskIds:['EXACT-PARENT']};p.implementationFiles=['src/server/widget.ts'];
+ p.contextFiles=[{path:'src/app/dashboard/page.tsx',sha256:hash('src/app/dashboard/page.tsx')},{path:'src/components/player-card.tsx',sha256:hash('src/components/player-card.tsx')}];
+ p.phases=[{title:'Improve dashboard',kind:'ordinary_application',sourceFiles:['src/app/dashboard/page.tsx'],newFiles:[],testFiles:['tests/unit/dashboard.test.ts'],dependsOn:[],existingTaskIds:[],acceptanceCriteria:['Dashboard shows current league']},{title:'Create player card',kind:'ordinary_application',sourceFiles:[],newFiles:['src/components/new-player-card.tsx'],testFiles:['tests/unit/player-card.test.ts'],dependsOn:[0],existingTaskIds:[],acceptanceCriteria:['Card fits mobile layout']}];
+ p.fingerprint=productFingerprint({...p,id:undefined,fingerprint:undefined});r.plans=[p];r.analysisRequested=false;
+ f.db.prepare('UPDATE cc_product_requests SET record=? WHERE id=?').run(JSON.stringify(r),r.id);
+ const policy={pageFiles:['src/app/dashboard/page.tsx'],readModelFiles:[],componentPrefix:'src/components/',componentDeniedTerms:['delete'],testPrefix:'tests/unit/',actions:['read_files','implement','run_tests','git_commit','git_push'],maxFiles:12,maxModelSeconds:900,maxTestSeconds:600};
+ f.put('AGENTS.md','instructions');f.put('.automation/launchd/development.plist','scheduler');
+ const manifest={approvalId:'DEV-PERSISTENT-011',files:{'AGENTS.md':hash('AGENTS.md')},scheduler:{path:'.automation/launchd/development.plist',sha256:hash('.automation/launchd/development.plist')},configuration:{daily_model_launch_limit:64,additional_spending_usd:0},policy:{ordinaryDevelopment:policy}};
+ f.put('docs/automation/PERSISTENT_ACTIVATION_MANIFEST-011.json',manifest);
+ const standing={id:'AUTO-PERSISTENT-011',title:'Standing approval',description:'Exact fixture',milestone:'MAINTENANCE',dependencies:[],assigned_role:'orchestrator',authorization_scope:{actions:['review_code']},execution_kind:'read_only_review',expected_deliverable:'Consent',acceptance_criteria:['Exact scope']};
+ const fp=productFingerprint(Object.fromEntries(['id','title','description','milestone','dependencies','assigned_role','authorization_scope','execution_kind','expected_deliverable','acceptance_criteria'].map(k=>[k,(standing as Json)[k]??null])));
+ const parent={id:'EXACT-PARENT',title:'Old exact parent',description:'Widget file',milestone:'MAINTENANCE',dependencies:[],assigned_role:'software_engineer',authorization_scope:{actions:['implement','run_tests']},execution_kind:'writable_implementation',expected_deliverable:'Widget',acceptance_criteria:['Widget works'],development:{writable_paths:['src/server/widget.ts'],checks:[],datasets:[]},status:'ready'};
+ const parentFp=productFingerprint(Object.fromEntries(['id','title','description','milestone','dependencies','assigned_role','authorization_scope','execution_kind','expected_deliverable','acceptance_criteria','development'].map(k=>[k,(parent as Json)[k]??null])));
+ f.put('docs/automation/TASK_QUEUE.json',{tasks:[parent,standing]});f.put('docs/automation/DEVELOPMENT_TASKS.json',{tasks:{'EXACT-PARENT':{task_fingerprint:parentFp,development:parent.development}}});f.put('docs/automation/APPROVAL_QUEUE.json',{approvals:[{id:'DEV-PERSISTENT-011',status:'pending',target_fingerprint:productFingerprint(manifest),task_fingerprint:fp}]});
+ const prepared=f.store.preparedBuild(r.id);expect(prepared.ready).toBe(true);expect(prepared.projectTasks).toHaveLength(2);expect(prepared.parentTaskId).toBeNull();expect(prepared.taskIds).toHaveLength(2);expect(prepared.taskIds).not.toContain('EXACT-PARENT');expect((prepared.projectTasks![1].development as Json).writable_paths).toContain('src/components/new-player-card.tsx');
+ const crossLanguage=spawnSync('python3',['-c',`import sys,json;sys.path.insert(0,'scripts/automation');from engine import fingerprint,task_fingerprint;d=json.load(sys.stdin);base={k:v for k,v in d.items() if k not in {'proposalFingerprint','projectTaskFingerprints'}};binding={'policy_fingerprint':d['policyFingerprint'],'request_id':d['requestId'],'request_revision':d['requestRevision'],'plan_fingerprint':d['planFingerprint'],'proposal_fingerprint':d['proposalFingerprint']};print(json.dumps({'proposal':fingerprint(base),'tasks':{t['id']:task_fingerprint({**t,'project_policy':binding}) for t in d['projectTasks']}}))`],{cwd:process.cwd(),input:JSON.stringify(prepared),encoding:'utf8'});
+ expect(crossLanguage.status).toBe(0);expect(JSON.parse(crossLanguage.stdout)).toEqual({proposal:prepared.proposalFingerprint,tasks:prepared.projectTaskFingerprints});
+ expect((prepared.projectTasks![1].dependencies as string[])).toEqual([prepared.projectTasks![0].id]);
+ expect(Object.keys(prepared.projectTaskFingerprints!)).toEqual(prepared.taskIds);
+ f.put('src/app/dashboard/page.tsx','export default function Dashboard(){return "changed";}');
+ expect(f.store.preparedBuild(r.id).ready).toBe(false);
+ expect(()=>f.call('approveBuild',{requestId:r.id,proposalFingerprint:prepared.proposalFingerprint,confirmed:true})).toThrow(/changed|not ready/);
+});
+
+it.each(['league deletion','remove existing league data','purge player records'])('holds destructive intent phrased as %s outside ordinary build',title=>{
+ const f=fixture(),r=f.create({title,description:'Apply this change to the existing league.',expectedBehavior:'The requested operation completes.'});
+ expect(f.plan(r).authority.status).toBe('restricted');expect(f.store.preparedBuild(r.id).ready).toBe(false);
+});

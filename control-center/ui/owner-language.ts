@@ -2,6 +2,7 @@
 import type {State,Task,Approval} from './types';
 import type {ProductSnapshot,ProductRequest} from './product.types';
 export type StatusTone='good'|'info'|'warn'|'bad'|'review'|'neutral';
+export function conciseProposal(value:string){const normalized=value.replace(/\s+/g,' ').trim();const first=normalized.match(/^.{1,240}?[.!?](?=\s|$)/)?.[0];return first??(normalized.length>240?`${normalized.slice(0,237).trimEnd()}…`:normalized);}
 const key=(value?:string|null)=>(value??'unknown').trim().toLowerCase().replaceAll(/[ -]/g,'_');
 export function statusTone(value?:string|null):StatusTone{
  const v=key(value);
@@ -81,6 +82,20 @@ export function requestStage(request:ProductRequest,tasks:Task[]=[]){
  const planning=tasks.find(t=>t.id===`PMPLAN-${request.id.replaceAll('-','')}-${request.revision}`&&t.status==='running'&&t.phase==='planning');
  if(request.analysisRequested&&planning)return 'analyzing';
  return request.status??'submitted';
+}
+
+export type ProductJourneyStage='Awaiting Approval'|'Queued'|'In Development'|'Ready to Test'|'Completed';
+/** Owner stages use verified linked task and acceptance evidence, never a plan alone as queued work. */
+export function productJourneyStage(request:ProductRequest,tasks:Task[]=[],readyPacket=false):ProductJourneyStage|null{
+ if(request.status==='owner_accepted'||request.status==='completed')return 'Completed';
+ if(readyPacket||request.status==='ready_for_owner_testing')return 'Ready to Test';
+ if(request.preparedBuild?.ready===true&&request.approvedBuildFingerprint!==request.preparedBuild.proposalFingerprint)return 'Awaiting Approval';
+ const linked=tasks.filter(task=>request.taskIds?.includes(task.id));
+ if(linked.some(task=>['running','testing','reviewing','verification','integrating'].includes(task.status??'')||['implementation','testing','review','reviewing','integrating'].includes(task.phase??'')))return 'In Development';
+ if(request.approvedBuildFingerprint&&request.approvedBuildFingerprint===request.preparedBuild?.proposalFingerprint)return 'Queued';
+ if(linked.length>0&&request.status!=='plan_ready'&&request.status!=='managed_plan_ready')return 'Queued';
+ if(request.preparedBuild?.ready===true||['plan_ready','managed_plan_ready','product_decision_required','awaiting_scope_review','plan_approved_scope_pending','submitted','awaiting_managed_analysis','analyzing','changes_requested'].includes(request.status??''))return 'Awaiting Approval';
+ return null;
 }
 
 export function taskDisplayState(task:Task,approvals:Approval[]=[]){if(task.status==='approval_required'&&approvals.some(a=>a.id===task.authorization_scope?.approval_id&&a.status==='approved'))return 'approval_recorded';if(task.status==='completed'&&/offline phase/i.test(task.title))return 'offline_phase_completed';return task.status==='running'?(task.phase??'running'):(task.status??'unknown');}

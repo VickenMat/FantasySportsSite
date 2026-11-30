@@ -198,14 +198,16 @@ def status(engine):
 
 def automatic_operations(engine):
  """One existing cycle, shared model budget; no secondary queue or scheduler."""
+ consent_recovery=recover_consented_build(engine)
  try:runtime_guard(engine)
- except (SafetyError,OSError,ValueError):return {'performed':False,'reason':'Expanded authority or owner admission inactive'}
+ except (SafetyError,OSError,ValueError):return {'performed':False,'reason':'Expanded authority or owner admission inactive','consentedBuildRecovery':consent_recovery}
  from standing_duration import one_time
  if one_time(engine):return {'performed':False,'reason':'One-time authorization covers one writable task attempt, not separate planning or operators.'}
  from product_intake import flush_approved
  from product_management import plan_pending
  from service_recovery import status as recovery_status,run
- result={'publication':flush_approved(engine)}
+ from product_intake import reconcile_approved_builds
+ result={'publication':flush_approved(engine),'consentedBuildRecovery':consent_recovery,'approvedBuilds':reconcile_approved_builds(engine)}
  snapshot=recovery_status(engine)
  for target in snapshot['eligibleTargets']:
   if target['eligible']:
@@ -215,6 +217,60 @@ def automatic_operations(engine):
  try:result['planning']=plan_pending(engine)
  except (SafetyError,OSError,ValueError):result['planning']={'executed':0,'reason':'Product planning awaits current authority, source or capacity'}
  return result
+
+
+def replay_exact_build_consent(engine,receipt):
+ from importlib.util import spec_from_file_location,module_from_spec
+ bridge_path=engine.owner_root/'control-center/bridge.py'
+ spec=spec_from_file_location('consented_owner_bridge',bridge_path)
+ if spec is None or spec.loader is None:raise SafetyError('Trusted owner bridge unavailable.')
+ bridge=module_from_spec(spec);spec.loader.exec_module(bridge)
+ return bridge.control(engine.owner_root,{'action':'approve','approvalId':receipt['standingApprovalId'],'targetFingerprint':receipt['standingTargetFingerprint'],'taskFingerprint':receipt['standingTaskFingerprint'],'duration':'until_revoked','confirmed':True,'consentReplay':{'requestId':receipt['requestId'],'proposalFingerprint':receipt['proposalFingerprint'],'approvedBuildAt':receipt['approvedBuildAt']}})
+
+def recover_consented_build(engine):
+ """Retry an already recorded exact owner choice on the existing owned cycle."""
+ from product_intake import pending_approved_builds
+ from authorization_persistence import pending,retry_push
+ from standing_duration import status,resume_development
+ from workspace import Workspace
+ from maintenance_activation import plan,persistent
+ receipts=pending_approved_builds(engine)
+ if not receipts:return {'attempted':False}
+ if engine.control().get('mode')=='emergency_stop' or read_json(engine.run_path,{}):return {'attempted':False,'reason':'Current stop or live execution remains authoritative'}
+ lifecycle=read_json(engine.runtime/'workspace/lifecycle.json',{})
+ for receipt in receipts[:1]:
+  approval_id=receipt.get('standingApprovalId')
+  if not persistent(str(approval_id)) or not receipt.get('approvedBuildAt') or not lifecycle.get('ownerPause'):continue
+  recovery_path=engine.runtime/'consented-build-recovery.json'
+  recovery=read_json(recovery_path,{})
+  key=receipt['proposalFingerprint']
+  attempt=recovery.get(key,{})
+  if attempt.get('count',0)>=3:return {'attempted':False,'reason':'Bounded recovery exhausted; preserve owner pause for exact review'}
+  if attempt.get('at') and (now()-parse_time(attempt['at'])).total_seconds()<1800:return {'attempted':False,'reason':'Bounded recovery cooldown'}
+  try:
+   if lifecycle.get('requestedAt') and parse_time(lifecycle['requestedAt'])>parse_time(receipt['approvedBuildAt']) and lifecycle.get('purpose')!='approved_build_recovery':return {'attempted':False,'reason':'A later owner pause supersedes the build consent'}
+   approval=next((a for a in engine.approvals()['approvals'] if a['id']==approval_id),None)
+   if not approval or approval['status'] not in {'pending','approved'} or approval.get('target_fingerprint')!=receipt.get('standingTargetFingerprint') or approval.get('task_fingerprint')!=receipt.get('standingTaskFingerprint'):return {'attempted':False,'reason':'No unchanged exact reviewable standing target'}
+   current=plan(engine,approval['status']=='approved',approval_id)
+   if current['target_fingerprint']!=receipt['standingTargetFingerprint'] or current['task_fingerprint']!=receipt['standingTaskFingerprint']:return {'attempted':False,'reason':'Prepared exact target changed'}
+   recovery[key]={'count':int(attempt.get('count',0))+1,'at':stamp(),'approvalId':approval_id}
+   atomic_json(recovery_path,recovery)
+   if approval['status']=='pending':
+    # This is a replay of the authenticated, immutable Approve & Build receipt.
+    # The bridge repeats every exact-source and clean-primary-checkout guard.
+    recorded=replay_exact_build_consent(engine,receipt)
+    if recorded.get('status')!='approved':raise SafetyError('Exact consent replay did not record the standing decision.')
+    engine.event('consented_build_standing_approval_replayed',approval_id=approval_id,request_id=receipt['requestId'],proposal_fingerprint=key)
+   checkpoint=pending(engine)
+   if checkpoint.get('push_pending'):
+    with engine.lock(),engine.lock('authorization',True):retry_push(engine)
+   if pending(engine).get('push_pending'):return {'attempted':True,'resumed':False,'reason':'Exact authorization publication remains pending'}
+   if status(engine)['active']:
+    Workspace(engine.owner_root).action('resume',{'confirmed':True})
+   else:resume_development(engine,{'approvalId':approval_id,'targetFingerprint':receipt['standingTargetFingerprint'],'taskFingerprint':receipt['standingTaskFingerprint'],'confirmed':True})
+   return {'attempted':True,'resumed':engine.control().get('mode')=='development_autonomous' and not read_json(engine.runtime/'workspace/lifecycle.json',{}).get('ownerPause')}
+  except (SafetyError,OSError,ValueError):return {'attempted':True,'resumed':False,'reason':'Existing exact consent could not safely resume; retain pause and retry within current limits'}
+ return {'attempted':False}
 
 
 def verify_evidence_handoff(engine,handoff_fingerprint,target_task):

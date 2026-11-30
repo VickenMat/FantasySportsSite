@@ -24,6 +24,7 @@ FEATURE_FIRST_ID='DEV-PERSISTENT-007'
 RELIABILITY_ID='DEV-PERSISTENT-008'
 AGENTS_UI_ID='DEV-PERSISTENT-009'
 PRODUCT_BATCH_ID='DEV-PERSISTENT-010'
+OWNER_FLOW_ID='DEV-PERSISTENT-011'
 FEATURE_FIRST_TASKS=['APP-FEATURE-021','APP-FEATURE-022','APP-FEATURE-023','APP-FEATURE-024','APP-FEATURE-025']
 PRODUCT_BATCH_TASKS=['APP-BATCH-A1-001','APP-BATCH-A2-002','APP-BATCH-B1-003','APP-BATCH-B2-004','APP-BATCH-C-005','APP-BATCH-D-006','PH-004','PH-005','PH-006']
 
@@ -75,6 +76,9 @@ def candidate(engine,approval_id=APPROVAL_ID):
  value['kind']=cfg['kind'];value['approvalId']=approval_id
  value['parentGrants']=[g for g in value['parentGrants'] if g['taskId'] not in {r['task'] for r in REVIEWS.values()} and not re.fullmatch(r'AUTO-PERSISTENT-\d{3}',g['taskId'])]
  value['preservesPreviousApprovals']=[previous.APPROVAL_ID,standing.APPROVAL_ID]+([APPROVAL_ID] if approval_id==USABILITY_APPROVAL_ID or persistent(approval_id) else [])
+ if persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>=11:
+  from development import ORDINARY_DEVELOPMENT_POLICY
+  value['policy']={**value['policy'],'ordinaryDevelopment':ORDINARY_DEVELOPMENT_POLICY}
  name='docs/automation/MAINTENANCE_BATCH.json';path=previous._rooted(engine,name)
  value['files'][name]=hashlib.sha256(path.read_bytes()).hexdigest()
  if approval_id==USABILITY_APPROVAL_ID or persistent(approval_id):
@@ -92,7 +96,7 @@ def candidate(engine,approval_id=APPROVAL_ID):
     raise SafetyError('The approved 64-reservation predecessor must remain exact.')
    value['configuration']={**value['configuration'],'daily_model_launch_limit':64}
   for field in ['configuration','policy','preservesPreviousApproval']:
-   baseline={**approved['configuration'],'daily_model_launch_limit':64} if field=='configuration' and persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>=8 else approved.get(field)
+   baseline={**approved['configuration'],'daily_model_launch_limit':64} if field=='configuration' and persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>=8 else {**approved['policy'],'ordinaryDevelopment':value['policy']['ordinaryDevelopment']} if field=='policy' and persistent(approval_id) and int(approval_id.rsplit('-',1)[1])>=11 else approved.get(field)
    if value.get(field)!=baseline:raise SafetyError('Interface continuation cannot change maintenance '+field+'.')
   if approval_id==FEATURE_FIRST_ID:
    assert_feature_first_grants(engine,approved,value)
@@ -107,6 +111,11 @@ def candidate(engine,approval_id=APPROVAL_ID):
    baseline=read_json(engine.owner_root/review(grants_id)['manifest'],{})
    if not grants_approval or fingerprint(baseline)!=grants_approval['target_fingerprint'] or value.get('parentGrants')!=baseline.get('parentGrants'):
     raise SafetyError('The approved standing task grants changed; a separate expanded review is required.')
+   if int(approval_id.rsplit('-',1)[1])>11:
+    owner_flow=next((a for a in engine.approvals()['approvals'] if a['id']==OWNER_FLOW_ID and a['status']=='approved'),None)
+    reviewed=read_json(engine.owner_root/review(OWNER_FLOW_ID)['manifest'],{})
+    if not owner_flow or fingerprint(reviewed)!=owner_flow['target_fingerprint'] or value['policy']!=reviewed['policy']:
+     raise SafetyError('The approved bounded ordinary development policy changed; a separate exact review is required.')
   elif value.get('parentGrants')!=approved.get('parentGrants'):
    raise SafetyError('Interface continuation cannot change maintenance parentGrants.')
   if value['files'].get('docs/automation/MAINTENANCE_BATCH.json')!=approved['files'].get('docs/automation/MAINTENANCE_BATCH.json'):raise SafetyError('Interface continuation cannot change the approved maintenance batch.')
@@ -199,6 +208,14 @@ def prepare(engine,approval_id=APPROVAL_ID,persist_owner=False):
     a['why_approval_required']='New exact application file/check grants and protected controller and owner-interface sources change the authorized target; the approved predecessor cannot authorize their new bytes.'
     a['affected_resources']=['Four bounded application tasks','Five non-executable capability/methodology holds','Current persistent authorization limit lookup','Control Center Inbox and development controls','Unchanged owned scheduler and 64 rolling local reservations']
     a['expected_consequences']='After an exact owner decision, Approve Only keeps development paused. An explicit Approve & Resume Development choice also records a distinct resume decision and verifies activation under existing provider and $0 spending limits. No counter resets or models start from preparation.'
+   if approval_id==OWNER_FLOW_ID:
+    t['title']='Review one-click product approval and bounded ordinary development'
+    t['description']='Exact successor review for automatic product planning, one authenticated Approve & Build interaction and narrowly bounded ordinary application task derivation. Prior grants, tasks, decisions, scheduler, 64 rolling reservations and $0 additional spending remain unchanged. Protected scoring, security, transaction, data and deployment rights remain separately gated.'
+    t['acceptance_criteria']=['One authenticated owner decision binds product proposal and any exact standing successor before task admission','The ordinary development policy permits only exact reviewed UI/read-model files and unit checks with no dataset rights','Prior grants, scheduler, 64 reservations, counters and history remain unchanged']
+    a['exact_proposed_action']='Approve one-click product development within the reviewed ordinary UI and read-model policy, preserving existing exact task grants and the 64 rolling reservation ceiling.'
+    a['why_approval_required']='The owner workflow and security-critical admission sources changed. The new bounded ordinary project policy is a material new authority and requires this exact review.'
+    a['affected_resources']=['Authenticated Product Management and Inbox workflow','Bounded ordinary UI/read-model task policy','Existing exact application task grants','Unchanged scheduler, provider limits and $0 additional spending']
+    a['expected_consequences']='One Approve & Build choice records product and exact standing consent, then the trusted controller admits only prepared scoped tasks and schedules verified implementation. Sensitive operations still require separate owner review.'
   atomic_json(engine.queue_path,queue)
   old=read_json(engine.owner_root/cfg['manifest'],{})
   if old:atomic_json(engine.runtime/'approval-history'/('maintenance-'+fingerprint(old)+'.json'),{'manifest':old,'approval':a,'preservedAt':stamp()})

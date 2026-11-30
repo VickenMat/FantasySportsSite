@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
-from engine import SafetyError,atomic_json,read_json,stamp,task_fingerprint
+from engine import SafetyError,atomic_json,read_json,stamp,task_fingerprint,fingerprint,validate_queue
 from standing_activation import owner
 
 def safe_path(engine,path):
@@ -17,6 +17,7 @@ def safe_path(engine,path):
  return path
 
 UUID=re.compile(r'^[a-f0-9-]{36}$')
+SENSITIVE_INTENT=re.compile(r'\b(?:delet(?:e|ed|ion|ing)|remov(?:e|ed|al|ing)|purg(?:e|ed|ing)|destroy|erase|drop|truncate|migrat(?:e|ion)|backfill|deploy|production|provider|data rights?|new data source|credential|secret|privileg(?:e|es)|security permissions?|spending|billing|purchase|paid api|top.?up|force.push|v10|m7)\b',re.I)
 
 def request_record(engine,request_id):
  if not isinstance(request_id,str) or not UUID.fullmatch(request_id):raise SafetyError('A valid product request identifier is required.')
@@ -82,6 +83,78 @@ def _admit_locked(engine,request_id,plan_fingerprint,parent_task_id):
  result=_create_locked(engine,parent_task_id,spec,{'requestId':request_id,'planFingerprint':plan_fingerprint,'requestRevision':r['revision']})
  engine.event('product_task_admitted',request_id=request_id,task_id=result['task']['id'],plan_fingerprint=p['fingerprint'])
  return {'admitted':True,'taskId':result['task']['id'],'status':'queued','deduplicated':result['deduplicated'],'requestId':request_id,'planFingerprint':plan_fingerprint,'requestRevision':r['revision']}
+
+def _approved_receipt(engine,request_id,plan_fingerprint,proposal_fingerprint):
+ r,p=reviewed_plan(engine,request_id,plan_fingerprint)
+ receipt=r.get('approvedBuildReceipt')
+ if not isinstance(receipt,dict) or r.get('approvedBuildFingerprint')!=proposal_fingerprint or receipt.get('proposalFingerprint')!=proposal_fingerprint or receipt.get('requestId')!=request_id or receipt.get('requestRevision')!=r['revision'] or receipt.get('planFingerprint')!=plan_fingerprint or not r.get('approvedBuildAt'):
+  raise SafetyError('Exact authenticated Approve & Build consent is required.')
+ base={key:value for key,value in receipt.items() if key not in {'proposalFingerprint','projectTaskFingerprint','projectTaskFingerprints'}}
+ if fingerprint(base)!=proposal_fingerprint or receipt.get('ready') is not True:raise SafetyError('Prepared product proposal changed after owner consent.')
+ return r,p,receipt
+
+def _admit_project_policy_locked(engine,request_id,plan_fingerprint,proposal_fingerprint):
+ owner();r,p,receipt=_approved_receipt(engine,request_id,plan_fingerprint,proposal_fingerprint)
+ if r.get('verificationOnly') or p.get('method')!='managed_orchestrator' or p['authority']['status'] not in {'within_existing_exact_grant','requires_scope_review'} or p.get('questions') or SENSITIVE_INTENT.search(' '.join(str(r.get(k,'')) for k in ('title','description','expectedBehavior'))):
+  raise SafetyError('Project policy cannot admit verification-only, unresolved or sensitive requests.')
+ from development import ORDINARY_DEVELOPMENT_POLICY,ordinary_project_path,validate_development,DevEngine
+ from standing_activation import verify_armed
+ current=verify_armed(engine)
+ if receipt.get('standingApprovalId')!=current['approval_id'] or receipt.get('standingTargetFingerprint')!=current['target_fingerprint'] or receipt.get('standingTaskFingerprint')!=current['task_fingerprint'] or current['manifest']['policy'].get('ordinaryDevelopment')!=ORDINARY_DEVELOPMENT_POLICY or receipt.get('policyFingerprint')!=fingerprint(ORDINARY_DEVELOPMENT_POLICY):
+  raise SafetyError('Current exact reviewed project policy differs from the owner-approved proposal.')
+ phases=p.get('phases')
+ binding={'policy_fingerprint':receipt['policyFingerprint'],'request_id':request_id,'request_revision':r['revision'],'plan_fingerprint':plan_fingerprint,'proposal_fingerprint':proposal_fingerprint}
+ specs=receipt.get('projectTasks')
+ if not isinstance(phases,list) or not 1<=len(phases)<=6 or not isinstance(specs,list):raise SafetyError('Exact bounded project phases required.')
+ ids=[phase['existingTaskIds'][0] if isinstance(phase,dict) and isinstance(phase.get('existingTaskIds'),list) and len(phase['existingTaskIds'])==1 else 'APP-PRODUCT-'+request_id.replace('-','')[:12].upper()+'-R'+str(r['revision'])+'-P'+str(i+1) for i,phase in enumerate(phases)]
+ derived_ids=[ids[i] for i,phase in enumerate(phases) if isinstance(phase,dict) and phase.get('existingTaskIds')==[]]
+ if len(set(ids))!=len(ids) or not derived_ids or len(specs)!=len(derived_ids) or receipt.get('taskIds')!=ids or not isinstance(receipt.get('projectTaskFingerprints'),dict) or set(receipt['projectTaskFingerprints'])!=set(derived_ids):raise SafetyError('Exact prepared phase identifiers required.')
+ tasks=[]
+ fields={'id','title','description','milestone','priority','dependencies','assigned_role','authorization_scope','execution_kind','expected_deliverable','acceptance_criteria','development','status','attempt_count','last_execution_time','associated_commit','blocker_classification'}
+ spec_index=0
+ for index,phase in enumerate(phases):
+  if not isinstance(phase,dict) or phase.get('kind')!='ordinary_application' or not isinstance(phase.get('existingTaskIds'),list) or len(phase['existingTaskIds'])>1 or not isinstance(phase.get('dependsOn'),list) or any(type(i) is not int or i<0 or i>=index for i in phase['dependsOn']):raise SafetyError('Project phase requires separate reconciliation or owner decision.')
+  tests=phase.get('testFiles');sources=phase.get('sourceFiles');new_files=phase.get('newFiles')
+  if not isinstance(tests,list) or len(tests)!=1 or not isinstance(sources,list) or not isinstance(new_files,list) or not (sources or new_files) or len(new_files)>4 or not all(any(f.get('path')==path for f in p.get('contextFiles',[])) for path in sources):raise SafetyError('Project phase paths differ from reviewed context.')
+  for name in new_files:
+   if not isinstance(name,str) or not re.fullmatch(r'src/components/[A-Za-z0-9_-]+\.(?:tsx|css)',name) or not ordinary_project_path(name):raise SafetyError('New component path exceeds ordinary scope.')
+   target=safe_path(engine,engine.owner_root/name)
+   if target.exists() or target.is_symlink():raise SafetyError('Proposed new component already exists or is linked.')
+  if any(set(new_files)&set(prior.get('newFiles',[])) for prior in phases[:index]):raise SafetyError('A new component may be created by only one phase.')
+  if any(set([*sources,*new_files,*tests])&set([*prior.get('sourceFiles',[]),*prior.get('newFiles',[]),*prior.get('testFiles',[])]) and prior_index not in phase['dependsOn'] for prior_index,prior in enumerate(phases[:index])):raise SafetyError('Overlapping phase files require an explicit predecessor dependency.')
+  if phase['existingTaskIds']:
+   canonical=next((t for t in engine.queue()['tasks'] if t['id']==ids[index] and not t.get('project_policy')),None)
+   grant=read_json(engine.owner_root/'docs/automation/DEVELOPMENT_TASKS.json',{}).get('tasks',{}).get(ids[index],{})
+   if new_files or not canonical or canonical.get('execution_kind')!='writable_implementation' or canonical.get('status') not in {'ready','running','verification','completed'} or grant.get('task_fingerprint')!=task_fingerprint(canonical) or receipt.get('taskFingerprints',{}).get(ids[index])!=grant['task_fingerprint'] or not set([*sources,*tests]).issubset(set(canonical['development']['writable_paths'])):raise SafetyError('Existing phase task lacks exact current canonical grant.')
+   continue
+  spec=specs[spec_index];spec_index+=1
+  if not isinstance(spec,dict) or set(spec)!=fields:raise SafetyError('Complete exact project phase task required.')
+  test_path=tests[0];expected_paths=sorted(set([*sources,*new_files,test_path]))
+  development=validate_development(spec['development'])
+  if len(expected_paths)>ORDINARY_DEVELOPMENT_POLICY['maxFiles'] or development!={'writable_paths':expected_paths,'datasets':[],'checks':[{'kind':'vitest_unit','path':test_path}],'budget_kind':'implementation','model_seconds':min(900,ORDINARY_DEVELOPMENT_POLICY['maxModelSeconds']),'test_seconds':min(600,ORDINARY_DEVELOPMENT_POLICY['maxTestSeconds']),'push':True} or not all(ordinary_project_path(path) for path in expected_paths):raise SafetyError('Project phase exceeds the reviewed ordinary development envelope.')
+  if spec['id']!=ids[index] or spec['title']!=phase['title'] or spec['priority']!=r['priority'] or spec['dependencies']!=[ids[i] for i in phase['dependsOn']] or spec['assigned_role']!='software_engineer' or spec['milestone']!='MAINTENANCE' or spec['execution_kind']!='writable_implementation' or spec['authorization_scope']!={'actions':ORDINARY_DEVELOPMENT_POLICY['actions'],'target_fingerprint':None,'approval_id':None} or spec['acceptance_criteria']!=phase['acceptanceCriteria'] or any(spec.get(key)!=value for key,value in {'status':'ready','attempt_count':0,'last_execution_time':None,'associated_commit':None,'blocker_classification':None}.items()):raise SafetyError('Project task identity, role, dependencies or owner criteria changed.')
+  task={**spec,'project_policy':binding}
+  if task_fingerprint(task)!=receipt['projectTaskFingerprints'][ids[index]]:raise SafetyError('Owner-reviewed exact project task fingerprint changed.')
+  tasks.append(task)
+ state=engine.state();derived=state.setdefault('derived_tasks',{});bindings=state.setdefault('product_task_bindings',{})
+ expected_binding={'requestId':request_id,'requestRevision':r['revision'],'planFingerprint':plan_fingerprint,'proposalFingerprint':proposal_fingerprint}
+ existing=[task['id'] for task in tasks if task['id'] in derived]
+ for task in tasks:
+  if task['id'] in derived and (task_fingerprint(derived[task['id']])!=task_fingerprint(task) or bindings.get(task['id'])!=expected_binding):raise SafetyError('Existing project task conflicts with exact owner consent.')
+ if sum(bool(t.get('project_policy')) for t in derived.values())+len(tasks)-len(existing)>ORDINARY_DEVELOPMENT_POLICY['maxDerivedTasks']:raise SafetyError('Reviewed project task limit reached.')
+ queue=engine.queue()
+ if any(t['id'] in derived_ids and t['id'] not in existing for t in queue['tasks']):raise SafetyError('Project task identity already exists outside this exact proposal.')
+ validate_queue({**queue,'tasks':[*queue['tasks'],*(task for task in tasks if task['id'] not in existing)]})
+ for task in tasks:derived[task['id']]=task;bindings[task['id']]=expected_binding
+ engine.save(state)
+ try:
+  for task in tasks:DevEngine(engine.owner_root).policy(task,validate_data=False)
+ except Exception:
+  for task in tasks:
+   if task['id'] not in existing:derived.pop(task['id'],None);bindings.pop(task['id'],None)
+  engine.save(state);raise
+ engine.event('product_project_tasks_admitted',request_id=request_id,task_ids=ids,plan_fingerprint=plan_fingerprint,proposal_fingerprint=proposal_fingerprint)
+ return {'admitted':True,'taskId':derived_ids[0],'taskIds':ids,'status':'queued','deduplicated':len(existing)==len(derived_ids),'requestId':request_id,'planFingerprint':plan_fingerprint,'requestRevision':r['revision']}
 
 def _dirty_paths(engine):
  raw=engine.git('status','--porcelain','-z','--untracked-files=all')
@@ -199,8 +272,79 @@ def admit(engine,request_id,plan_fingerprint,parent_task_id):
    db.execute('BEGIN IMMEDIATE')
    return _admit_locked(engine,request_id,plan_fingerprint,parent_task_id)
 
+def admit_project_policy(engine,request_id,plan_fingerprint,proposal_fingerprint):
+ owner()
+ with engine.lock():
+  path=safe_path(engine,engine.runtime/'control-center/control.sqlite')
+  if path.is_symlink() or not path.is_file():raise SafetyError('Product store unavailable.')
+  with sqlite3.connect(path,timeout=3) as db:
+   db.execute('BEGIN IMMEDIATE')
+   return _admit_project_policy_locked(engine,request_id,plan_fingerprint,proposal_fingerprint)
+
+def pending_approved_builds(engine):
+ """Bounded immutable owner-consent receipts for trusted internal recovery only."""
+ owner();path=safe_path(engine,engine.runtime/'control-center/control.sqlite')
+ if path.is_symlink() or not path.is_file():return []
+ with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=3) as db:
+  rows=db.execute("SELECT record FROM cc_product_requests WHERE json_extract(record,'$.approvedBuildFingerprint') IS NOT NULL ORDER BY rowid DESC LIMIT 100").fetchall()
+ result=[]
+ for (body,) in rows:
+  if len(body.encode())>8*1024*1024:continue
+  r=json.loads(body);receipt=r.get('approvedBuildReceipt')
+  if not isinstance(receipt,dict) or r.get('approvedBuildFingerprint')!=receipt.get('proposalFingerprint') or receipt.get('requestId')!=r.get('id') or receipt.get('requestRevision')!=r.get('revision') or not isinstance(r.get('approvedBuildAt'),str):continue
+  base={key:value for key,value in receipt.items() if key not in {'proposalFingerprint','projectTaskFingerprint'}}
+  if fingerprint(base)!=receipt['proposalFingerprint']:continue
+  result.append({'requestId':r['id'],'proposalFingerprint':receipt['proposalFingerprint'],'approvedBuildAt':r['approvedBuildAt'],'standingApprovalId':receipt.get('standingApprovalId'),'standingTargetFingerprint':receipt.get('standingTargetFingerprint'),'standingTaskFingerprint':receipt.get('standingTaskFingerprint'),'planFingerprint':receipt.get('planFingerprint'),'status':r.get('status')})
+ return result
+
+def _record_build_progress(engine,request_id,proposal_fingerprint,task_id=None,task_ids=None,error=None):
+ path=safe_path(engine,engine.runtime/'control-center/control.sqlite')
+ with sqlite3.connect(path,timeout=3) as db:
+  db.execute('BEGIN IMMEDIATE')
+  row=db.execute('SELECT record FROM cc_product_requests WHERE id=?',(request_id,)).fetchone()
+  if not row:return
+  r=json.loads(row[0]);receipt=r.get('approvedBuildReceipt')
+  if not isinstance(receipt,dict) or r.get('approvedBuildFingerprint')!=proposal_fingerprint or receipt.get('requestRevision')!=r.get('revision'):return
+  if task_id:
+   r['taskIds']=[*dict.fromkeys([*r.get('taskIds',[]),*(task_ids or [task_id])])]
+   r['status']='queued';r['internalBuildRetryCount']=0
+   kind='task_admitted';text='Exact approved build task admitted to the existing canonical controller.'
+  else:
+   r['internalBuildRetryCount']=min(3,int(r.get('internalBuildRetryCount',0))+1)
+   exhausted=r['internalBuildRetryCount']>=3
+   r['status']='internal_recovery_exhausted' if exhausted else 'awaiting_internal_recovery'
+   kind='internal_recovery_exhausted' if exhausted else 'internal_recovery'
+   text=('Internal admission retry limit reached; operations investigation is pending. ' if exhausted else 'Automatic admission remains pending: ')+str(error)[:300]
+  r.setdefault('thread',[]).append({'id':__import__('uuid').uuid4().hex,'at':stamp(),'actor':'orchestrator','kind':kind,'text':text})
+  r['updatedAt']=stamp();db.execute('UPDATE cc_product_requests SET record=? WHERE id=?',(json.dumps(r,ensure_ascii=False),request_id))
+
+def reconcile_approved_builds(engine):
+ """Retry exact consented admission and requirements publication under current runtime guard."""
+ owner()
+ from standing_activation import runtime_guard
+ runtime_guard(engine)
+ receipts=pending_approved_builds(engine)
+ admitted=0;held=0
+ eligible=[item for item in receipts if item.get('status') in {'admission_validation_required','awaiting_internal_recovery'}]
+ for item in eligible[:12]:
+  r=request_record(engine,item['requestId']);receipt=r.get('approvedBuildReceipt',{})
+  if r.get('internalBuildRetryCount',0)>=3 or r.get('status') not in {'admission_validation_required','awaiting_internal_recovery'}:continue
+  try:
+   if receipt.get('projectTasks'):
+    result=admit_project_policy(engine,r['id'],item['planFingerprint'],item['proposalFingerprint'])
+   elif receipt.get('parentTaskId'):
+    result=admit(engine,r['id'],item['planFingerprint'],receipt['parentTaskId'])
+   else:continue
+   if result.get('admitted'):
+    _record_build_progress(engine,r['id'],item['proposalFingerprint'],result['taskId'],result.get('taskIds'));admitted+=1
+  except (SafetyError,OSError,ValueError) as error:
+   _record_build_progress(engine,r['id'],item['proposalFingerprint'],error=type(error).__name__);held+=1
+ publication=flush_approved(engine)
+ return {'admitted':admitted,'held':held,'published':publication.get('published',0),'publicationHeld':publication.get('held',False)}
+
 def verify_task_binding(engine,task):
  binding=engine.state().get('product_task_bindings',{}).get(task['id'])
  if not binding:return
  r=request_record(engine,binding['requestId'])
  if r.get('revision')!=binding['requestRevision'] or r.get('approvedPlanFingerprint')!=binding['planFingerprint']:raise SafetyError('Product requirements changed; preserve the task and review the new revision before execution.')
+ if task.get('project_policy') and (r.get('approvedBuildFingerprint')!=binding.get('proposalFingerprint') or r.get('approvedBuildReceipt',{}).get('proposalFingerprint')!=binding.get('proposalFingerprint')):raise SafetyError('Project task no longer has exact recorded Approve & Build consent.')

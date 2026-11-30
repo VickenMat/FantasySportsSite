@@ -36,7 +36,8 @@ describe('current owner action inbox', () => {
    {id:'approval-notification',kind:'restricted_approval',severity:'decision'},
   ]};
   const items = attentionItems(data,product);
-  expect(items.decisions.map(r=>r.id)).toEqual(['plan']);
+  expect(items.decisions).toEqual([]); // Routine planning is internal until an exact build proposal exists.
+  expect(items.builds).toEqual([]);
   expect(items.problems).toEqual([]); // A failed task is an operational recovery item until explicit owner intervention is verified.
  });
  it('requires current corroboration for critical service/recovery problems and preserves an emergency stop', () => {
@@ -56,3 +57,15 @@ describe('current owner action inbox', () => {
 });
 
 it('keeps service observations out of the decision inbox until recovery explicitly requires the owner',()=>{const data={generatedAt:new Date().toISOString(),workspace:{services:[{id:'postgres',status:'unavailable'},{id:'fantasy-web',status:'degraded'}]}};expect(attentionItems(data,null).problems).toEqual([]);});
+
+it('shows one build decision for a prepared proposal and bundles its standing review',()=>{
+ const data=state();data.approvals!.push({id:'DEV-PERSISTENT-011',status:'pending'});
+ const product:ProductSnapshot={requests:[{id:'feature',title:'Faster draft',status:'plan_ready',preparedBuild:{requestId:'feature',requestRevision:1,planFingerprint:'a'.repeat(64),proposalFingerprint:'b'.repeat(64),taskIds:['APP-1'],ready:true,standingApprovalId:'DEV-PERSISTENT-011'}}]};
+ const items=attentionItems(data,product);
+ expect(items.builds.map(row=>row.id)).toEqual(['feature']);
+ expect(items.approvals.map(row=>row.id)).toEqual(['current']);
+ expect(items.decisions).toEqual([]);
+ expect(attentionCount(data,product)).toBe(2);
+ product.requests![0].status='queued';
+ expect(attentionItems(data,product).builds.map(row=>row.id)).toEqual(['feature']);
+});

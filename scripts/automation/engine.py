@@ -121,6 +121,7 @@ def task_fingerprint(task):
     fields={key:task.get(key) for key in ('id','title','description','milestone','dependencies','assigned_role','authorization_scope','execution_kind','expected_deliverable','acceptance_criteria')}
     if 'development' in task: fields['development']=task['development']
     if 'subtask' in task:fields['subtask']=task['subtask']
+    if 'project_policy' in task:fields['project_policy']=task['project_policy']
     return fingerprint(fields)
 
 def permission_flags(repo, credential_canary):
@@ -133,15 +134,43 @@ def permission_flags(repo, credential_canary):
         return json.dumps(value)
     return ['-c','default_permissions="automation-readonly"','-c','permissions.automation-readonly.filesystem='+toml(filesystem),'-c','permissions.automation-readonly.network.enabled=false']
 
-def review_output_schema(files):
-    return {'type':'object','additionalProperties':False,'properties':{'task_id':{'type':'string'},'summary':{'type':'string'},'reviewed_files':{'type':'array','items':{'type':'string','enum':list(files)}},'findings':{'type':'array','items':{'type':'string'}},'requires_owner_decision':{'type':'boolean'},'recommended_next_step':{'type':'string'}},'required':['task_id','summary','reviewed_files','findings','requires_owner_decision','recommended_next_step']}
+def review_output_schema(files,task_id=None):
+    properties={'task_id':{'type':'string'},'summary':{'type':'string'},'reviewed_files':{'type':'array','items':{'type':'string','enum':list(files)}},'findings':{'type':'array','items':{'type':'string'}},'requires_owner_decision':{'type':'boolean'},'recommended_next_step':{'type':'string'}}
+    required=list(properties)
+    if isinstance(task_id,str) and task_id.startswith('PMPLAN-'):
+        phase={'type':'object','additionalProperties':False,'properties':{
+            'title':{'type':'string'},'kind':{'type':'string','enum':['ordinary_application','sensitive_hold']},
+            'sourceFiles':{'type':'array','items':{'type':'string','enum':[name for name in files if name!='product-request.json']}},
+            'newFiles':{'type':'array','maxItems':4,'items':{'type':'string','pattern':r'^src/components/[A-Za-z0-9_-]+\.(?:tsx|css)$'}},
+            'testFiles':{'type':'array','items':{'type':'string','pattern':r'^tests/unit/[A-Za-z0-9_.-]+\.test\.ts$'}},
+            'dependsOn':{'type':'array','items':{'type':'integer'}},'existingTaskIds':{'type':'array','items':{'type':'string'}},
+            'acceptanceCriteria':{'type':'array','items':{'type':'string'}}},
+            'required':['title','kind','sourceFiles','newFiles','testFiles','dependsOn','existingTaskIds','acceptanceCriteria']}
+        properties['phases']={'type':'array','maxItems':6,'items':phase};required.append('phases')
+    return {'type':'object','additionalProperties':False,'properties':properties,'required':required}
 
 def validate_review_result(result, task_id, files):
-    schema=review_output_schema(files)
+    schema=review_output_schema(files,task_id)
     if set(result)!=set(schema['required']) or result.get('task_id')!=task_id or not isinstance(result.get('summary'),str) or not isinstance(result.get('requires_owner_decision'),bool) or not isinstance(result.get('recommended_next_step'),str): raise SafetyError('Structured result schema differs.')
     for key in ('reviewed_files','findings'):
         if not isinstance(result.get(key),list) or not all(isinstance(value,str) for value in result[key]): raise SafetyError('Invalid structured review list.')
     if not set(result['reviewed_files']).issubset(files): raise SafetyError('Reviewer claimed files outside the sanitized snapshot; bare paths only.')
+    if task_id.startswith('PMPLAN-'):
+        phases=result.get('phases')
+        if not isinstance(phases,list) or len(phases)>6:raise SafetyError('Bounded structured product phases required.')
+        expected={'title','kind','sourceFiles','newFiles','testFiles','dependsOn','existingTaskIds','acceptanceCriteria'}
+        for index,phase in enumerate(phases):
+            if not isinstance(phase,dict) or set(phase)!=expected or not isinstance(phase['title'],str) or not 1<=len(phase['title'])<=160 or phase['kind'] not in {'ordinary_application','sensitive_hold'}:raise SafetyError('Invalid structured product phase.')
+            if not isinstance(phase['sourceFiles'],list) or len(phase['sourceFiles'])>12 or not all(isinstance(x,str) and x in result['reviewed_files'] and x!='product-request.json' for x in phase['sourceFiles']):raise SafetyError('Product phase cited unreviewed source files.')
+            from development import ORDINARY_DEVELOPMENT_POLICY,ordinary_project_path
+            new_files=phase['newFiles']
+            if not isinstance(new_files,list) or len(new_files)>4 or not all(isinstance(x,str) and re.fullmatch(r'src/components/[A-Za-z0-9_-]+\.(?:tsx|css)',x) and x not in files and ordinary_project_path(x) for x in new_files) or len(set(new_files))!=len(new_files):raise SafetyError('Product phase proposed files outside the reviewed ordinary component policy.')
+            if phase['kind']=='ordinary_application' and not phase['sourceFiles'] and not new_files:raise SafetyError('Ordinary product phase requires an exact reviewed source or bounded new component.')
+            if not isinstance(phase['testFiles'],list) or len(phase['testFiles'])>4 or not all(isinstance(x,str) and re.fullmatch(r'tests/unit/[A-Za-z0-9_.-]+\.test\.ts',x) and '..' not in Path(x).parts and ordinary_project_path(x) for x in phase['testFiles']):raise SafetyError('Product phase proposed unsafe test paths.')
+            if len(phase['sourceFiles'])+len(new_files)+len(phase['testFiles'])>ORDINARY_DEVELOPMENT_POLICY['maxFiles']:raise SafetyError('Product phase exceeds ordinary file limit.')
+            if not isinstance(phase['dependsOn'],list) or len(set(phase['dependsOn']))!=len(phase['dependsOn']) or not all(type(x) is int and 0<=x<index for x in phase['dependsOn']):raise SafetyError('Product phase dependency must reference an earlier phase.')
+            if not isinstance(phase['existingTaskIds'],list) or len(phase['existingTaskIds'])>12 or not all(isinstance(x,str) and ID.fullmatch(x) for x in phase['existingTaskIds']):raise SafetyError('Invalid suggested canonical task references.')
+            if not isinstance(phase['acceptanceCriteria'],list) or not 1<=len(phase['acceptanceCriteria'])<=12 or not all(isinstance(x,str) and 1<=len(x)<=1000 for x in phase['acceptanceCriteria']):raise SafetyError('Bounded phase acceptance criteria required.')
 
 def native_telemetry(path):
     metadata={'usage':{},'session_id':None,'turn_completed':False,'log_truncated':False}
@@ -181,6 +210,9 @@ def validate_queue(raw):
         target=scope.get('target_fingerprint')
         if target is not None and not SHA.fullmatch(target): raise SafetyError('Exact target fingerprints must be SHA256.')
         if not isinstance(task.get('attempt_count',0),int) or task.get('attempt_count',0)<0: raise SafetyError('Invalid attempt count.')
+        if 'project_policy' in task:
+            binding=task['project_policy']
+            if 'subtask' in task or not isinstance(binding,dict) or set(binding)!={'policy_fingerprint','request_id','request_revision','plan_fingerprint','proposal_fingerprint'} or any(not isinstance(binding.get(key),str) or not SHA.fullmatch(binding[key]) for key in ('policy_fingerprint','plan_fingerprint','proposal_fingerprint')) or type(binding.get('request_revision')) is not int or binding['request_revision']<1 or not isinstance(binding.get('request_id'),str) or not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',binding['request_id']):raise SafetyError('Invalid exact project-policy task binding.')
     visiting=set();visited=set();by_id={task['id']:task for task in raw['tasks']}
     def visit(key):
         if key in visiting: raise SafetyError('Task dependencies contain a cycle.')
@@ -536,7 +568,7 @@ print(json.dumps(result,sort_keys=True))
         auth=subprocess.run([str(binary),'login','status'],env=env,capture_output=True,text=True,timeout=10)
         if auth.returncode or 'chatgpt' not in (auth.stdout+auth.stderr).lower(): raise SafetyError('Existing subscription authentication is required; no API billing fallback.')
         directory=self.runtime/'runs'/run_id;directory.mkdir(parents=True,mode=0o700)
-        schema=review_output_schema(files)
+        schema=review_output_schema(files,task['id'])
         schema_path=directory/'output-schema.json';atomic_json(schema_path,schema);last=directory/'last-message.json'
         flags=self.sandbox_probe(binary,snapshot,directory,env)
         command=[str(binary),'-a','never','exec','--ignore-user-config','--json','--color','never',*flags,'-c','features.apps=false','-c','features.plugins=false','-c','web_search="disabled"','-c','features.multi_agent=false','-c','features.multi_agent_v2=false','-c','agents.max_concurrent_threads_per_session=3','-C',str(snapshot),'--output-schema',str(schema_path),'-o',str(last),'-']
