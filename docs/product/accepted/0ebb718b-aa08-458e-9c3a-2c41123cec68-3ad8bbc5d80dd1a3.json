@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "kind": "OWNER_REQUIREMENTS_PLANNING_REVIEW",
+  "requestId": "0ebb718b-aa08-458e-9c3a-2c41123cec68",
+  "planFingerprint": "3ad8bbc5d80dd1a3d85705d5f183081cf81fc1a6a7b6d43382b0bccd41027759",
+  "requestRevision": 1,
+  "title": "# Fantasy Evolution Security, Reliability and Scalability",
+  "category": "minor_change",
+  "expectedBehavior": "# Fantasy Evolution Security, Reliability and Scalability\n\nHarden the entire Fantasy Evolution platform to make it reliable, secure and suitable for eventual production deployment.\n\nFocus on:\n\n- Authentication and session security.\n- Account and league authorization.\n- Commissioner permissions.\n- Isolation between users and leagues.\n- Database integrity and transaction safety.\n- Concurrent draft picks.\n- Player ownership and roster eligibility.\n- Waiver processing and competing claims.\n- Cross-sport trade settlement.\n- FAAB balances and financial reservations.\n- Salary-cap enforcement.\n- Player locking and postponed games.\n- Scoring accuracy and statistical corrections.\n- Standings, playoffs and season rollover.\n- API validation and rate limiting.\n- Dependency security.\n- Backup and recovery.\n- Background worker reliability.\n- Graceful error handling and safe retries.\n- Automated security, integration and regression testing.\n- Load and stress testing with realistic workloads.\n\nPreserve all confirmed gameplay rules, scoring weights, player ownership, historical data and scientific acceptance requirements.\n\nThe application should remain consistent under simultaneous user actions, worker interruptions, failed requests and unexpected errors.\n\nIdentify and resolve actual vulnerabilities and reliability defects. Do not claim production readiness without supporting verification.",
+  "acceptanceCriteria": [
+    "# Fantasy Evolution Security, Reliability and Scalability\n\nHarden the entire Fantasy Evolution platform to make it reliable, secure and suitable for eventual production deployment.\n\nFocus on:\n\n- Authentication and session security.\n- Account and league authorization.\n- Commissioner permissions.\n- Isolation between users and leagues.\n- Database integrity and transaction safety.\n- Concurrent draft picks.\n- Player ownership and roster eligibility.\n- Waiver processing and competing claims.\n- Cross-sport trade settlement.\n- FAAB balances and financial reservations.\n- Salary-cap enforcement.\n- Player locking and postponed games.\n- Scoring accuracy and statistical corrections.\n- Standings, playoffs and season rollover.\n- API validation and rate limiting.\n- Dependency security.\n- Backup and recovery.\n- Background worker reliability.\n- Graceful error handling and safe retries.\n- Automated security, integration and regression testing.\n- Load and stress testing with realistic workloads.\n\nPreserve all confirmed gameplay rules, scoring weights, player ownership, historical data and scientific acceptance requirements.\n\nThe application should remain consistent under simultaneous user actions, worker interruptions, failed requests and unexpected errors.\n\nIdentify and resolve actual vulnerabilities and reliability defects. Do not claim production readiness without supporting verification.",
+    "Preserve confirmed gameplay and authentication behavior.",
+    "Verify the change with relevant automated checks and explicit owner testing where required."
+  ],
+  "contextFiles": [
+    {
+      "path": "src/app/actions/leagues.ts",
+      "sha256": "8ad222cd5506f74887dfa5713185657afb35fb563f1a63b9bb6347748c4e6265"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/gameplay/route.ts",
+      "sha256": "7bce32bd85594732a5f2ff5f88f43aa389d9ecb7ce088a83b81eac256b56f4ca"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/matchups/route.ts",
+      "sha256": "b33eec921e91b74f686da0304715f2f79071aca84c70e6574093a351456c7f04"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/players/route.ts",
+      "sha256": "1c40e1a5a3be2458dbb6c7b068c11df29a9677371d8e2fc09f6853b6e3e52dbe"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/standings/route.ts",
+      "sha256": "1e111e72eed9fe57c72b2bb0818a8105e2d7231a66d810040917dd2183d52805"
+    },
+    {
+      "path": "src/app/leagues/[id]/draft/page.tsx",
+      "sha256": "3a029066f67e295c86b7d247e675208962ccb4d027c4ef6636faea95a8a9147c"
+    },
+    {
+      "path": "src/app/leagues/[id]/error.tsx",
+      "sha256": "81801ba6c7b7368a6158c171d5994225b42c67bccad3667ea0c70d5a7c5ee631"
+    },
+    {
+      "path": "src/app/leagues/[id]/finances/page.tsx",
+      "sha256": "f74fcfcd29af8ad90978c1dcc2e713ef3e8db73d83ce843050d5f3f3341d8b57"
+    },
+    {
+      "path": "src/app/leagues/[id]/matchups/page.tsx",
+      "sha256": "6f506d528a2b7d47c3b197eac8059c566231ab532778c84d0f91f1bc323a1f8d"
+    },
+    {
+      "path": "src/app/leagues/[id]/page.tsx",
+      "sha256": "fe01cc63043a6299157330f6eeba52d1f55692e454af9abc3f8c6c2fbd01bab6"
+    },
+    {
+      "path": "src/app/leagues/[id]/picks/page.tsx",
+      "sha256": "4a68933b5a467e900646816dbd28f7cd56c0522ea9f53ca911379c2265eed53b"
+    },
+    {
+      "path": "src/app/leagues/[id]/players/page.tsx",
+      "sha256": "39e6a06d264906551b12fa64a73056d8f1c6773fc6bde90024d3498abc2504a9"
+    }
+  ],
+  "authorityStatus": "requires_scope_review",
+  "productDecisionApproved": false,
+  "executionAuthorityGranted": false,
+  "restrictedActionsRemainGated": true,
+  "provenance": "Explicit authenticated local owner review of a requirements/design plan; private conversation and attachments excluded."
+}

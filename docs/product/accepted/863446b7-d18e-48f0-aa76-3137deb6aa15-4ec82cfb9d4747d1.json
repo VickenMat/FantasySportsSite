@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "kind": "OWNER_REQUIREMENTS_PLANNING_REVIEW",
+  "requestId": "863446b7-d18e-48f0-aa76-3137deb6aa15",
+  "planFingerprint": "4ec82cfb9d4747d10422d5bcbe6c50c12a2d0d38b46bc3d71bac16d2724bc7fb",
+  "requestRevision": 1,
+  "title": "# Fantasy Evolution Website Improvements",
+  "category": "minor_change",
+  "expectedBehavior": "# Fantasy Evolution Website Improvements\n\n- Add a Delete League button in league settings, with commissioner permissions and appropriate confirmation.\n- Make league settings significantly cleaner, more concise and better organized.\n- Replace the Account navbar label with the logged-in user's username.\n- Display full sport season labels on the dashboard, such as NFL 2026-2027 instead of NFL 2026. Use the appropriate season format for each sport.\n- Build a trade evaluator and integrate it directly into the Trade page.\n- Move the actual Draft Room into a dedicated page, separate from the Draft Center.\n- Improve custom draft order management with drag-and-drop ordering, visible pick positions, randomization and reliable saving.\n- Preserve all existing gameplay rules and functionality while improving the overall user experience.",
+  "acceptanceCriteria": [
+    "# Fantasy Evolution Website Improvements\n\n- Add a Delete League button in league settings, with commissioner permissions and appropriate confirmation.\n- Make league settings significantly cleaner, more concise and better organized.\n- Replace the Account navbar label with the logged-in user's username.\n- Display full sport season labels on the dashboard, such as NFL 2026-2027 instead of NFL 2026. Use the appropriate season format for each sport.\n- Build a trade evaluator and integrate it directly into the Trade page.\n- Move the actual Draft Room into a dedicated page, separate from the Draft Center.\n- Improve custom draft order management with drag-and-drop ordering, visible pick positions, randomization and reliable saving.\n- Preserve all existing gameplay rules and functionality while improving the overall user experience.",
+    "Preserve confirmed gameplay and authentication behavior.",
+    "Verify the change with relevant automated checks and explicit owner testing where required."
+  ],
+  "contextFiles": [
+    {
+      "path": "src/app/leagues/[id]/settings/audit/page.tsx",
+      "sha256": "aa39efa30032b6134039107818eef239cd2e1e3dfd277888a59e8c8f0496078d"
+    },
+    {
+      "path": "src/app/leagues/[id]/settings/page.tsx",
+      "sha256": "95b567e7dbd2ac34353ae320bfd215472dff0ea76c8d0ee236b672d005577e13"
+    },
+    {
+      "path": "src/components/league-sport-tabs.tsx",
+      "sha256": "5880d3896177f6a235f6a444c7c91cd17a3fee742948997bc35161b89c71d97f"
+    },
+    {
+      "path": "src/server/sport-offseason.ts",
+      "sha256": "6557181b3642cf55191a18c5675c559edea77809007643e32c2c33e63cf3db85"
+    },
+    {
+      "path": "tests/integration/multi-sport-leagues.test.ts",
+      "sha256": "a75802c5ad9c56880189f45d3e93101cc1bbd37725b0e81c83cd05cc4215b2fc"
+    },
+    {
+      "path": "tests/unit/multi-sport-leagues.test.ts",
+      "sha256": "3c6040609294e20e48bdf6b6299ba8b4e1d58950ebf3298cb5ec7f2ceab95063"
+    },
+    {
+      "path": "src/app/account/page.tsx",
+      "sha256": "4854355ce71797824d401385a96c38501cd4d34640f65c5bc6370ddf0e014775"
+    },
+    {
+      "path": "src/app/actions/account.ts",
+      "sha256": "a0dfae331a9a78340be18bbc445232dd2fc1c30c20912dc7fb9cd7b510a09d92"
+    },
+    {
+      "path": "src/app/actions/leagues.ts",
+      "sha256": "8ad222cd5506f74887dfa5713185657afb35fb563f1a63b9bb6347748c4e6265"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/gameplay/route.ts",
+      "sha256": "7bce32bd85594732a5f2ff5f88f43aa389d9ecb7ce088a83b81eac256b56f4ca"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/matchups/route.ts",
+      "sha256": "b33eec921e91b74f686da0304715f2f79071aca84c70e6574093a351456c7f04"
+    },
+    {
+      "path": "src/app/api/leagues/[id]/players/route.ts",
+      "sha256": "1c40e1a5a3be2458dbb6c7b068c11df29a9677371d8e2fc09f6853b6e3e52dbe"
+    }
+  ],
+  "authorityStatus": "requires_scope_review",
+  "productDecisionApproved": false,
+  "executionAuthorityGranted": false,
+  "restrictedActionsRemainGated": true,
+  "provenance": "Explicit authenticated local owner review of a requirements/design plan; private conversation and attachments excluded."
+}

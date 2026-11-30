@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "kind": "OWNER_REQUIREMENTS_PLANNING_REVIEW",
+  "requestId": "25623e0f-d82f-4712-80e3-6f731b007e09",
+  "planFingerprint": "b83d2dd0f8cde945c57f0a7dd9500ddae5983b2bd4dd74f605edf0fcf47c9e09",
+  "requestRevision": 1,
+  "title": "# Autonomous Development and Owner Experience",
+  "category": "minor_change",
+  "expectedBehavior": "# Autonomous Development and Owner Experience\n\nI want to manage Fantasy Evolution through the Control Center without repeatedly communicating directly with Codex.\n\n- Allow me to submit features, bugs, design changes and broad development goals in plain English.\n- Have the Product Manager analyze requests and identify necessary product decisions.\n- Have the Orchestrator create tasks, assign agents, manage dependencies and prioritize implementation.\n- Automatically reconcile new requests with the existing backlog to avoid duplicate work.\n- Make the Agents page concise and human-readable.\n- Clearly show what is being built, what has been completed, what comes next and what is blocked.\n- Provide realistic completion estimates when sufficient evidence exists.\n- Keep technical execution details collapsed by default.\n- Keep the Inbox focused exclusively on decisions requiring my attention.\n- Eliminate unnecessary typed confirmations for routine approvals.\n- Provide prominent Approve & Resume Development, Pause Development and Resume Development controls.\n- Automatically recover routine operational failures within approved permissions.\n- Preserve the authorized rolling ceiling of 64 model reservations across successor authorizations.\n- Use my existing subscription only. No additional spending is authorized.\n\nI want to make product and design decisions, not administer the development infrastructure.\n\nThe agents should independently handle implementation, testing, troubleshooting, independent review, Git integration and progress reporting.\n\nPreserve existing authorization and safety boundaries. Only escalate genuine decisions requiring my approval.",
+  "acceptanceCriteria": [
+    "# Autonomous Development and Owner Experience\n\nI want to manage Fantasy Evolution through the Control Center without repeatedly communicating directly with Codex.\n\n- Allow me to submit features, bugs, design changes and broad development goals in plain English.\n- Have the Product Manager analyze requests and identify necessary product decisions.\n- Have the Orchestrator create tasks, assign agents, manage dependencies and prioritize implementation.\n- Automatically reconcile new requests with the existing backlog to avoid duplicate work.\n- Make the Agents page concise and human-readable.\n- Clearly show what is being built, what has been completed, what comes next and what is blocked.\n- Provide realistic completion estimates when sufficient evidence exists.\n- Keep technical execution details collapsed by default.\n- Keep the Inbox focused exclusively on decisions requiring my attention.\n- Eliminate unnecessary typed confirmations for routine approvals.\n- Provide prominent Approve & Resume Development, Pause Development and Resume Development controls.\n- Automatically recover routine operational failures within approved permissions.\n- Preserve the authorized rolling ceiling of 64 model reservations across successor authorizations.\n- Use my existing subscription only. No additional spending is authorized.\n\nI want to make product and design decisions, not administer the development infrastructure.\n\nThe agents should independently handle implementation, testing, troubleshooting, independent review, Git integration and progress reporting.\n\nPreserve existing authorization and safety boundaries. Only escalate genuine decisions requiring my approval.",
+    "Preserve confirmed gameplay and authentication behavior.",
+    "Verify the change with relevant automated checks and explicit owner testing where required."
+  ],
+  "contextFiles": [
+    {
+      "path": "control-center/ui/ProductManagement.tsx",
+      "sha256": "27254116101d856c9ca61728048105e4af40352df97044ed383c95e104ae7639"
+    },
+    {
+      "path": "control-center/ui/DevelopmentControls.tsx",
+      "sha256": "52c06cb30d403670f216aca316ba476e00170be098e6feb214b70249e52d59b1"
+    },
+    {
+      "path": "control-center/ui/product.types.ts",
+      "sha256": "78d825d55f6a8dbb101d379a45d6401c1d787de1270b5ddc3df26bd28cdb45c5"
+    },
+    {
+      "path": "control-center/ui/ProductOverview.tsx",
+      "sha256": "7b90556367f4fc4d394b223a92c74ebcbd34413aa96a9ecafbcae69694199f32"
+    },
+    {
+      "path": "control-center/ui/AgentsPage.tsx",
+      "sha256": "e6701b04dd92d6a5e9cefeef5019a965ab80aaf804816c37f209864bfe34245b"
+    },
+    {
+      "path": "control-center/ui/App.tsx",
+      "sha256": "cab09bb0b3ebdf250d851042c6f6173c706735a3cf911a011bf4b77d5b1fcdc9"
+    },
+    {
+      "path": "control-center/ui/ApprovalInbox.tsx",
+      "sha256": "8fb6cbb4a57a70ee415ab9738159ac8e5639215c29a52079044a321198cc55ef"
+    },
+    {
+      "path": "control-center/ui/Expansion.tsx",
+      "sha256": "9511a3d1a690a5b62faff49681e2fe54ad2e0781cc505956c1ece40205917917"
+    },
+    {
+      "path": "control-center/ui/expansion.types.ts",
+      "sha256": "2260ac2925178fd5d74c0300291aab91bb541a21aabaca72542fc116328de600"
+    },
+    {
+      "path": "control-center/ui/main.tsx",
+      "sha256": "7630af9412b0806b9194900d1f8d40192214cdcecd6cd8683a2f9da508c8b1d2"
+    },
+    {
+      "path": "control-center/ui/NeedsAttention.tsx",
+      "sha256": "4593fb14a138e1e6d641e4f78cea9e7ec910dba01c115cd9e405c5dacbe43127"
+    },
+    {
+      "path": "control-center/ui/owner-language.ts",
+      "sha256": "b6a72a59ce344b334fc437599a8fb97e617501bf043d8d352f7adee543a549e5"
+    }
+  ],
+  "authorityStatus": "requires_security_review",
+  "productDecisionApproved": false,
+  "executionAuthorityGranted": false,
+  "restrictedActionsRemainGated": true,
+  "provenance": "Explicit authenticated local owner review of a requirements/design plan; private conversation and attachments excluded."
+}
